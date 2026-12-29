@@ -23,7 +23,9 @@ export default function ScrollScrubVideoBackdrop({ isDark = false }) {
         document.documentElement.scrollHeight - window.innerHeight
       );
       const progress = Math.min(1, Math.max(0, window.scrollY / maxScroll));
-      targetTime = progress * Math.max(0, video.duration - 0.05);
+      const cycle = (progress * 2) % 2;
+      const wave = cycle <= 1 ? cycle : 2 - cycle;
+      targetTime = wave * Math.max(0, video.duration - 0.05);
     };
 
     const tick = () => {
@@ -32,8 +34,8 @@ export default function ScrollScrubVideoBackdrop({ isDark = false }) {
         return;
       }
       const diff = targetTime - video.currentTime;
-      if (Math.abs(diff) > 0.015) {
-        video.currentTime += diff * 0.16;
+      if (Math.abs(diff) > 0.01) {
+        video.currentTime += diff * 0.38;
         rafId = requestAnimationFrame(tick);
       } else {
         video.currentTime = targetTime;
