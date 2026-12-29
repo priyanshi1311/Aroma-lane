@@ -113,7 +113,7 @@ export default function HeroSlider({ slides = [], homeData = {} }) {
         }`}
       />
 
-      <div className="container-pad relative grid items-center gap-8 py-8 lg:min-h-[calc(88vh-4.5rem)] lg:grid-cols-2 lg:gap-16 lg:py-14">
+      <div className="container-pad relative grid items-center gap-8 py-8 lg:min-h-[calc(74vh-4.5rem)] lg:grid-cols-[1.1fr_0.9fr] lg:gap-12 lg:py-10">
         <div key={`copy-${safeActive}`} className="relative z-10 flex flex-col justify-center">
           <p className={`eyebrow-label hero-reveal ${isDark ? 'text-[#D4AF6A]' : 'text-[#8C4716]'}`}>
             <span className="font-mono tracking-widest">
@@ -216,9 +216,9 @@ export default function HeroSlider({ slides = [], homeData = {} }) {
           )}
         </div>
 
-        {/* Interactive 3D Tilt + Dynamic Specular Spotlight + Glossy Sheen Perfume Showcase */}
+        {/* Compact Eye-Catching 3D Tilt + Golden Aura + Specular Spotlight Showcase */}
         <div
-          className="relative mx-auto w-full max-w-[540px] lg:max-w-none"
+          className="relative mx-auto w-full max-w-[340px] sm:max-w-[390px] lg:max-w-[420px]"
           style={{ perspective: '1200px' }}
           onPointerMove={handlePointerMove}
           onPointerLeave={() => {
@@ -226,26 +226,26 @@ export default function HeroSlider({ slides = [], homeData = {} }) {
             setGlare((g) => ({ ...g, opacity: 0 }));
           }}
         >
-          {/* Floating ambient monochrome aura */}
+          {/* Pulsing golden & amber ambient halos */}
           <div
             aria-hidden="true"
-            className={`float-subtle pointer-events-none absolute -right-10 -top-10 h-56 w-56 rounded-full blur-3xl ${
-              isDark ? 'bg-white/10' : 'bg-black/10'
-            }`}
+            className="float-subtle pointer-events-none absolute -right-8 -top-8 h-48 w-48 rounded-full bg-[#D4AF6A]/25 blur-3xl"
           />
           <div
             aria-hidden="true"
-            className={`float-subtle pointer-events-none absolute -bottom-10 -left-6 h-48 w-48 rounded-full blur-3xl ${
-              isDark ? 'bg-white/10' : 'bg-black/5'
-            }`}
+            className="float-subtle pointer-events-none absolute -bottom-8 -left-6 h-44 w-44 rounded-full bg-[#8C4716]/20 blur-3xl"
             style={{ animationDelay: '1.8s' }}
+          />
+          <div
+            aria-hidden="true"
+            className="orbit-slow pointer-events-none absolute -inset-3 rounded-[28px] border border-dashed border-[#D4AF6A]/30"
           />
 
           <div
-            className={`relative rounded-2xl border p-3 transition-transform duration-300 ease-out sm:p-4 ${
+            className={`relative rounded-2xl border p-2.5 transition-transform duration-300 ease-out sm:p-3 ${
               isDark
-                ? 'border-[#D4AF6A]/25 bg-[#191512]/70 shadow-[0_24px_70px_rgba(0,0,0,0.6)] backdrop-blur-md'
-                : 'border-[#E4DACB] bg-white/80 shadow-[0_24px_60px_rgba(25,21,18,0.1)] backdrop-blur-md'
+                ? 'border-[#D4AF6A]/30 bg-[#191512]/75 shadow-[0_24px_70px_rgba(0,0,0,0.6)] backdrop-blur-md'
+                : 'border-[#E4DACB] bg-white/85 shadow-[0_24px_60px_rgba(25,21,18,0.12)] backdrop-blur-md'
             }`}
             style={{
               transform: `rotateX(${tilt.x}deg) rotateY(${tilt.y}deg)`,
@@ -254,8 +254,8 @@ export default function HeroSlider({ slides = [], homeData = {} }) {
           >
             <div
               key={`sheen-${safeActive}`}
-              className={`perfume-sheen perfume-sheen-active relative aspect-[4/3] w-full overflow-hidden rounded-xl sm:aspect-[4/5] lg:aspect-[5/6] ${
-                isDark ? 'bg-[#0a0a0a]' : 'bg-[#f7f7f5]'
+              className={`perfume-sheen perfume-sheen-active relative aspect-[4/4.2] w-full overflow-hidden rounded-xl ${
+                isDark ? 'bg-[#12100E]' : 'bg-[#F7F2EA]'
               }`}
             >
               <img
@@ -265,13 +265,17 @@ export default function HeroSlider({ slides = [], homeData = {} }) {
                 className="hero-image-reveal hero-ken h-full w-full object-cover"
                 draggable={false}
               />
+              {/* Floating glass pill badge */}
+              <div className="pointer-events-none absolute right-3 top-3 z-10 rounded-full border border-[#D4AF6A]/40 bg-[#12100E]/75 px-3 py-1 text-[10px] font-medium uppercase tracking-[0.18em] text-[#F5EFE6] backdrop-blur-md">
+                {current.eyebrow}
+              </div>
               {/* Interactive pointer specular spotlight */}
               <div
                 aria-hidden="true"
                 className="pointer-events-none absolute inset-0 transition-opacity duration-300"
                 style={{
                   opacity: glare.opacity,
-                  background: `radial-gradient(circle 240px at ${glare.x}% ${glare.y}%, rgba(255, 255, 255, 0.24), transparent 70%)`,
+                  background: `radial-gradient(circle 220px at ${glare.x}% ${glare.y}%, rgba(255, 240, 212, 0.26), transparent 70%)`,
                 }}
               />
               {/* Seamless edge-blend vignette matching the hero background */}
@@ -279,15 +283,15 @@ export default function HeroSlider({ slides = [], homeData = {} }) {
                 aria-hidden="true"
                 className={`pointer-events-none absolute inset-0 ${
                   isDark
-                    ? 'bg-gradient-to-t from-[#0a0a0a]/55 via-transparent to-[#0a0a0a]/15 shadow-[inset_0_0_48px_rgba(10,10,10,0.45)]'
-                    : 'bg-gradient-to-t from-[#f7f7f5]/35 via-transparent to-[#f7f7f5]/10 shadow-[inset_0_0_32px_rgba(247,247,245,0.45)]'
+                    ? 'bg-gradient-to-t from-[#12100E]/55 via-transparent to-[#12100E]/15 shadow-[inset_0_0_40px_rgba(18,16,14,0.45)]'
+                    : 'bg-gradient-to-t from-[#F7F2EA]/35 via-transparent to-[#F7F2EA]/10 shadow-[inset_0_0_28px_rgba(247,242,234,0.45)]'
                 }`}
               />
             </div>
 
             <div
-              className={`mt-3 flex items-center justify-between text-[10px] uppercase tracking-[0.24em] ${
-                isDark ? 'text-white/55' : 'text-[#666661]'
+              className={`mt-2.5 flex items-center justify-between text-[10px] uppercase tracking-[0.24em] ${
+                isDark ? 'text-[#D4AF6A]/85' : 'text-[#6E6357]'
               }`}
             >
               <span>AROMA LANE — ED. 0{safeActive + 1}</span>
