@@ -60,8 +60,8 @@ export default function ProductCard({ product, dark = false }) {
           : 'border border-[#deded8] bg-white text-[#0a0a0a] hover:border-[#0a0a0a] hover:shadow-[0_14px_32px_rgba(0,0,0,0.07)]'
       }`}
     >
-      {/* Clean Unobstructed Image */}
-      <div className={`relative overflow-hidden ${dark ? 'bg-[#1a1a18]' : 'bg-[#f4f4f2]'}`}>
+      {/* Clean Unobstructed Image with Glossy Sheen */}
+      <div className={`perfume-sheen relative overflow-hidden ${dark ? 'bg-[#1a1a18]' : 'bg-[#f4f4f2]'}`}>
         <Link to={`/products/${product.slug}`} className="relative block aspect-[4/5] overflow-hidden">
           {primary ? (
             <img

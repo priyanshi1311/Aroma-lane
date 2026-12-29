@@ -394,6 +394,40 @@ button:not(:disabled):active {
   }
 }
 
+@keyframes glassSheen {
+  0% {
+    transform: translateX(-140%) skewX(-22deg);
+    opacity: 0;
+  }
+  30% {
+    opacity: 0.45;
+  }
+  100% {
+    transform: translateX(240%) skewX(-22deg);
+    opacity: 0;
+  }
+}
+
+.perfume-sheen {
+  position: relative;
+  overflow: hidden;
+}
+
+.perfume-sheen::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: 50%;
+  pointer-events: none;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.32), transparent);
+  transform: translateX(-140%) skewX(-22deg);
+}
+
+.group:hover .perfume-sheen::after,
+.perfume-sheen-active::after {
+  animation: glassSheen 1.25s var(--ease-lux) forwards;
+}
+
 .fade-up {
   animation: fadeUp 0.7s var(--ease-lux) both;
 }
