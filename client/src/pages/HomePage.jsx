@@ -30,12 +30,12 @@ export default function HomePage() {
       try {
         const r = await api.get('/cms/home');
         if (alive) setData(r.data);
-      } catch {
+      } catch (err) {
         if (!alive) return;
         if (retriesLeft > 0) {
           timer = setTimeout(() => load(retriesLeft - 1), 2500);
         } else {
-          setData({ error: true });
+          setData({ error: err?.response?.data?.error || err?.message || 'Network error' });
         }
       }
     };
@@ -55,6 +55,9 @@ export default function HomePage() {
         <p className="mt-2 text-sm text-[#666661]">
           The server is waking up or temporarily unreachable. Please try again.
         </p>
+        {typeof data.error === 'string' && (
+          <p className="mt-2 font-mono text-xs text-[#8f8f89]">{data.error}</p>
+        )}
         <Button
           variant="outline"
           className="mt-6"
