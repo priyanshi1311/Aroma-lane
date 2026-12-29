@@ -116,7 +116,7 @@ export default function HomePage() {
       <HeroSlider slides={heroes} homeData={data} />
 
       {stories.length > 0 && (
-        <section className="border-b border-[#e3e3de] bg-white/80 py-8 backdrop-blur-md md:py-14" data-lux="section">
+        <section className="border-b border-[#e3e3de] bg-white/55 py-8 backdrop-blur-sm md:py-14" data-lux="section">
           <div className="container-pad">
             <div
               className="flex gap-5 overflow-x-auto pb-2 md:justify-center md:gap-12"
@@ -212,7 +212,7 @@ export default function HomePage() {
       )}
 
       <section
-        className="relative overflow-hidden bg-[#12100E]/68 py-14 text-[#F5EFE6] backdrop-blur-[2px] md:py-24"
+        className="relative overflow-hidden bg-[#12100E]/52 py-14 text-[#F5EFE6] backdrop-blur-[1.5px] md:py-24"
         data-lux="section"
       >
         <ScrollAtmosphere className="opacity-70" />
@@ -542,7 +542,7 @@ export default function HomePage() {
       )}
 
       {(data.testimonials || []).length > 0 && (
-        <section className="border-t border-[#D4AF6A]/20 bg-[#12100E]/68 py-20 text-[#F5EFE6] backdrop-blur-[2px] md:py-28" data-lux="section">
+        <section className="border-t border-[#D4AF6A]/20 bg-[#12100E]/52 py-20 text-[#F5EFE6] backdrop-blur-[1.5px] md:py-28" data-lux="section">
           <div className="container-pad">
             <SectionHeading
               index="09"
