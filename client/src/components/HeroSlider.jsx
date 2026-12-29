@@ -286,41 +286,39 @@ export default function HeroSlider({ slides = [], homeData = {} }) {
             </div>
 
             <div
-              className={`mt-2.5 flex items-center justify-between text-[10px] uppercase tracking-[0.24em] ${
+              className={`mt-2.5 flex items-center justify-end gap-4 text-[10px] uppercase tracking-[0.24em] ${
                 isDark ? 'text-[#D4AF6A]/85' : 'text-[#6E6357]'
               }`}
             >
-              <span>AROMA LANE — ED. 0{safeActive + 1}</span>
+              <span>ED. 0{safeActive + 1}</span>
               <span>Authentic & Sealed</span>
             </div>
           </div>
 
+          {/* Zoomed-in Macro Detail Square of Current Slide Image */}
           <Link
             to={current.href}
-            aria-label="Shop featured"
-            className={`float-subtle group absolute -bottom-5 -left-4 z-20 hidden h-24 w-24 items-center justify-center rounded-full border sm:flex md:-left-8 ${
+            aria-label={`Zoomed view of ${current.heading}`}
+            className={`group absolute -bottom-6 -left-4 z-20 hidden h-32 w-32 overflow-hidden rounded-2xl border-2 p-1.5 backdrop-blur-md transition-all duration-500 hover:-translate-y-1 hover:scale-105 sm:block md:-left-12 md:h-40 md:w-40 ${
               isDark
-                ? 'border-[#D4AF6A]/50 bg-[#12100E] text-[#F5EFE6] hover:bg-[#D4AF6A] hover:text-[#12100E]'
-                : 'border-[#D4AF6A]/60 bg-[#F7F2EA] text-[#191512] hover:bg-[#191512] hover:text-[#F5EFE6]'
-            } shadow-2xl transition-colors duration-300`}
+                ? 'border-[#D4AF6A]/65 bg-[#12100E]/90 shadow-[0_20px_50px_rgba(0,0,0,0.7)]'
+                : 'border-[#D4AF6A]/80 bg-white/95 shadow-[0_20px_45px_rgba(25,21,18,0.2)]'
+            }`}
           >
-            <svg
-              viewBox="0 0 100 100"
-              className="spin-slow absolute inset-1 h-[calc(100%-8px)] w-[calc(100%-8px)] opacity-45"
-            >
-              <circle
-                cx="50"
-                cy="50"
-                r="46"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="0.9"
-                strokeDasharray="10 6"
+            <div className="relative h-full w-full overflow-hidden rounded-xl">
+              <img
+                key={`zoom-${safeActive}`}
+                src={current.image}
+                alt=""
+                className="hero-image-reveal h-full w-full scale-[2.15] object-cover transition-transform duration-700 group-hover:scale-[2.35]"
+                draggable={false}
               />
-            </svg>
-            <span className="text-center text-[9px] font-medium uppercase leading-tight tracking-[0.22em]">
-              Shop<br />Now ↗
-            </span>
+              <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent" />
+              <span className="absolute bottom-2 left-2.5 right-2.5 flex items-center justify-between text-[9px] font-semibold uppercase tracking-[0.18em] text-[#F5EFE6]">
+                <span>Detail</span>
+                <span>↗</span>
+              </span>
+            </div>
           </Link>
         </div>
       </div>
