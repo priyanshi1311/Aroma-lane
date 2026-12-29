@@ -1,17 +1,27 @@
 @import "tailwindcss";
 
+/* ═══════════════════════════════════════════════════════════════════════
+   AROMA LANE — Monochrome Architectural Design System
+   Strictly derived from the black-and-white geometric AL logo mark.
+   ═══════════════════════════════════════════════════════════════════════ */
+
 :root {
-  --color-primary: #12100e;
-  --color-secondary: #c6a15b;
-  --color-background: #f4efe6;
-  --color-surface: #fbf7f1;
-  --color-text: #1a1612;
-  --color-muted: #6f675c;
-  --color-accent: #8c1d18;
-  --color-border: #e6d8c2;
-  --font-display: "Cormorant Garamond", Georgia, serif;
-  --font-body: "Outfit", system-ui, sans-serif;
+  --color-primary: #0a0a0a;
+  --color-secondary: #141414;
+  --color-background: #ffffff;
+  --color-surface: #f7f7f5;
+  --color-surface-alt: #efefec;
+  --color-text: #0a0a0a;
+  --color-muted: #666661;
+  --color-accent: #000000;
+  --color-danger: #9f1239;
+  --color-border: #e3e3de;
+  --color-border-dark: #262624;
+  --font-display: "Times New Roman", "Playfair Display", Times, Georgia, serif;
+  --font-body: "Times New Roman", Times, Georgia, serif;
   --font-arabic: "Amiri", "Noto Naskh Arabic", serif;
+  --ease-lux: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-sharp: cubic-bezier(0.77, 0, 0.175, 1);
 }
 
 @theme {
@@ -28,7 +38,9 @@
   --font-arabic: var(--font-arabic);
 }
 
-* {
+*,
+*::before,
+*::after {
   box-sizing: border-box;
 }
 
@@ -36,18 +48,21 @@ html {
   scroll-behavior: smooth;
   overflow-x: hidden;
   overflow-y: auto;
+  background-color: #ffffff;
 }
 
 body {
   margin: 0;
   font-family: var(--font-body);
   color: var(--color-text);
-  background-color: #f4efe6;
+  background-color: #ffffff;
   background-image:
-    radial-gradient(ellipse at top, rgba(198, 161, 91, 0.22), transparent 42%),
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='84' height='84' viewBox='0 0 84 84'%3E%3Cg fill='none' stroke='%23c6a15b' stroke-width='0.7' opacity='0.25'%3E%3Crect x='30' y='30' width='24' height='24'/%3E%3Crect x='30' y='30' width='24' height='24' transform='rotate(45 42 42)'/%3E%3C/g%3E%3C/svg%3E");
-  background-size: auto, 84px 84px;
+    linear-gradient(to right, rgba(10, 10, 10, 0.025) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(10, 10, 10, 0.025) 1px, transparent 1px);
+  background-size: 96px 96px;
   min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
 h1,
@@ -55,7 +70,7 @@ h2,
 h3,
 .font-display {
   font-family: var(--font-display);
-  letter-spacing: 0.02em;
+  letter-spacing: 0.01em;
 }
 
 .font-arabic {
@@ -81,26 +96,209 @@ textarea {
 }
 
 ::selection {
-  background: rgba(198, 161, 91, 0.35);
+  background: #0a0a0a;
+  color: #ffffff;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f5f5f3;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #b8b8b2;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #0a0a0a;
 }
 
 .container-pad {
-  width: min(1200px, calc(100% - 2rem));
+  width: min(1320px, calc(100% - 2.5rem));
   margin-inline: auto;
 }
 
-.fade-up {
-  animation: fadeUp 0.7s ease both;
+@media (max-width: 640px) {
+  .container-pad {
+    width: calc(100% - 1.5rem);
+  }
 }
 
+.eyebrow-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+}
+
+.ink-link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding-bottom: 3px;
+}
+
+.ink-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: right center;
+  transition: transform 0.45s var(--ease-lux);
+}
+
+.ink-link:hover::after,
+.ink-link[data-active="true"]::after {
+  transform: scaleX(1);
+  transform-origin: left center;
+}
+
+/* ── Professional Monochrome Button Animations (Black / White / Grey) ── */
+.btn-ink {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  transition:
+    color 0.35s var(--ease-lux),
+    border-color 0.35s var(--ease-lux),
+    background-color 0.35s var(--ease-lux),
+    transform 0.25s var(--ease-lux),
+    box-shadow 0.35s var(--ease-lux);
+}
+
+.btn-ink::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: #40403d;
+  transform: translateY(102%);
+  transition: transform 0.38s var(--ease-sharp);
+}
+
+.btn-ink::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -120%;
+  width: 60%;
+  height: 100%;
+  z-index: 1;
+  pointer-events: none;
+  background: linear-gradient(120deg, transparent 0%, rgba(255, 255, 255, 0.28) 50%, transparent 100%);
+  transform: skewX(-18deg);
+  transition: left 0.65s var(--ease-lux);
+}
+
+.btn-ink-light::before {
+  background: #f0f0ed;
+}
+
+.btn-ink-dark::before {
+  background: #0a0a0a;
+}
+
+.btn-ink:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 22px rgba(10, 10, 10, 0.16);
+}
+
+.btn-ink:hover:not(:disabled)::before {
+  transform: translateY(0);
+}
+
+.btn-ink:hover:not(:disabled)::after {
+  left: 160%;
+}
+
+.btn-ink:active:not(:disabled) {
+  transform: translateY(0) scale(0.98);
+  box-shadow: 0 3px 10px rgba(10, 10, 10, 0.12);
+}
+
+button:not(:disabled) {
+  transition:
+    color 0.28s var(--ease-lux),
+    background-color 0.28s var(--ease-lux),
+    border-color 0.28s var(--ease-lux),
+    transform 0.22s var(--ease-lux),
+    box-shadow 0.28s var(--ease-lux);
+}
+
+button:not(:disabled):active {
+  transform: scale(0.98);
+}
+
+/* ── Keyframe Animations ── */
 @keyframes fadeUp {
   from {
     opacity: 0;
-    transform: translateY(16px);
+    transform: translateY(20px);
   }
   to {
     opacity: 1;
     transform: translateY(0);
+  }
+}
+
+@keyframes modalIn {
+  from {
+    opacity: 0;
+    transform: translateY(16px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes backdropIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes slideInRight {
+  from {
+    transform: translateX(100%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+@keyframes slideInLeft {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+@keyframes toastIn {
+  from {
+    opacity: 0;
+    transform: translate(-50%, 16px);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, 0);
   }
 }
 
@@ -113,80 +311,221 @@ textarea {
   }
 }
 
-.marquee-track {
-  animation: marquee 32s linear infinite;
-}
-
-.drawer-enter {
-  animation: slideIn 0.28s ease both;
-}
-
-@keyframes slideIn {
+@keyframes spinSlow {
   from {
-    transform: translateX(100%);
+    transform: rotate(0deg);
   }
   to {
-    transform: translateX(0);
+    transform: rotate(360deg);
   }
-}
-
-.hero-ken {
-  animation: kenBurns 14s ease-out both;
 }
 
 @keyframes kenBurns {
   from {
-    transform: scale(1.08);
+    transform: scale(1.09);
   }
   to {
     transform: scale(1);
   }
 }
 
+@keyframes slideProgress {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes pulseDot {
+  0%, 100% {
+    opacity: 0.35;
+    transform: scale(0.85) rotate(45deg);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.1) rotate(45deg);
+  }
+}
+
+@keyframes floatY {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-7px);
+  }
+}
+
+.fade-up {
+  animation: fadeUp 0.7s var(--ease-lux) both;
+}
+
+.modal-enter {
+  animation: modalIn 0.38s var(--ease-lux) both;
+}
+
+.backdrop-enter {
+  animation: backdropIn 0.28s ease both;
+}
+
+.drawer-enter {
+  animation: slideInRight 0.38s var(--ease-lux) both;
+}
+
+.drawer-enter-left {
+  animation: slideInLeft 0.38s var(--ease-lux) both;
+}
+
+.toast-enter {
+  animation: toastIn 0.32s var(--ease-lux) both;
+}
+
+.marquee-track {
+  animation: marquee 36s linear infinite;
+}
+
+.marquee-track:hover {
+  animation-play-state: paused;
+}
+
+.spin-slow {
+  animation: spinSlow 28s linear infinite;
+}
+
+.hero-ken {
+  animation: kenBurns 9s var(--ease-lux) both;
+}
+
+.slide-progress-bar {
+  transform-origin: left center;
+  animation: slideProgress 4s linear forwards;
+}
+
+.diamond-pulse {
+  animation: pulseDot 3.2s ease-in-out infinite;
+}
+
+.float-subtle {
+  animation: floatY 5s ease-in-out infinite;
+}
+
+.page-enter {
+  animation: fadeUp 0.5s var(--ease-lux) both;
+}
+
+.mono-photo {
+  filter: grayscale(100%) contrast(1.06);
+  transition: filter 0.7s var(--ease-lux), transform 0.95s var(--ease-lux);
+}
+
+.group:hover .mono-photo,
+.mono-photo-hover:hover {
+  filter: grayscale(0%) contrast(1.02);
+}
+
+.arch-corners {
+  position: relative;
+}
+
+.arch-corners::before,
+.arch-corners::after {
+  content: "";
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  pointer-events: none;
+  border-color: currentColor;
+  opacity: 0.45;
+  transition: width 0.4s var(--ease-lux), height 0.4s var(--ease-lux), opacity 0.4s var(--ease-lux);
+}
+
+.arch-corners::before {
+  top: 0;
+  left: 0;
+  border-top: 1px solid;
+  border-left: 1px solid;
+}
+
+.arch-corners::after {
+  bottom: 0;
+  right: 0;
+  border-bottom: 1px solid;
+  border-right: 1px solid;
+}
+
+.arch-corners:hover::before,
+.arch-corners:hover::after {
+  width: 18px;
+  height: 18px;
+  opacity: 1;
+}
+
+@keyframes curtainLift {
+  from {
+    clip-path: inset(0 0 0 0);
+  }
+  to {
+    clip-path: inset(0 0 100% 0);
+  }
+}
+
+.curtain-exit {
+  animation: curtainLift 0.85s var(--ease-sharp) forwards;
+}
+
 .lux-home {
   isolation: isolate;
 }
 
-.lux-scroll-hint {
-  animation: luxHint 2.4s ease-in-out infinite;
-}
-
-@keyframes luxHint {
-  0%,
-  100% {
-    opacity: 0.25;
-    transform: translate(-50%, 0);
-  }
-  50% {
-    opacity: 0.7;
-    transform: translate(-50%, 6px);
-  }
-}
-
-.marquee-track {
-  animation-duration: 40s;
-}
-
-.product-card-actions {
-  border-radius: 1px;
-}
-
-.product-card-actions button {
-  letter-spacing: 0.24em;
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+button:focus-visible,
+a:focus-visible {
+  outline: 1px solid #0a0a0a;
+  outline-offset: 2px;
 }
 
 @media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
   .hero-ken,
   .fade-up,
+  .modal-enter,
+  .backdrop-enter,
   .marquee-track,
   .drawer-enter,
-  .lux-scroll-hint {
+  .drawer-enter-left,
+  .toast-enter,
+  .spin-slow,
+  .slide-progress-bar,
+  .diamond-pulse,
+  .float-subtle,
+  .page-enter,
+  .curtain-exit {
     animation: none !important;
   }
 
-  .product-card-actions {
-    transition: none !important;
-    transform: none !important;
-    opacity: 1 !important;
+  .mono-photo {
+    filter: none !important;
+  }
+}
+
+@media print {
+  header,
+  footer,
+  aside,
+  nav,
+  button {
+    display: none !important;
+  }
+
+  body {
+    background: #fff !important;
+    background-image: none !important;
   }
 }

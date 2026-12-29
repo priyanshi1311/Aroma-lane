@@ -1,6 +1,6 @@
 # API documentation
 
-Base URL: `https://aroma-lane.onrender.com/api`
+Base URL: `https://aroma-lane-tj6o.onrender.com/api`
 
 Auth header: `Authorization: Bearer <accessToken>`  
 Guest cart: `x-cart-token: <token>`

@@ -1,5 +1,5 @@
-import { useEffect } from 'react';
-import { Outlet } from 'react-router-dom';
+import { useEffect, useState } from 'react';
+import { Outlet, useLocation } from 'react-router-dom';
 import { useDispatch } from 'react-redux';
 import Header from '../components/Header';
 import Footer from '../components/Footer';
@@ -10,12 +10,67 @@ import { bootstrapAuth } from '../store/authSlice';
 import { fetchCart } from '../store/cartSlice';
 import { SiteProvider, useSiteContent } from '../lib/siteContent';
 
+function BrandIntroCurtain() {
+  const [phase, setPhase] = useState(() => {
+    try {
+      return sessionStorage.getItem('al_intro_seen') ? 'done' : 'show';
+    } catch {
+      return 'done';
+    }
+  });
+
+  useEffect(() => {
+    if (phase !== 'show') return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      setPhase('done');
+      return;
+    }
+    const t1 = setTimeout(() => setPhase('exit'), 900);
+    const t2 = setTimeout(() => {
+      setPhase('done');
+      try {
+        sessionStorage.setItem('al_intro_seen', '1');
+      } catch {
+        /* ignore */
+      }
+    }, 1800);
+    return () => {
+      clearTimeout(t1);
+      clearTimeout(t2);
+    };
+  }, [phase]);
+
+  if (phase === 'done') return null;
+
+  return (
+    <div
+      aria-hidden="true"
+      className={`fixed inset-0 z-[100] flex flex-col items-center justify-center bg-[#0a0a0a] text-white ${
+        phase === 'exit' ? 'curtain-exit' : ''
+      }`}
+    >
+      <div className="relative flex h-28 w-28 items-center justify-center">
+        <svg viewBox="0 0 100 100" className="spin-slow absolute inset-0 h-full w-full text-white/35">
+          <circle cx="50" cy="50" r="47" fill="none" stroke="currentColor" strokeWidth="0.75" strokeDasharray="160 18 40 12" />
+        </svg>
+        <img src="/logo.png" alt="" className="h-20 w-20 rounded-full object-contain invert" />
+      </div>
+      <p className="mt-5 text-[11px] font-medium uppercase tracking-[0.46em] text-white/90">
+        AROMA LANE
+      </p>
+    </div>
+  );
+}
+
 function StoreFrame() {
   const site = useSiteContent();
+  const { pathname } = useLocation();
+
   return (
-    <div className="min-h-screen">
+    <div className="flex min-h-screen flex-col bg-white text-[#0a0a0a]">
+      <BrandIntroCurtain />
       <Header announcement={site?.announcement || ''} />
-      <main>
+      <main key={pathname} className="page-enter flex-1">
         <Outlet />
       </main>
       <Footer />
