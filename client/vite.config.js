@@ -2,15 +2,13 @@ import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 import tailwindcss from '@tailwindcss/vite';
 
-const proxyTarget = process.env.VITE_API_PROXY || 'https://aroma-lane.onrender.com';
-
 export default defineConfig({
   plugins: [react(), tailwindcss()],
   server: {
     port: 5173,
     proxy: {
       '/api': {
-        target: proxyTarget,
+        target: 'https://aroma-lane.onrender.com',
         changeOrigin: true,
       },
     },

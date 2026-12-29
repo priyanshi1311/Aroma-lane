@@ -1,32 +1,16 @@
-import { BrandDiamond } from './BrandMark';
+import { ArabDivider } from './Arabesque';
 
-export function Button({
-  children,
-  variant = 'primary',
-  className = '',
-  ...props
-}) {
+export function Button({ children, variant = 'primary', className = '', ...props }) {
   const base =
-    'btn-ink inline-flex items-center justify-center gap-2 px-6 py-3 text-[11px] font-medium uppercase tracking-[0.22em] disabled:cursor-not-allowed disabled:opacity-40';
+    'inline-flex items-center justify-center gap-2 rounded-sm px-5 py-2.5 text-sm font-medium tracking-wide transition disabled:opacity-50';
   const styles = {
-    primary:
-      'btn-ink-light border border-[#0a0a0a] bg-[#0a0a0a] text-white hover:text-[#0a0a0a]',
-    secondary:
-      'btn-ink-dark border border-white bg-white text-[#0a0a0a] hover:border-white hover:text-white',
-    outline:
-      'btn-ink-dark border border-[#0a0a0a] bg-transparent text-[#0a0a0a] hover:text-white',
-    'outline-light':
-      'btn-ink-light border border-white/60 bg-transparent text-white hover:border-white hover:text-[#0a0a0a]',
-    ghost:
-      'border border-transparent bg-transparent text-[#0a0a0a] hover:bg-[#0a0a0a]/5',
-    danger:
-      'btn-ink-dark border border-rose-800 bg-transparent text-rose-800 hover:bg-rose-900 hover:text-white',
+    primary: 'bg-[#12100e] text-[#f6f1e7] hover:bg-[#c6a15b] hover:text-[#12100e]',
+    secondary: 'bg-[#c6a15b] text-[#12100e] hover:bg-[#d4b483]',
+    outline: 'border border-[#c6a15b] text-[#12100e] hover:bg-[#12100e] hover:text-[#f6f1e7]',
+    ghost: 'text-primary hover:bg-black/5',
   };
   return (
-    <button
-      className={`${base} ${styles[variant] || styles.primary} ${className}`}
-      {...props}
-    >
+    <button className={`${base} ${styles[variant]} ${className}`} {...props}>
       {children}
     </button>
   );
@@ -35,134 +19,70 @@ export function Button({
 export function Input({ className = '', ...props }) {
   return (
     <input
-      className={`w-full border border-[#d6d6d0] bg-white px-3.5 py-2.5 text-sm text-[#0a0a0a] placeholder:text-[#8f8f89] transition-colors focus:border-[#0a0a0a] focus:outline-none ${className}`}
+      className={`w-full rounded-sm border border-border bg-surface px-3 py-2.5 outline-none focus:border-secondary ${className}`}
       {...props}
     />
-  );
-}
-
-export function Select({ className = '', children, ...props }) {
-  return (
-    <select
-      className={`w-full border border-[#d6d6d0] bg-white px-3.5 py-2.5 text-sm text-[#0a0a0a] transition-colors focus:border-[#0a0a0a] focus:outline-none ${className}`}
-      {...props}
-    >
-      {children}
-    </select>
   );
 }
 
 export function Textarea({ className = '', ...props }) {
   return (
     <textarea
-      className={`w-full border border-[#d6d6d0] bg-white px-3.5 py-2.5 text-sm text-[#0a0a0a] placeholder:text-[#8f8f89] transition-colors focus:border-[#0a0a0a] focus:outline-none ${className}`}
+      className={`w-full rounded-sm border border-border bg-surface px-3 py-2.5 outline-none focus:border-secondary ${className}`}
       {...props}
     />
   );
 }
 
-export function Badge({ children, tone = 'dark' }) {
+export function Badge({ children, tone = 'sale' }) {
   const tones = {
-    sale: 'bg-[#0a0a0a] text-white',
-    soft: 'border border-[#0a0a0a]/20 bg-white/95 text-[#0a0a0a] backdrop-blur-sm',
-    dark: 'bg-[#0a0a0a] text-white',
-    light: 'bg-white text-[#0a0a0a]',
-    danger: 'bg-rose-900 text-white',
+    sale: 'bg-accent text-white',
+    soft: 'bg-secondary/15 text-secondary',
+    dark: 'bg-primary text-white',
   };
   return (
-    <span
-      className={`inline-flex items-center px-2.5 py-1 text-[9px] font-medium uppercase tracking-[0.2em] ${tones[tone] || tones.dark}`}
-    >
+    <span className={`inline-flex px-2 py-0.5 text-[10px] font-semibold uppercase tracking-[0.14em] ${tones[tone]}`}>
       {children}
     </span>
   );
 }
 
-export function SectionHeading({
-  eyebrow,
-  title,
-  subtitle,
-  action,
-  align = 'left',
-  theme = 'light',
-  index,
-}) {
-  const isDark = theme === 'dark';
+export function SectionHeading({ eyebrow, title, subtitle, action, align = 'left' }) {
   return (
     <div
-      className={`mb-8 flex flex-wrap gap-6 md:mb-12 ${
-        align === 'center'
-          ? 'flex-col items-center text-center'
-          : 'items-end justify-between border-b pb-6 ' + (isDark ? 'border-white/15' : 'border-[#0a0a0a]/12')
+      className={`mb-6 flex flex-wrap gap-4 md:mb-10 ${
+        align === 'center' ? 'flex-col items-center text-center' : 'items-end justify-between'
       }`}
     >
-      <div className={align === 'center' ? 'max-w-2xl' : 'max-w-2xl'}>
+      <div className={align === 'center' ? 'max-w-2xl' : ''}>
         {eyebrow && (
-          <p
-            className={`eyebrow-label mb-3 ${
-              isDark ? 'text-white/60' : 'text-[#555550]'
-            } ${align === 'center' ? 'justify-center' : ''}`}
-          >
-            {index && <span className="font-mono tracking-widest opacity-60">{index}</span>}
-            <BrandDiamond className="h-1.5 w-1.5" />
-            <span>{eyebrow}</span>
-          </p>
+          <p className="mb-2 text-[11px] uppercase tracking-[0.28em] text-secondary">{eyebrow}</p>
         )}
-        <h2
-          className={`font-display text-[2rem] font-normal leading-[1.06] sm:text-4xl md:text-[3.25rem] ${
-            isDark ? 'text-white' : 'text-[#0a0a0a]'
-          }`}
-          data-lux="heading"
-        >
+        <ArabDivider className={`mb-4 ${align === 'center' ? 'justify-center' : ''}`} />
+        <div className="hidden" data-lux="rule" />
+        <h2 className="font-display text-[1.7rem] leading-tight sm:text-3xl md:text-5xl" data-lux="heading">
           {title}
         </h2>
-        {subtitle && (
-          <p
-            className={`mt-3.5 max-w-xl text-sm leading-relaxed md:text-[15px] ${
-              isDark ? 'text-white/60' : 'text-[#666661]'
-            } ${align === 'center' ? 'mx-auto' : ''}`}
-          >
-            {subtitle}
-          </p>
-        )}
+        {subtitle && <p className="mt-3 max-w-xl text-sm text-muted md:text-base">{subtitle}</p>}
       </div>
       {action}
     </div>
   );
 }
 
-export function Spinner({ light = false, label = 'Loading' }) {
+export function Spinner() {
   return (
-    <div className="flex flex-col items-center justify-center gap-4 py-24">
-      <div className="relative h-11 w-11">
-        <span
-          className={`absolute inset-0 rounded-full border ${
-            light ? 'border-white/20 border-t-white' : 'border-[#0a0a0a]/15 border-t-[#0a0a0a]'
-          } animate-spin`}
-        />
-        <span
-          className={`absolute left-1/2 top-1/2 h-2 w-2 -translate-x-1/2 -translate-y-1/2 rotate-45 ${
-            light ? 'bg-white' : 'bg-[#0a0a0a]'
-          }`}
-        />
-      </div>
-      <span
-        className={`text-[10px] uppercase tracking-[0.28em] ${
-          light ? 'text-white/60' : 'text-[#666661]'
-        }`}
-      >
-        {label}
-      </span>
+    <div className="flex justify-center py-16">
+      <div className="h-8 w-8 animate-spin rounded-full border-2 border-secondary border-t-transparent" />
     </div>
   );
 }
 
 export function EmptyState({ title, children }) {
   return (
-    <div className="border border-[#e3e3de] bg-[#f7f7f5] px-6 py-20 text-center">
-      <BrandDiamond className="mx-auto mb-5 h-3 w-3 text-[#0a0a0a]/40" />
-      <h3 className="font-display text-3xl text-[#0a0a0a]">{title}</h3>
-      {children && <div className="mt-4 text-sm text-[#666661]">{children}</div>}
+    <div className="rounded-sm border border-dashed border-border bg-surface/70 px-6 py-16 text-center">
+      <h3 className="font-display text-2xl">{title}</h3>
+      <div className="mt-3 text-muted">{children}</div>
     </div>
   );
 }

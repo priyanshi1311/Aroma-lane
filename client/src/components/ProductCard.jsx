@@ -3,14 +3,11 @@ import { useDispatch } from 'react-redux';
 import { addToCart } from '../store/cartSlice';
 import { openCart, setQuickView, showToast } from '../store/uiSlice';
 import { inr } from '../lib/api';
-import { resolveProductImages } from '../lib/media';
 import { Badge } from './ui';
 
-export default function ProductCard({ product, dark = false }) {
+export default function ProductCard({ product }) {
   const dispatch = useDispatch();
-  const images = resolveProductImages(product);
-  const primary = images[0]?.url;
-  const secondary = images[1]?.url || primary;
+  const secondary = product.images?.[1]?.url || product.images?.[0]?.url;
 
   async function quickAdd(e) {
     e.preventDefault();
@@ -22,7 +19,7 @@ export default function ProductCard({ product, dark = false }) {
     try {
       await dispatch(addToCart({ productId: product.id, sku: product.defaultSku, qty: 1 })).unwrap();
       dispatch(openCart());
-      dispatch(showToast('Added to cart'));
+      dispatch(showToast('Added to bag'));
     } catch (err) {
       dispatch(showToast(err.message || 'Could not add'));
     }
@@ -31,132 +28,86 @@ export default function ProductCard({ product, dark = false }) {
   function openQuickView(e) {
     e.preventDefault();
     e.stopPropagation();
-    dispatch(setQuickView({ ...product, images }));
+    dispatch(setQuickView(product));
   }
 
   return (
-    <article
-      className={`group flex h-full flex-col transition-all duration-500 ${
-        dark
-          ? 'border border-white/12 bg-[#111110] text-white hover:border-white/40'
-          : 'border border-[#e3e3de] bg-white text-[#0a0a0a] hover:border-[#0a0a0a]'
-      }`}
-    >
-      {/* Image Frame */}
-      <div className={`relative overflow-hidden ${dark ? 'bg-[#1a1a18]' : 'bg-[#f4f4f2]'}`}>
-        <Link to={`/products/${product.slug}`} className="relative block aspect-[3/4] overflow-hidden">
-          {primary ? (
+    <article className="group flex h-full flex-col bg-[#faf6f1] px-2 pb-4 pt-2 text-center text-[#1c1a17] sm:px-3 sm:pb-6 sm:pt-3">
+      <div className="relative bg-[#f3ece3] p-2.5">
+        <span aria-hidden className="pointer-events-none absolute left-1.5 top-1.5 h-3.5 w-3.5 border-l border-t border-[#b8956a]" />
+        <span aria-hidden className="pointer-events-none absolute right-1.5 top-1.5 h-3.5 w-3.5 border-r border-t border-[#b8956a]" />
+        <span aria-hidden className="pointer-events-none absolute bottom-1.5 left-1.5 h-3.5 w-3.5 border-b border-l border-[#b8956a]" />
+        <span aria-hidden className="pointer-events-none absolute bottom-1.5 right-1.5 h-3.5 w-3.5 border-b border-r border-[#b8956a]" />
+
+        <Link to={`/products/${product.slug}`} className="relative block overflow-hidden">
+          {product.images?.[0]?.url ? (
             <img
-              src={primary}
+              src={product.images[0].url}
               alt={product.name}
-              className="h-full w-full object-cover transition duration-[900ms] ease-out group-hover:scale-[1.05]"
+              className="aspect-[3/4] w-full object-cover transition duration-[1200ms] ease-out group-hover:scale-[1.05]"
               loading="lazy"
             />
           ) : (
-            <div className="flex h-full items-center justify-center text-[10px] uppercase tracking-[0.24em] text-[#666661]">
+            <div className="flex aspect-[3/4] items-center justify-center text-[10px] uppercase tracking-[0.22em] !text-[#8a8178]">
               No image
             </div>
           )}
-
-          {secondary && secondary !== primary && (
+          {secondary && secondary !== product.images?.[0]?.url && (
             <img
               src={secondary}
               alt=""
-              className="absolute inset-0 h-full w-full object-cover opacity-0 transition duration-[900ms] ease-out group-hover:scale-[1.04] group-hover:opacity-100"
+              className="absolute inset-0 h-full w-full object-cover opacity-0 transition duration-[1200ms] group-hover:opacity-100"
               loading="lazy"
             />
           )}
-
-          {/* Top badges */}
           <div className="pointer-events-none absolute left-3 top-3 z-10 flex flex-col items-start gap-1.5">
-            {product.discountPercent > 0 && (
-              <Badge tone={dark ? 'light' : 'dark'}>−{product.discountPercent}%</Badge>
-            )}
+            {product.discountPercent > 0 && <Badge>{product.discountPercent}% off</Badge>}
             {product.newArrival && <Badge tone="soft">New</Badge>}
-            {product.bestseller && <Badge tone={dark ? 'soft' : 'dark'}>Bestseller</Badge>}
-            {!product.inStock && <Badge tone="danger">Sold out</Badge>}
+            {product.bestseller && <Badge tone="dark">Bestseller</Badge>}
+            {!product.inStock && <Badge tone="dark">Sold out</Badge>}
           </div>
         </Link>
+      </div>
 
-        {/* Compact Rectangular Hover/Focus Action Bar */}
-        <div className="pointer-events-none absolute inset-x-3 bottom-3 z-20 grid translate-y-3 grid-cols-[1fr_auto] gap-1.5 opacity-0 transition-all duration-300 ease-out group-hover:pointer-events-auto group-hover:translate-y-0 group-hover:opacity-100 group-focus-within:pointer-events-auto group-focus-within:translate-y-0 group-focus-within:opacity-100">
+      <div className="flex flex-1 flex-col items-center px-1 pt-3 sm:px-2 sm:pt-5">
+        <p className="text-[9px] uppercase tracking-[0.16em] !text-[#a68456] sm:text-[10px] sm:tracking-[0.28em]">
+          {product.brand?.name}
+        </p>
+        <Link
+          to={`/products/${product.slug}`}
+          className="mt-2 font-display text-lg leading-tight !text-[#1c1a17] transition duration-300 group-hover:!text-[#8d7344] sm:text-[1.65rem] sm:leading-none"
+        >
+          {product.name}
+        </Link>
+        <span aria-hidden className="mt-3 h-px w-10 bg-[#c4a574]" />
+        <p className="mt-3 text-sm tracking-wide">
+          <span className="!text-[#1c1a17]">{inr(product.fromPrice)}</span>
+          {product.fromMrp > product.fromPrice && (
+            <span className="ml-2 text-xs !text-[#a3988c] line-through">{inr(product.fromMrp)}</span>
+          )}
+        </p>
+        {product.ratingCount > 0 && (
+          <p className="mt-1.5 text-[11px] tracking-[0.12em] !text-[#8a8178]">
+            <span className="!text-[#c4a574]">✦</span> {Number(product.ratingAvg).toFixed(1)} · {product.ratingCount} reviews
+          </p>
+        )}
+
+        <div className="mt-auto flex flex-col items-center justify-center gap-2 pt-3 sm:flex-row sm:gap-4 sm:pt-4">
           <button
             type="button"
             onClick={quickAdd}
             disabled={!product.inStock}
-            className={`h-9 border px-3 text-[9px] font-medium uppercase tracking-[0.18em] transition disabled:cursor-not-allowed disabled:opacity-45 ${
-              dark
-                ? 'border-white bg-white text-[#0a0a0a] hover:bg-[#e5e5e0]'
-                : 'border-[#0a0a0a] bg-[#0a0a0a] text-white hover:bg-[#232321]'
-            }`}
+            className="whitespace-nowrap rounded-full border border-[#c4a574] bg-transparent px-3 py-1.5 text-[10px] uppercase tracking-[0.12em] !text-[#1c1a17] transition duration-300 hover:border-[#1c1a17] hover:bg-[#1c1a17] hover:!text-[#faf6f1] disabled:cursor-not-allowed disabled:opacity-40"
           >
-            {product.inStock ? 'Add to Cart' : 'Sold Out'}
+            Add to bag
           </button>
-
           <button
             type="button"
             onClick={openQuickView}
-            className={`h-9 border px-3.5 text-[9px] font-medium uppercase tracking-[0.18em] transition ${
-              dark
-                ? 'border-white/40 bg-black/80 text-white hover:border-white hover:bg-white hover:text-[#0a0a0a]'
-                : 'border-[#0a0a0a] bg-white/95 text-[#0a0a0a] hover:bg-[#0a0a0a] hover:text-white'
-            }`}
+            className="text-[10px] uppercase tracking-[0.14em] !text-[#8d7344] transition hover:underline hover:underline-offset-4"
           >
             View
           </button>
-        </div>
-      </div>
-
-      {/* Minimal Product Info Only */}
-      <div className="flex flex-1 flex-col p-4 sm:p-5">
-        <div className="flex items-center justify-between gap-2">
-          <p
-            className={`truncate text-[9px] font-medium uppercase tracking-[0.24em] ${
-              dark ? 'text-white/55' : 'text-[#666661]'
-            }`}
-          >
-            {product.brand?.name || 'AROMA LANE'}
-          </p>
-          {product.concentration && (
-            <span
-              className={`shrink-0 text-[9px] uppercase tracking-[0.18em] ${
-                dark ? 'text-white/45' : 'text-[#8f8f89]'
-              }`}
-            >
-              {product.concentration}
-            </span>
-          )}
-        </div>
-
-        <Link
-          to={`/products/${product.slug}`}
-          className={`mt-2 font-display text-xl leading-tight transition-opacity duration-300 group-hover:opacity-75 sm:text-[1.45rem] ${
-            dark ? 'text-white' : 'text-[#0a0a0a]'
-          }`}
-        >
-          {product.name}
-        </Link>
-
-        <div
-          className={`mt-auto flex items-baseline justify-between gap-2 border-t pt-3 mt-4 ${
-            dark ? 'border-white/10' : 'border-[#ecece7]'
-          }`}
-        >
-          <div className="flex items-baseline gap-2">
-            <span className={`text-sm font-semibold tabular-nums ${dark ? 'text-white' : 'text-[#0a0a0a]'}`}>
-              {inr(product.fromPrice)}
-            </span>
-            {product.fromMrp > product.fromPrice && (
-              <span className={`text-[11px] tabular-nums line-through ${dark ? 'text-white/40' : 'text-[#8f8f89]'}`}>
-                {inr(product.fromMrp)}
-              </span>
-            )}
-          </div>
-          {product.ratingCount > 0 && (
-            <span className={`text-[10px] tracking-wider ${dark ? 'text-white/55' : 'text-[#666661]'}`}>
-              ★ {Number(product.ratingAvg).toFixed(1)}
-            </span>
-          )}
         </div>
       </div>
     </article>

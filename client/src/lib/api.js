@@ -1,8 +1,6 @@
 import axios from 'axios';
 
-const API_ORIGIN =
-  import.meta.env.VITE_API_URL ||
-  (import.meta.env.DEV ? '/api' : 'https://aroma-lane.onrender.com/api');
+const API_ORIGIN = 'https://aroma-lane.onrender.com/api';
 
 const api = axios.create({
   baseURL: API_ORIGIN,
@@ -24,12 +22,7 @@ api.interceptors.response.use(
   },
   async (error) => {
     const original = error.config;
-    if (
-      error.response?.status === 401 &&
-      original &&
-      !original._retry &&
-      localStorage.getItem('al_refresh')
-    ) {
+    if (error.response?.status === 401 && !original._retry && localStorage.getItem('al_refresh')) {
       original._retry = true;
       try {
         const { data } = await axios.post(`${API_ORIGIN}/auth/refresh`, {
@@ -42,11 +35,7 @@ api.interceptors.response.use(
       } catch {
         localStorage.removeItem('al_access');
         localStorage.removeItem('al_refresh');
-        window.dispatchEvent(new Event('al:unauthorized'));
       }
-    } else if (error.response?.status === 401 && !localStorage.getItem('al_refresh')) {
-      localStorage.removeItem('al_access');
-      window.dispatchEvent(new Event('al:unauthorized'));
     }
     return Promise.reject(error);
   }

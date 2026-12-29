@@ -52,10 +52,10 @@ const chapters = [
 export default function GuideAdmin() {
   return (
     <div className="max-w-3xl">
-        <h2 className="font-display text-3xl text-[#0a0a0a]">Guide Book</h2>
-      <p className="mt-2 text-sm text-[#666661]">
+      <h1 className="font-display text-3xl">Guide book</h1>
+      <p className="mt-2 text-sm text-muted">
         How to run AROMA LANE from this panel. A printable copy is also at{' '}
-        <a className="font-medium text-[#0a0a0a] underline underline-offset-4" href="/admin-guidebook.html" target="_blank" rel="noreferrer">
+        <a className="text-secondary underline" href="/admin-guidebook.html" target="_blank" rel="noreferrer">
           /admin-guidebook.html
         </a>
         .

@@ -1,5 +1,5 @@
 import { configureStore } from '@reduxjs/toolkit';
-import authReducer, { logout } from './authSlice';
+import authReducer from './authSlice';
 import cartReducer from './cartSlice';
 import uiReducer from './uiSlice';
 
@@ -10,9 +10,3 @@ export const store = configureStore({
     ui: uiReducer,
   },
 });
-
-if (typeof window !== 'undefined') {
-  window.addEventListener('al:unauthorized', () => {
-    store.dispatch(logout());
-  });
-}
