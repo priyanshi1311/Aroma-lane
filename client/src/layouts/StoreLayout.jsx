@@ -6,6 +6,7 @@ import Footer from '../components/Footer';
 import CartDrawer from '../components/CartDrawer';
 import QuickView from '../components/QuickView';
 import Toast from '../components/Toast';
+import ScrollScrubVideoBackdrop from '../components/ScrollScrubVideoBackdrop';
 import { bootstrapAuth } from '../store/authSlice';
 import { fetchCart } from '../store/cartSlice';
 import { SiteProvider, useSiteContent } from '../lib/siteContent';
@@ -108,6 +109,7 @@ function StoreFrame() {
         isDark ? 'bg-[#25211D] text-[#FAF7F2]' : 'bg-white text-[#0a0a0a]'
       }`}
     >
+      <ScrollScrubVideoBackdrop isDark={isDark} />
       <BrandIntroCurtain />
       <VelvetRouteTransition pathname={pathname} />
       <Header announcement={site?.announcement || ''} />

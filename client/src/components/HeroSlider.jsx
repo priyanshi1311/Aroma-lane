@@ -81,10 +81,10 @@ export default function HeroSlider({ slides = [], homeData = {} }) {
     <section
       aria-label="Featured collections"
       data-lux="hero"
-      className={`relative overflow-hidden border-b transition-colors duration-700 ${
+      className={`relative overflow-hidden border-b backdrop-blur-[2px] transition-colors duration-700 ${
         isDark
-          ? 'border-white/15 bg-[#25211D] text-[#FAF7F2]'
-          : 'border-[#e3e3de] bg-[#f7f7f5] text-[#0a0a0a]'
+          ? 'border-white/15 bg-[#25211D]/65 text-[#FAF7F2]'
+          : 'border-[#e3e3de] bg-[#f7f7f5]/55 text-[#0a0a0a]'
       }`}
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
