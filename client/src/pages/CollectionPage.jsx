@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { Link, useParams, useSearchParams } from 'react-router-dom';
 import api from '../lib/api';
 import { resolveCollectionImage } from '../lib/media';
+import { useTheme } from '../lib/theme';
 import ProductCard from '../components/ProductCard';
 import Seo from '../components/Seo';
 import { BrandDiamond } from '../components/BrandMark';
@@ -180,11 +181,12 @@ export default function CollectionPage() {
     );
   }
 
+  const { theme } = useTheme();
   const heroImage = resolveCollectionImage(data.collection);
   const currentMin = params.get('minPrice') || '';
   const currentMax = params.get('maxPrice') || '';
   const meta = COLLECTION_COPY[slug] || { tag: 'Curated Collection', theme: 'dark' };
-  const isLightHero = meta.theme === 'light';
+  const isLightHero = theme !== 'dark' && meta.theme === 'light';
 
   return (
     <div className="bg-transparent pb-24">
