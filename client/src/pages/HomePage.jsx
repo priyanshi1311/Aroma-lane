@@ -1,15 +1,24 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import api, { inr } from '../lib/api';
+import {
+  resolveBannerImage,
+  resolveBrandImage,
+  resolveCollectionImage,
+  resolveProductImages,
+  resolveStoryImage,
+} from '../lib/media';
 import ProductCard from '../components/ProductCard';
+import HeroSlider from '../components/HeroSlider';
+import ScrollAtmosphere from '../components/ScrollAtmosphere';
 import Seo from '../components/Seo';
+import { BrandDiamond } from '../components/BrandMark';
 import { Button, SectionHeading, Spinner } from '../components/ui';
 import useLuxuryHomeMotion from '../hooks/useLuxuryHomeMotion';
 
 export default function HomePage() {
   const rootRef = useRef(null);
   const [data, setData] = useState(null);
-  const [slide, setSlide] = useState(0);
 
   useLuxuryHomeMotion(rootRef, Boolean(data && !data.error));
 
@@ -28,272 +37,152 @@ export default function HomePage() {
     };
   }, []);
 
-  useEffect(() => {
-    if (!data?.banners?.length) return;
-    const heroes = data.banners.filter((b) => b.placement === 'hero');
-    if (heroes.length < 2) return;
-    const t = setInterval(() => setSlide((s) => (s + 1) % heroes.length), 7000);
-    return () => clearInterval(t);
-  }, [data]);
-
-  if (!data) return <Spinner />;
+  if (!data) return <Spinner label="Preparing Atelier" />;
   if (data.error) {
     return (
-      <div className="container-pad py-20 text-center">
-        <p>Could not load the storefront. Is the API running on port 5000?</p>
+      <div className="container-pad py-28 text-center">
+        <BrandDiamond className="mx-auto mb-5 h-3 w-3 text-[#0a0a0a]/40" />
+        <h2 className="font-display text-3xl text-[#0a0a0a]">Storefront Unavailable</h2>
+        <p className="mt-2 text-sm text-[#666661]">Could not connect to the API. Please try again shortly.</p>
       </div>
     );
   }
 
   const heroes = (data.banners || []).filter((b) => b.placement === 'hero');
-  const hero = heroes[slide] || heroes[0];
-  const promo = data.banners.find((b) => b.placement === 'promo');
+  const promo = (data.banners || []).find((b) => b.placement === 'promo');
   const copy = data.content?.home || {};
   const trustItems = data.content?.trustItems?.length
     ? data.content.trustItems
-    : ['Authentic sealed bottles', 'Honest decants', 'Free shipping above ₹999'];
-  const shopName = data.content?.storeName || 'AROMA LANE';
+    : ['Authentic sealed bottles', 'Honest decants', 'Free shipping above ₹999', 'Complimentary samples', 'Partial COD available'];
+
   const giftPool = [
     ...(data.giftSets || []),
     ...(data.featured || []),
     ...(data.bestsellers || []),
   ];
-  const gifts = giftPool.filter((p, i, arr) => p?.id && arr.findIndex((x) => x.id === p.id) === i).slice(0, 3);
+  const gifts = giftPool
+    .filter((p, i, arr) => p?.id && arr.findIndex((x) => x.id === p.id) === i)
+    .slice(0, 3);
   const styleTiles = (data.featuredCollections || []).slice(0, 3);
   const notes = data.scentFamilies || [];
 
+  const rawStories = data.stories || [];
+  const hasForHerStory = rawStories.some(
+    (s) => s.href === '/collections/for-her' || String(s.title || '').toLowerCase() === 'for her'
+  );
+  const forHerCollection = (data.featuredCollections || []).find((c) => c.slug === 'for-her');
+  const forHerImage = forHerCollection?.image || data.forHer?.[0]?.images?.[0]?.url || '';
+  const stories = hasForHerStory
+    ? rawStories
+    : [
+        ...rawStories.slice(0, 1),
+        ...(forHerImage
+          ? [{ _id: 'story-for-her', title: 'For Her', href: '/collections/for-her', image: forHerImage }]
+          : []),
+        ...rawStories.slice(1),
+      ];
+
   return (
-    <div ref={rootRef} className="lux-home relative">
-      <Seo title="Premium Perfumes & Decants" description="Shop AROMA LANE for authentic perfumes, decants, and gift sets." />
+    <div ref={rootRef} className="lux-home relative overflow-x-clip">
+      <Seo
+        title="Architectural Perfumes & Decants"
+        description="Shop AROMA LANE for authentic sealed perfumes, honest decants, and curated gift sets."
+      />
 
-      {hero && (
-        <section className="relative bg-[#120f0c]" data-lux="hero">
-          <Link to={hero.href || '/collections/bestsellers'} className="block">
-            <img
-              key={hero._id || slide}
-              src={hero.image}
-              alt={hero.title || shopName}
-              className="mx-auto block h-auto w-full object-contain md:max-h-[calc(100vh-6.5rem)]"
-            />
-          </Link>
-          {heroes.length > 1 && (
-            <>
-              <button
-                type="button"
-                aria-label="Previous banner"
-                onClick={() => setSlide((s) => (s - 1 + heroes.length) % heroes.length)}
-                className="absolute left-3 top-1/2 z-[2] flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full bg-black/35 text-lg text-white backdrop-blur-sm transition hover:bg-black/55"
-              >
-                ‹
-              </button>
-              <button
-                type="button"
-                aria-label="Next banner"
-                onClick={() => setSlide((s) => (s + 1) % heroes.length)}
-                className="absolute right-3 top-1/2 z-[2] flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full bg-black/35 text-lg text-white backdrop-blur-sm transition hover:bg-black/55"
-              >
-                ›
-              </button>
-              <div className="absolute bottom-3 left-1/2 z-[2] flex -translate-x-1/2 gap-2">
-                {heroes.map((h, i) => (
-                  <button
-                    key={h._id || i}
-                    type="button"
-                    aria-label={`Banner ${i + 1}`}
-                    onClick={() => setSlide(i)}
-                    className={`h-1.5 rounded-full transition-all ${i === slide ? 'w-6 bg-[#c6a15b]' : 'w-1.5 bg-white/70'}`}
-                  />
-                ))}
-              </div>
-            </>
-          )}
-        </section>
-      )}
+      {/* 00 — Monochrome Editorial Hero Slider */}
+      <HeroSlider slides={heroes} homeData={data} />
 
-      <section className="border-b border-border bg-surface/60 py-8" data-lux="section">
-        <div className="container-pad flex gap-6 overflow-x-auto pb-1 md:justify-center md:gap-10" data-lux="stories">
-          {(data.stories || []).map((s) => (
-            <Link key={s._id} to={s.href} className="group min-w-[72px] shrink-0 text-center sm:min-w-[88px]">
-              <div className="mx-auto h-[72px] w-[72px] overflow-hidden rounded-full border border-secondary/40 p-[3px] transition group-hover:border-secondary sm:h-[88px] sm:w-[88px]">
-                <img
-                  src={s.image}
-                  alt={s.title}
-                  className="h-full w-full rounded-full object-cover transition duration-700 group-hover:scale-110"
-                />
-              </div>
-              <p className="mt-3 text-[11px] uppercase tracking-[0.16em] text-muted transition group-hover:text-text">{s.title}</p>
-            </Link>
-          ))}
-        </div>
-      </section>
-
-      <section className="overflow-hidden border-y border-[#c6a15b]/50 bg-[#0e0c0a] py-3.5 text-[#f6f1e7]">
-        <div className="marquee-track flex w-max gap-14 whitespace-nowrap px-4 text-[11px] uppercase tracking-[0.22em] text-white/70">
-          {[...trustItems, ...trustItems].map((item, i) => (
-            <span key={i} className="inline-flex items-center gap-14">
-              <span className="text-secondary">✦</span> {item}
-            </span>
-          ))}
-        </div>
-      </section>
-
-      <section className="container-pad py-16 md:py-24" data-lux="section">
-        <SectionHeading
-          eyebrow={copy.gifts?.eyebrow || 'Gifting'}
-          title={copy.gifts?.title || 'Gifts that smell like celebration'}
-          subtitle={copy.gifts?.subtitle}
-          action={
-            <Link to={copy.gifts?.href || '/collections/gift-sets'} className="text-sm uppercase tracking-[0.16em] text-secondary">
-              {copy.gifts?.cta || 'View all gifts →'}
-            </Link>
-          }
-        />
-        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3" data-lux="stagger">
-          {gifts.slice(0, 3).map((p) => (
-            <Link key={p.id} to={`/products/${p.slug}`} className="group relative overflow-hidden bg-[#efe8dc]">
-              <div className="aspect-[4/5] overflow-hidden" data-lux="clip">
-                <img
-                  src={p.images?.[0]?.url}
-                  alt={p.name}
-                  data-lux="parallax"
-                  data-speed="12"
-                  className="h-[118%] w-full object-cover will-change-transform"
-                />
-              </div>
-              <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/75 via-black/35 to-transparent p-5 text-white">
-                <p className="text-[10px] uppercase tracking-[0.2em] text-secondary">{p.brand?.name}</p>
-                <p className="mt-1 font-display text-2xl">{p.name}</p>
-                <div className="mt-3 flex items-center justify-between gap-3">
-                  <span className="text-sm">{inr(p.fromPrice)}</span>
-                  <span className="border border-white/40 px-3 py-1.5 text-[10px] uppercase tracking-[0.16em] transition group-hover:border-secondary group-hover:bg-secondary">
-                    Shop set
-                  </span>
-                </div>
-              </div>
-            </Link>
-          ))}
-        </div>
-      </section>
-
-      <section className="bg-[#0e0c0a] py-16 text-[#f6f1e7] md:py-24" data-lux="section">
-        <div className="container-pad">
-          <SectionHeading
-            eyebrow={copy.bestsellers?.eyebrow || 'Bestsellers'}
-            title={copy.bestsellers?.title || 'Everyone’s favourite'}
-            subtitle={copy.bestsellers?.subtitle}
-            action={
-              <Link to={copy.bestsellers?.href || '/collections/bestsellers'} className="text-sm uppercase tracking-[0.16em] text-secondary">
-                {copy.bestsellers?.cta || 'View all →'}
-              </Link>
-            }
-          />
-          <div
-            className="grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-4 md:gap-6 [&_.text-muted]:text-white/50 [&_a]:text-[#f6f1ea] [&_article]:text-[#f6f1ea]"
-            data-lux="stagger"
-          >
-            {data.bestsellers.map((p) => (
-              <ProductCard key={p.id} product={p} />
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {styleTiles.length > 0 && (
-        <section className="container-pad py-16 md:py-24" data-lux="section">
-          <SectionHeading
-            align="center"
-            eyebrow={copy.edit?.eyebrow || 'The edit'}
-            title={copy.edit?.title || 'Shop by mood'}
-            subtitle={copy.edit?.subtitle}
-          />
-          <div className="grid gap-4 md:grid-cols-3" data-lux="stagger">
-            {styleTiles.map((c, i) => (
-              <Link
-                key={c._id}
-                to={`/collections/${c.slug}`}
-                className={`group relative min-h-[260px] overflow-hidden bg-black sm:min-h-[360px] md:min-h-[440px] ${i === 1 ? 'md:translate-y-8' : ''}`}
-                data-lux="clip"
-              >
-                {c.image && (
-                  <img
-                    src={c.image}
-                    alt={c.name}
-                    data-lux="parallax"
-                    data-speed="16"
-                    className="absolute inset-0 h-[125%] w-full object-cover opacity-85 will-change-transform"
-                  />
-                )}
-                <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent" />
-                <div className="absolute inset-x-0 bottom-0 p-6 text-white">
-                  <p className="text-[10px] uppercase tracking-[0.24em] text-secondary">Collection</p>
-                  <p className="mt-2 font-display text-3xl md:text-4xl">{c.name}</p>
-                  {c.description && <p className="mt-2 line-clamp-2 text-sm text-white/70">{c.description}</p>}
-                  <span className="mt-5 inline-block text-xs uppercase tracking-[0.2em] underline-offset-4 group-hover:underline">
-                    Shop now
-                  </span>
-                </div>
-              </Link>
-            ))}
-          </div>
-        </section>
-      )}
-
-      {promo && (
-        <section className="relative min-h-[56vh] overflow-hidden" data-lux="promo">
-          <img
-            src={promo.image}
-            alt=""
-            data-lux="promo-media"
-            className="absolute inset-0 h-full w-full scale-110 object-cover will-change-transform"
-          />
-          <div className="absolute inset-0 bg-black/55" />
-          <div className="container-pad relative flex min-h-[56vh] items-center py-16">
-            <div className="max-w-xl text-white" data-lux="promo-copy">
-              <p className="text-[11px] uppercase tracking-[0.3em] text-secondary">{promo.eyebrow || 'Limited edit'}</p>
-              <h2 className="mt-3 font-display text-4xl md:text-6xl">{promo.title}</h2>
-              <p className="mt-4 text-white/75">{promo.subtitle}</p>
-              <Link to={promo.href || '/collections/gift-sets'} className="mt-8 inline-block">
-                <Button variant="secondary" className="px-8 py-3">
-                  {promo.ctaLabel || 'Discover'}
-                </Button>
-              </Link>
+      {/* 01 — Story Rings / Quick Collection Strip */}
+      {stories.length > 0 && (
+        <section className="border-b border-[#e3e3de] bg-white py-12 md:py-16" data-lux="section">
+          <div className="container-pad">
+            <div
+              className="flex gap-6 overflow-x-auto pb-2 md:justify-center md:gap-12"
+              data-lux="stories"
+            >
+              {stories.map((s) => (
+                <Link
+                  key={s._id}
+                  to={s.href}
+                  className="group min-w-[82px] shrink-0 text-center sm:min-w-[98px]"
+                >
+                  <div className="relative mx-auto h-[82px] w-[82px] rounded-full border border-[#0a0a0a]/20 p-1.5 transition-all duration-500 group-hover:border-[#0a0a0a] sm:h-[98px] sm:w-[98px]">
+                    <img
+                      src={resolveStoryImage(s)}
+                      alt={s.title}
+                      className="h-full w-full rounded-full object-cover transition-transform duration-700 group-hover:scale-110"
+                      loading="lazy"
+                    />
+                  </div>
+                  <p className="mt-3 text-[10px] font-medium uppercase tracking-[0.22em] text-[#555550] transition group-hover:text-[#0a0a0a]">
+                    {s.title}
+                  </p>
+                </Link>
+              ))}
             </div>
           </div>
         </section>
       )}
 
-      {notes.length > 0 && (
-        <section className="container-pad py-16 md:py-24" data-lux="section">
+      {/* Architectural Ticker Band */}
+      <section className="overflow-hidden border-b border-white/10 bg-[#0a0a0a] py-4 text-white">
+        <div className="marquee-track flex w-max items-center gap-14 whitespace-nowrap px-4 text-[10px] font-medium uppercase tracking-[0.28em] text-white/80">
+          {[...trustItems, ...trustItems, ...trustItems].map((item, i) => (
+            <span key={i} className="inline-flex items-center gap-14">
+              <span>{item}</span>
+              <BrandDiamond className="h-1.5 w-1.5 text-white/40" />
+            </span>
+          ))}
+        </div>
+      </section>
+
+      {/* 02 — Gift Sets Editorial Trio (White) */}
+      {gifts.length > 0 && (
+        <section className="container-pad py-20 md:py-28" data-lux="section">
           <SectionHeading
-            align="center"
-            eyebrow={copy.notes?.eyebrow || 'Notes'}
-            title={copy.notes?.title || 'Shop by scent family'}
-            subtitle={copy.notes?.subtitle}
-          />
-          <div className="grid grid-cols-2 gap-3 md:grid-cols-3 md:gap-5" data-lux="stagger">
-            {notes.map((c) => (
+            index="01"
+            eyebrow={copy.gifts?.eyebrow || 'Gifting'}
+            title={copy.gifts?.title || 'Gifts that smell like celebration'}
+            subtitle={copy.gifts?.subtitle}
+            action={
               <Link
-                key={c._id}
-                to={`/collections/${c.slug}`}
-                className="group relative aspect-[5/4] overflow-hidden bg-[#efe8dc]"
-                data-lux="clip"
+                to={copy.gifts?.href || '/collections/gift-sets'}
+                className="ink-link text-[11px] font-medium uppercase tracking-[0.22em] text-[#0a0a0a]"
               >
-                {c.image && (
+                {copy.gifts?.cta || 'View all gifts →'}
+              </Link>
+            }
+          />
+          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3" data-lux="stagger">
+            {gifts.map((p, idx) => (
+              <Link
+                key={p.id}
+                to={`/products/${p.slug}`}
+                className="arch-corners group relative overflow-hidden border border-[#e3e3de] bg-white transition-colors hover:border-[#0a0a0a]"
+              >
+                <div className="aspect-[4/5] overflow-hidden bg-[#f4f4f2]" data-lux="clip">
                   <img
-                    src={c.image}
-                    alt={c.name}
+                    src={resolveProductImages(p)[0]?.url}
+                    alt={p.name}
                     data-lux="parallax"
                     data-speed="10"
-                    className="absolute inset-0 h-[120%] w-full object-cover will-change-transform"
+                    className="h-[116%] w-full object-cover will-change-transform transition-transform duration-700 group-hover:scale-105"
+                    loading="lazy"
                   />
-                )}
-                <div className="absolute inset-0 bg-black/35 transition group-hover:bg-black/45" />
-                <div className="absolute inset-0 flex items-end p-5">
-                  <div>
-                    <p className="font-display text-2xl text-white md:text-3xl">{c.name}</p>
-                    <p className="mt-1 text-[10px] uppercase tracking-[0.2em] text-white/70 opacity-0 transition group-hover:opacity-100">
-                      Explore →
-                    </p>
+                </div>
+                <div className="border-t border-[#e3e3de] bg-white p-5">
+                  <div className="flex items-center justify-between text-[10px] uppercase tracking-[0.22em] text-[#666661]">
+                    <span>{p.brand?.name}</span>
+                    <span className="font-mono">0{idx + 1}</span>
+                  </div>
+                  <p className="mt-2 font-display text-2xl text-[#0a0a0a]">{p.name}</p>
+                  <div className="mt-4 flex items-center justify-between">
+                    <span className="text-sm font-medium tabular-nums text-[#0a0a0a]">
+                      {inr(p.fromPrice)}
+                    </span>
+                    <span className="ink-link text-[10px] font-medium uppercase tracking-[0.22em] text-[#0a0a0a]">
+                      Shop Set →
+                    </span>
                   </div>
                 </div>
               </Link>
@@ -302,73 +191,263 @@ export default function HomePage() {
         </section>
       )}
 
-      <section className="border-y border-border bg-surface" data-lux="section">
-        <div className="container-pad grid items-center gap-10 py-16 md:grid-cols-2 md:py-24">
+      {/* 03 — Bestsellers Showcase (Obsidian Black with WebGL Silver Mist) */}
+      <section
+        className="relative overflow-hidden bg-[#0a0a0a] py-20 text-white md:py-28"
+        data-lux="section"
+      >
+        <ScrollAtmosphere className="opacity-70" />
+        <div className="container-pad relative z-10">
+          <SectionHeading
+            index="02"
+            theme="dark"
+            eyebrow={copy.bestsellers?.eyebrow || 'Bestsellers'}
+            title={copy.bestsellers?.title || 'Everyone’s favourite'}
+            subtitle={copy.bestsellers?.subtitle}
+            action={
+              <Link
+                to={copy.bestsellers?.href || '/collections/bestsellers'}
+                className="ink-link text-[11px] font-medium uppercase tracking-[0.22em] text-white"
+              >
+                {copy.bestsellers?.cta || 'View all →'}
+              </Link>
+            }
+          />
+          <div className="grid grid-cols-2 gap-4 md:grid-cols-4 md:gap-6" data-lux="stagger">
+            {(data.bestsellers || []).map((p) => (
+              <ProductCard key={p.id} product={p} dark />
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* 04 — Shop by Mood / Staggered Editorial Trio (Alabaster) */}
+      {styleTiles.length > 0 && (
+        <section className="border-b border-[#e3e3de] bg-[#f7f7f5] py-20 md:py-28" data-lux="section">
+          <div className="container-pad">
+            <SectionHeading
+              index="03"
+              align="center"
+              eyebrow={copy.edit?.eyebrow || 'The Edit'}
+              title={copy.edit?.title || 'Shop by mood'}
+              subtitle={copy.edit?.subtitle}
+            />
+            <div className="grid gap-6 md:grid-cols-3 md:pb-10" data-lux="stagger">
+              {styleTiles.map((c, i) => (
+                <Link
+                  key={c._id}
+                  to={`/collections/${c.slug}`}
+                  className={`group relative min-h-[340px] overflow-hidden border border-[#0a0a0a]/15 bg-[#0a0a0a] md:min-h-[460px] ${
+                    i === 1 ? 'md:translate-y-10' : ''
+                  }`}
+                  data-lux="clip"
+                >
+                  {c.image && (
+                    <img
+                      src={resolveCollectionImage(c)}
+                      alt={c.name}
+                      data-lux="parallax"
+                      data-speed="14"
+                      className="absolute inset-0 h-[124%] w-full object-cover opacity-85 will-change-transform transition-transform duration-700 group-hover:scale-105"
+                      loading="lazy"
+                    />
+                  )}
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/25 to-transparent" />
+                  <div className="absolute inset-x-0 bottom-0 p-7 text-white">
+                    <p className="font-mono text-[10px] uppercase tracking-[0.26em] text-white/60">
+                      Collection 0{i + 1}
+                    </p>
+                    <p className="mt-2 font-display text-3xl md:text-4xl">{c.name}</p>
+                    {c.description && (
+                      <p className="mt-2 line-clamp-2 text-xs leading-relaxed text-white/70">
+                        {c.description}
+                      </p>
+                    )}
+                    <span className="ink-link mt-5 text-[10px] font-medium uppercase tracking-[0.22em] text-white">
+                      Explore Collection →
+                    </span>
+                  </div>
+                </Link>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
+
+      {/* 05 — Full-bleed Monochrome Campaign Promo Band */}
+      {promo && (
+        <section
+          className="relative min-h-[60vh] overflow-hidden bg-[#0a0a0a]"
+          data-lux="promo"
+        >
+          <img
+            src={resolveBannerImage(promo, 0)}
+            alt={promo.title || ''}
+            data-lux="promo-media"
+            className="absolute inset-0 h-full w-full scale-110 object-cover will-change-transform"
+            loading="lazy"
+          />
+          <div className="absolute inset-0 bg-gradient-to-r from-black/85 via-black/60 to-black/25" />
+          <div className="container-pad relative flex min-h-[60vh] items-center py-20">
+            <div className="max-w-xl text-white" data-lux="promo-copy">
+              <p className="eyebrow-label text-white/65">
+                <BrandDiamond className="h-1.5 w-1.5" />
+                <span>{promo.eyebrow || 'Limited Edit'}</span>
+              </p>
+              <h2 className="mt-4 font-display text-5xl font-normal leading-[1.02] md:text-7xl">
+                {promo.title}
+              </h2>
+              <p className="mt-5 max-w-md text-sm leading-relaxed text-white/75 md:text-base">
+                {promo.subtitle}
+              </p>
+              <Link to={promo.href || '/collections/gift-sets'} className="mt-9 inline-block">
+                <Button variant="secondary" className="px-9 py-3.5">
+                  {promo.ctaLabel || 'Discover'} →
+                </Button>
+              </Link>
+            </div>
+          </div>
+        </section>
+      )}
+
+      {/* 06 — Scent Families Architectural Grid */}
+      {notes.length > 0 && (
+        <section className="container-pad py-20 md:py-28" data-lux="section">
+          <SectionHeading
+            index="04"
+            align="center"
+            eyebrow={copy.notes?.eyebrow || 'Notes'}
+            title={copy.notes?.title || 'Shop by scent family'}
+            subtitle={copy.notes?.subtitle}
+          />
+          <div className="grid grid-cols-2 gap-4 md:grid-cols-3 md:gap-5" data-lux="stagger">
+            {notes.map((c, idx) => (
+              <Link
+                key={c._id}
+                to={`/collections/${c.slug}`}
+                className="group relative aspect-[5/4] overflow-hidden border border-[#0a0a0a]/12 bg-[#0a0a0a]"
+                data-lux="clip"
+              >
+                {c.image && (
+                  <img
+                    src={resolveCollectionImage(c)}
+                    alt={c.name}
+                    data-lux="parallax"
+                    data-speed="10"
+                    className="absolute inset-0 h-[120%] w-full object-cover will-change-transform transition-transform duration-700 group-hover:scale-105"
+                    loading="lazy"
+                  />
+                )}
+                <div className="absolute inset-0 bg-black/40 transition duration-500 group-hover:bg-black/25" />
+                <div className="absolute left-5 top-5 font-mono text-[10px] tracking-[0.22em] text-white/60">
+                  0{idx + 1}
+                </div>
+                <div className="absolute inset-x-0 bottom-0 flex items-end justify-between p-5 text-white">
+                  <p className="font-display text-2xl md:text-3xl">{c.name}</p>
+                  <span className="translate-x-2 text-xs opacity-0 transition-all duration-300 group-hover:translate-x-0 group-hover:opacity-100">
+                    →
+                  </span>
+                </div>
+              </Link>
+            ))}
+          </div>
+        </section>
+      )}
+
+      {/* 07 — Minimal Discovery Guidance Split */}
+      <section className="border-y border-[#e3e3de] bg-[#f7f7f5]" data-lux="section">
+        <div className="container-pad grid items-center gap-12 py-20 md:grid-cols-2 md:py-28">
           <div>
-            <p className="text-[11px] uppercase tracking-[0.28em] text-secondary">{copy.guidance?.eyebrow || 'Guidance'}</p>
-            <div className="mb-4 mt-3 h-px w-12 origin-left bg-secondary/70" data-lux="rule" />
-            <h2 className="font-display text-4xl md:text-5xl" data-lux="heading">
+            <p className="eyebrow-label text-[#555550]">
+              <BrandDiamond className="h-1.5 w-1.5" />
+              <span>{copy.guidance?.eyebrow || 'Guidance'}</span>
+            </p>
+            <div className="my-5 h-px w-14 origin-left bg-[#0a0a0a]" data-lux="rule" />
+            <h2
+              className="font-display text-4xl font-normal leading-tight text-[#0a0a0a] md:text-5xl"
+              data-lux="heading"
+            >
               {copy.guidance?.title || 'Not sure where to start?'}
             </h2>
-            <p className="mt-4 max-w-md text-muted">{copy.guidance?.subtitle}</p>
-            <div className="mt-8 flex flex-wrap gap-3">
+            <p className="mt-5 max-w-md text-sm leading-relaxed text-[#666661] md:text-[15px]">
+              {copy.guidance?.subtitle}
+            </p>
+            <div className="mt-9 flex flex-wrap gap-3">
               {(copy.guidance?.links || [
                 { label: 'For her', href: '/collections/for-her' },
                 { label: 'For him', href: '/collections/for-him' },
                 { label: 'Try decants', href: '/collections/decants-minis' },
               ]).map((link, i) => (
                 <Link key={link.href} to={link.href}>
-                  <Button variant={i === 0 ? 'primary' : i === 1 ? 'outline' : 'ghost'}>{link.label}</Button>
+                  <Button variant={i === 0 ? 'primary' : 'outline'}>{link.label}</Button>
                 </Link>
               ))}
             </div>
           </div>
-          <div className="grid grid-cols-2 gap-3" data-lux="stagger">
+
+          <div className="grid grid-cols-2 gap-4" data-lux="stagger">
             {(data.featuredCollections || []).slice(0, 4).map((c) => (
-              <Link key={c._id} to={`/collections/${c.slug}`} className="group overflow-hidden bg-[#efe8dc]">
-                <div className="aspect-square overflow-hidden" data-lux="clip">
+              <Link
+                key={c._id}
+                to={`/collections/${c.slug}`}
+                className="group overflow-hidden border border-[#e3e3de] bg-white transition-colors hover:border-[#0a0a0a]"
+              >
+                <div className="aspect-square overflow-hidden bg-[#f4f4f2]" data-lux="clip">
                   {c.image && (
                     <img
-                      src={c.image}
+                      src={resolveCollectionImage(c)}
                       alt={c.name}
-                      className="h-full w-full object-cover transition duration-700 group-hover:scale-105"
+                      className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
+                      loading="lazy"
                     />
                   )}
                 </div>
-                <p className="px-3 py-3 text-center text-xs uppercase tracking-[0.14em]">{c.name}</p>
+                <p className="border-t border-[#ecece7] px-3 py-3 text-center text-[10px] font-medium uppercase tracking-[0.2em] text-[#0a0a0a]">
+                  {c.name}
+                </p>
               </Link>
             ))}
           </div>
         </div>
       </section>
 
-      <section className="container-pad py-16 md:py-24" data-lux="section">
+      {/* 08 — New Arrivals (Pure White) */}
+      <section className="container-pad py-20 md:py-28" data-lux="section">
         <SectionHeading
-          eyebrow={copy.arrivals?.eyebrow || 'Just in'}
+          index="05"
+          eyebrow={copy.arrivals?.eyebrow || 'Just In'}
           title={copy.arrivals?.title || 'New arrivals'}
           subtitle={copy.arrivals?.subtitle}
           action={
-            <Link to={copy.arrivals?.href || '/collections/new-arrivals'} className="text-sm uppercase tracking-[0.16em] text-secondary">
+            <Link
+              to={copy.arrivals?.href || '/collections/new-arrivals'}
+              className="ink-link text-[11px] font-medium uppercase tracking-[0.22em] text-[#0a0a0a]"
+            >
               {copy.arrivals?.cta || 'View all →'}
             </Link>
           }
         />
         <div className="grid grid-cols-2 gap-4 md:grid-cols-4 md:gap-6" data-lux="stagger">
-          {data.newArrivals.map((p) => (
+          {(data.newArrivals || []).map((p) => (
             <ProductCard key={p.id} product={p} />
           ))}
         </div>
       </section>
 
-      <section className="bg-[#efe8dc]/55 py-16 md:py-24" data-lux="section">
-        <div className="container-pad space-y-16">
+      {/* 09 — For Her & For Him (Alabaster Band) */}
+      <section className="border-t border-[#e3e3de] bg-[#f7f7f5] py-20 md:py-28" data-lux="section">
+        <div className="container-pad space-y-20">
           {(data.forHer || []).length > 0 && (
             <div>
               <SectionHeading
-                eyebrow={copy.forHer?.eyebrow || 'For her'}
+                index="06"
+                eyebrow={copy.forHer?.eyebrow || 'For Her'}
                 title={copy.forHer?.title || 'Perfumes for her'}
                 action={
-                  <Link to={copy.forHer?.href || '/collections/for-her'} className="text-sm uppercase tracking-[0.16em] text-secondary">
+                  <Link
+                    to={copy.forHer?.href || '/collections/for-her'}
+                    className="ink-link text-[11px] font-medium uppercase tracking-[0.22em] text-[#0a0a0a]"
+                  >
                     {copy.forHer?.cta || 'Shop for her →'}
                   </Link>
                 }
@@ -380,13 +459,18 @@ export default function HomePage() {
               </div>
             </div>
           )}
+
           {(data.forHim || []).length > 0 && (
             <div>
               <SectionHeading
-                eyebrow={copy.forHim?.eyebrow || 'For him'}
+                index="07"
+                eyebrow={copy.forHim?.eyebrow || 'For Him'}
                 title={copy.forHim?.title || 'Perfumes for him'}
                 action={
-                  <Link to={copy.forHim?.href || '/collections/for-him'} className="text-sm uppercase tracking-[0.16em] text-secondary">
+                  <Link
+                    to={copy.forHim?.href || '/collections/for-him'}
+                    className="ink-link text-[11px] font-medium uppercase tracking-[0.22em] text-[#0a0a0a]"
+                  >
                     {copy.forHim?.cta || 'Shop for him →'}
                   </Link>
                 }
@@ -401,64 +485,86 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="container-pad py-16 md:py-24" data-lux="section">
-        <SectionHeading
-          align="center"
-          eyebrow={copy.brands?.eyebrow || 'Houses'}
-          title={copy.brands?.title || 'Shop by brand'}
-          subtitle={copy.brands?.subtitle}
-          action={
-            <Link to={copy.brands?.href || '/brands'} className="text-sm uppercase tracking-[0.16em] text-secondary">
-              {copy.brands?.cta || 'All brands →'}
-            </Link>
-          }
-        />
-        <div className="mt-2 grid grid-cols-2 gap-3 md:grid-cols-5" data-lux="stagger">
-          {data.brands.map((b) => (
-            <Link
-              key={b._id}
-              to={`/brands/${b.slug}`}
-              className="group overflow-hidden border border-border bg-surface transition hover:border-secondary"
-            >
-              <div className="aspect-[4/3] overflow-hidden bg-[#efe8dc]" data-lux="clip">
-                {b.logo ? (
-                  <img
-                    src={b.logo}
-                    alt={b.name}
-                    className="h-full w-full object-cover transition duration-700 group-hover:scale-105"
-                  />
-                ) : null}
-              </div>
-              <div className="px-3 py-4 text-center">
-                <p className="font-display text-xl">{b.name}</p>
-              </div>
-            </Link>
-          ))}
-        </div>
-      </section>
-
-      <section className="border-t border-border bg-[#171412] py-16 text-[#f6f1ea] md:py-24" data-lux="section">
-        <div className="container-pad">
+      {/* 10 — Curated Fragrance Houses (White) */}
+      {(data.brands || []).length > 0 && (
+        <section className="container-pad py-20 md:py-28" data-lux="section">
           <SectionHeading
+            index="08"
             align="center"
-            eyebrow={copy.quotes?.eyebrow || 'Worn & loved'}
-            title={copy.quotes?.title || 'Notes from customers'}
-            subtitle={copy.quotes?.subtitle}
-          />
-          <div className="grid gap-5 md:grid-cols-3" data-lux="quotes" style={{ perspective: '900px' }}>
-            {(data.testimonials || []).map((t, i) => (
-              <blockquote
-                key={i}
-                className="border border-white/10 bg-white/[0.03] p-7 transition hover:border-secondary/50"
+            eyebrow={copy.brands?.eyebrow || 'Houses'}
+            title={copy.brands?.title || 'Shop by brand'}
+            subtitle={copy.brands?.subtitle}
+            action={
+              <Link
+                to={copy.brands?.href || '/brands'}
+                className="ink-link text-[11px] font-medium uppercase tracking-[0.22em] text-[#0a0a0a]"
               >
-                <p className="text-secondary">{'★'.repeat(t.rating || 5)}</p>
-                <p className="mt-4 font-display text-2xl leading-snug text-white md:text-3xl">“{t.quote}”</p>
-                <footer className="mt-6 text-xs uppercase tracking-[0.18em] text-white/45">— {t.name}</footer>
-              </blockquote>
+                {copy.brands?.cta || 'All brands →'}
+              </Link>
+            }
+          />
+          <div className="grid grid-cols-2 gap-4 md:grid-cols-5" data-lux="stagger">
+            {data.brands.map((b) => (
+              <Link
+                key={b._id}
+                to={`/brands/${b.slug}`}
+                className="group overflow-hidden border border-[#e3e3de] bg-white transition-all hover:border-[#0a0a0a]"
+              >
+                <div className="aspect-[4/3] overflow-hidden bg-[#f4f4f2]" data-lux="clip">
+                  {b.logo && (
+                    <img
+                      src={resolveBrandImage(b, 'logo')}
+                      alt={b.name}
+                      className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
+                      loading="lazy"
+                    />
+                  )}
+                </div>
+                <div className="border-t border-[#ecece7] px-3 py-4 text-center">
+                  <p className="font-display text-xl text-[#0a0a0a]">{b.name}</p>
+                </div>
+              </Link>
             ))}
           </div>
-        </div>
-      </section>
+        </section>
+      )}
+
+      {/* 11 — Customer Notes (Obsidian Black Contrast Band) */}
+      {(data.testimonials || []).length > 0 && (
+        <section className="border-t border-white/10 bg-[#0a0a0a] py-20 text-white md:py-28" data-lux="section">
+          <div className="container-pad">
+            <SectionHeading
+              index="09"
+              theme="dark"
+              align="center"
+              eyebrow={copy.quotes?.eyebrow || 'Worn & Loved'}
+              title={copy.quotes?.title || 'Notes from customers'}
+              subtitle={copy.quotes?.subtitle}
+            />
+            <div className="grid gap-5 md:grid-cols-3" data-lux="quotes" style={{ perspective: '900px' }}>
+              {data.testimonials.map((t, i) => (
+                <blockquote
+                  key={i}
+                  className="flex flex-col justify-between border border-white/15 bg-white/[0.025] p-8 transition-colors duration-300 hover:border-white/50"
+                >
+                  <div>
+                    <p className="text-xs tracking-[0.3em] text-white/80">
+                      {'★'.repeat(t.rating || 5)}
+                    </p>
+                    <p className="mt-5 font-display text-2xl font-normal italic leading-snug text-white md:text-[1.75rem]">
+                      “{t.quote}”
+                    </p>
+                  </div>
+                  <footer className="mt-8 flex items-center gap-3 border-t border-white/10 pt-5 text-[10px] uppercase tracking-[0.26em] text-white/50">
+                    <BrandDiamond className="h-1.5 w-1.5 text-white/60" />
+                    <span>{t.name}</span>
+                  </footer>
+                </blockquote>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
     </div>
   );
 }

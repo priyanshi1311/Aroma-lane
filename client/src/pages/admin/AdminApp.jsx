@@ -24,7 +24,7 @@ const placeholderImg =
 function Thumb({ src, alt = '', className = 'h-14 w-12', emptyLabel = 'No image' }) {
   if (!src) {
     return (
-      <div className={`${className} flex items-center justify-center bg-[#efe8dc] text-[10px] uppercase tracking-[0.14em] text-muted`}>
+      <div className={`${className} flex items-center justify-center bg-[#efefec] text-[10px] uppercase tracking-[0.14em] text-[#666661]`}>
         {emptyLabel}
       </div>
     );
@@ -33,7 +33,7 @@ function Thumb({ src, alt = '', className = 'h-14 w-12', emptyLabel = 'No image'
     <img
       src={src}
       alt={alt}
-      className={`${className} object-cover bg-[#efe8dc]`}
+      className={`${className} object-cover bg-[#efefec]`}
       onError={(e) => {
         e.currentTarget.src = placeholderImg;
       }}
@@ -70,8 +70,8 @@ function AdminShell() {
   const dispatch = useDispatch();
   if (status !== 'ready') {
     return (
-      <div className="flex min-h-screen items-center justify-center bg-[#171412] text-white">
-        <Spinner />
+      <div className="flex min-h-screen items-center justify-center bg-[#0a0a0a] text-white">
+        <Spinner light />
       </div>
     );
   }
@@ -79,27 +79,31 @@ function AdminShell() {
   if (!staffRoles.includes(user.role)) return <Navigate to="/" replace />;
 
   return (
-    <div className="min-h-screen bg-[#f3efe8] text-text">
-      <div className="grid min-h-screen md:grid-cols-[240px_1fr]">
-        <aside className="flex flex-col border-r border-border bg-[#171412] p-4 text-[#f6f1ea] md:sticky md:top-0 md:max-h-screen md:p-5">
-          <div className="flex items-center gap-3">
-            <img src="/logo.png" alt="" className="h-10 w-10 invert" />
+    <div className="min-h-screen bg-[#f7f7f5] text-[#0a0a0a]">
+      <div className="grid min-h-screen md:grid-cols-[248px_1fr]">
+        <aside className="flex flex-col border-r border-white/10 bg-[#0a0a0a] p-4 text-white md:sticky md:top-0 md:max-h-screen md:p-5">
+          <div className="flex items-center gap-3 border-b border-white/10 pb-4">
+            <img src="/logo.png" alt="AROMA LANE" className="h-10 w-10 rounded-full object-contain invert" />
             <div>
-              <p className="font-display text-xl tracking-[0.16em]">AROMA LANE</p>
-              <p className="text-[10px] uppercase tracking-[0.18em] text-secondary">{user.role.replaceAll('_', ' ')}</p>
+              <p className="text-xs font-semibold uppercase tracking-[0.26em]">AROMA LANE</p>
+              <p className="mt-0.5 text-[9px] uppercase tracking-[0.2em] text-white/50">{user.role.replaceAll('_', ' ')}</p>
             </div>
           </div>
-          <nav className="mt-4 flex min-h-0 flex-1 gap-4 overflow-x-auto text-sm md:mt-8 md:block md:space-y-4 md:overflow-y-auto">
+          <nav className="mt-4 flex min-h-0 flex-1 gap-4 overflow-x-auto text-xs md:mt-6 md:block md:space-y-5 md:overflow-y-auto">
             {navGroups.map((group) => (
               <div key={group.label} className="shrink-0 md:shrink">
-                <p className="px-3 pb-1 text-[10px] uppercase tracking-[0.18em] text-[#c6a15b]">{group.label}</p>
+                <p className="px-3 pb-1.5 text-[9px] font-medium uppercase tracking-[0.26em] text-white/40">{group.label}</p>
                 {group.items.map(([path, label]) => (
                   <NavLink
                     key={path}
                     to={`/admin/${path}`}
                     end={path === ''}
                     className={({ isActive }) =>
-                      `block whitespace-nowrap rounded-sm px-3 py-2 ${isActive ? 'bg-secondary text-white' : 'text-white/70 hover:bg-white/5 hover:text-white'}`
+                      `block whitespace-nowrap px-3 py-2 text-[11px] uppercase tracking-[0.14em] transition ${
+                        isActive
+                          ? 'bg-white font-medium text-[#0a0a0a]'
+                          : 'text-white/65 hover:bg-white/10 hover:text-white'
+                      }`
                     }
                   >
                     {label}
@@ -108,13 +112,15 @@ function AdminShell() {
               </div>
             ))}
           </nav>
-          <div className="mt-4 shrink-0 space-y-2 border-t border-white/10 pt-4 text-xs text-white/40">
-            <p>{user.email}</p>
-            <button className="text-secondary" onClick={() => dispatch(logout())}>Logout</button>
-            <a className="block hover:text-white" href="/" target="_blank" rel="noreferrer">View store →</a>
+          <div className="mt-4 shrink-0 space-y-2 border-t border-white/10 pt-4 text-[11px] text-white/50">
+            <p className="truncate">{user.email}</p>
+            <div className="flex items-center justify-between pt-1">
+              <button className="uppercase tracking-[0.18em] text-white transition hover:opacity-70" onClick={() => dispatch(logout())}>Logout</button>
+              <a className="uppercase tracking-[0.16em] text-white/60 transition hover:text-white" href="/" target="_blank" rel="noreferrer">Store ↗</a>
+            </div>
           </div>
         </aside>
-        <main className="overflow-x-auto p-6 md:p-8">
+        <main className="overflow-x-auto p-6 md:p-10">
           <Outlet />
         </main>
       </div>
@@ -125,7 +131,7 @@ function AdminShell() {
 function AdminLogin() {
   const dispatch = useDispatch();
   const navigate = useNavigate();
-  const [form, setForm] = useState({ email: 'admin@aromalane.com', password: 'Admin@AromaLane1' });
+  const [form, setForm] = useState({ email: '', password: '' });
   const [error, setError] = useState('');
 
   async function onSubmit(e) {
@@ -135,20 +141,22 @@ function AdminLogin() {
       if (!staffRoles.includes(user.role)) return setError('Not a staff account');
       navigate('/admin');
     } catch {
-      setError('Login failed');
+      setError('Invalid credentials');
     }
   }
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-[#171412] p-6 text-white">
-      <form onSubmit={onSubmit} className="w-full max-w-md space-y-3 border border-white/10 bg-white/5 p-6">
-        <img src="/logo.png" alt="" className="mx-auto h-14 w-14 invert" />
-        <h1 className="text-center font-display text-3xl tracking-[0.16em]">AROMA LANE</h1>
-        <p className="text-center text-xs uppercase tracking-[0.2em] text-secondary">Super Admin</p>
-        <Input className="text-text" value={form.email} onChange={(e) => setForm({ ...form, email: e.target.value })} placeholder="Email" />
-        <Input className="text-text" type="password" value={form.password} onChange={(e) => setForm({ ...form, password: e.target.value })} placeholder="Password" />
-        {error && <p className="text-sm text-red-300">{error}</p>}
-        <Button type="submit" className="w-full">Sign in</Button>
+    <div className="flex min-h-screen items-center justify-center bg-[#0a0a0a] p-6 text-white">
+      <form onSubmit={onSubmit} className="fade-up w-full max-w-md space-y-4 border border-white/15 bg-white/[0.03] p-8">
+        <img src="/logo.png" alt="AROMA LANE" className="mx-auto h-16 w-16 rounded-full object-contain invert" />
+        <h1 className="text-center text-sm font-semibold uppercase tracking-[0.34em]">AROMA LANE</h1>
+        <p className="text-center text-[10px] uppercase tracking-[0.26em] text-white/50">Admin Console</p>
+        <div className="space-y-3 pt-4">
+          <Input className="border-white/20 bg-white text-[#0a0a0a]" type="email" required value={form.email} onChange={(e) => setForm({ ...form, email: e.target.value })} placeholder="Staff Email" />
+          <Input className="border-white/20 bg-white text-[#0a0a0a]" type="password" required value={form.password} onChange={(e) => setForm({ ...form, password: e.target.value })} placeholder="Password" />
+        </div>
+        {error && <p className="text-xs text-rose-300">{error}</p>}
+        <Button type="submit" variant="secondary" className="w-full py-3.5">Sign in →</Button>
       </form>
     </div>
   );

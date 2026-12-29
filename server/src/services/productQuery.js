@@ -3,10 +3,18 @@ import { Collection } from '../models/Collection.js';
 import { Product } from '../models/Product.js';
 import { discountPercent } from '../utils/slugify.js';
 
-export function serializeProduct(product, { full = false } = {}) {
+export function serializeProduct(product, { full = false, minPrice, maxPrice } = {}) {
   const variants = product.variants || [];
   const available = variants.filter((v) => v.stock > 0);
-  const from = available[0] || variants[0];
+  const inRange =
+    minPrice !== undefined || maxPrice !== undefined
+      ? (available.length ? available : variants).filter((v) => {
+          if (minPrice !== undefined && minPrice !== '' && v.price < Number(minPrice)) return false;
+          if (maxPrice !== undefined && maxPrice !== '' && v.price > Number(maxPrice)) return false;
+          return true;
+        })
+      : [];
+  const from = inRange[0] || available[0] || variants[0];
   const base = {
     id: product._id,
     name: product.name,
@@ -149,6 +157,6 @@ export async function queryProducts(query = {}) {
     total,
     page: pageNum,
     pages: Math.ceil(total / lim) || 1,
-    products: products.map((p) => serializeProduct(p)),
+    products: products.map((p) => serializeProduct(p, { minPrice, maxPrice })),
   };
 }

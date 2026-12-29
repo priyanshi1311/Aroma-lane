@@ -115,7 +115,7 @@ export default function WebsiteAdmin() {
             key={id}
             type="button"
             onClick={() => { setTab(id); setMsg(''); }}
-            className={`rounded-full px-4 py-1.5 text-xs uppercase tracking-[0.14em] ${tab === id ? 'bg-[#12100e] text-[#f6f1e7]' : 'border border-border bg-surface'}`}
+            className={`px-4 py-2 text-[10px] font-medium uppercase tracking-[0.18em] transition ${tab === id ? 'bg-[#0a0a0a] text-white' : 'border border-[#d6d6d0] bg-white text-[#0a0a0a] hover:border-[#0a0a0a]'}`}
           >
             {label}
           </button>
@@ -321,7 +321,7 @@ export default function WebsiteAdmin() {
                 key={key}
                 type="button"
                 onClick={() => setMenuKey(key)}
-                className={`rounded-full px-4 py-1.5 text-xs uppercase tracking-[0.14em] ${menuKey === key ? 'bg-[#c6a15b] text-[#12100e]' : 'border border-border'}`}
+                className={`px-4 py-2 text-[10px] font-medium uppercase tracking-[0.18em] transition ${menuKey === key ? 'bg-[#0a0a0a] text-white' : 'border border-[#d6d6d0] bg-white hover:border-[#0a0a0a]'}`}
               >
                 {key === 'header' ? 'Top menu' : 'Footer links'}
               </button>
@@ -345,7 +345,7 @@ export default function WebsiteAdmin() {
                 </Button>
               </div>
               {menuKey === 'header' && (
-                <div className="mt-3 space-y-2 border-l border-[#c6a15b] pl-3">
+                <div className="mt-3 space-y-2 border-l border-[#0a0a0a] pl-3">
                   {(item.children || []).map((child, c) => (
                     <div key={c} className="grid gap-2 md:grid-cols-[1fr_1fr_auto]">
                       <Input value={child.label || ''} placeholder="Dropdown label" onChange={(e) => updateChild(i, c, { label: e.target.value })} />
