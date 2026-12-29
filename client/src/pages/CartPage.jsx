@@ -110,9 +110,9 @@ export default function CartPage() {
             </div>
           </div>
 
-          <div className="mt-6 flex gap-2">
-            <Input value={code} onChange={(e) => setCode(e.target.value.toUpperCase())} placeholder="Coupon code" />
-            <Button variant="outline" onClick={() => dispatch(applyCoupon(code))}>Apply</Button>
+          <div className="mt-6 flex flex-col gap-2 sm:flex-row">
+            <Input className="min-w-0 flex-1" value={code} onChange={(e) => setCode(e.target.value.toUpperCase())} placeholder="Coupon code" />
+            <Button variant="outline" className="shrink-0" onClick={() => dispatch(applyCoupon(code))}>Apply</Button>
           </div>
           {cart.couponMessage && <p className="mt-2 text-xs text-[#0a0a0a]">{cart.couponMessage}</p>}
 

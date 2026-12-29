@@ -263,8 +263,8 @@ export default function CollectionPage() {
       </section>
 
       <div className="container-pad pt-10">
-        <div className="flex flex-wrap items-center justify-between gap-4 border border-[#e3e3de] bg-[#fafaf8] px-5 py-3.5">
-          <div className="flex items-center gap-3">
+        <div className="flex flex-wrap items-center justify-between gap-3 border border-[#e3e3de] bg-[#fafaf8] px-3.5 py-3 sm:px-5 sm:py-3.5">
+          <div className="flex w-full items-center justify-between gap-3 sm:w-auto sm:justify-end">
             <button
               type="button"
               className="inline-flex items-center gap-2 rounded-full bg-[#0a0a0a] px-4 py-2 text-[10px] font-medium uppercase tracking-[0.2em] text-white md:hidden"
@@ -287,7 +287,7 @@ export default function CollectionPage() {
             </div>
           </div>
 
-          <div className="flex items-center gap-3">
+          <div className="flex w-full items-center justify-between gap-3 sm:w-auto sm:justify-end">
             <div className="hidden items-center gap-1 border border-[#d6d6d0] bg-white p-1 lg:flex">
               {[
                 { n: 3, label: '3 columns' },
@@ -311,7 +311,7 @@ export default function CollectionPage() {
 
             <Select
               aria-label="Sort products"
-              className="w-auto min-w-[190px] py-2 text-xs font-medium tracking-wide"
+              className="w-full min-w-[160px] py-2 text-xs font-medium tracking-wide sm:w-auto sm:min-w-[190px]"
               value={params.get('sort') || 'featured'}
               onChange={(e) => setFilter('sort', e.target.value)}
             >
@@ -372,7 +372,7 @@ export default function CollectionPage() {
                 )}
               </div>
 
-              <div className="flex items-center gap-3">
+              <div className="flex w-full items-center justify-between gap-3 sm:w-auto sm:justify-end">
                 {chips.length > 0 && (
                   <button
                     type="button"
@@ -561,7 +561,7 @@ export default function CollectionPage() {
               </EmptyState>
             ) : (
               <div
-                className={`grid grid-cols-2 gap-4 sm:gap-5 ${
+                className={`grid grid-cols-2 gap-3 sm:gap-5 ${
                   cols === 4 ? 'lg:grid-cols-4' : 'lg:grid-cols-3'
                 }`}
               >
