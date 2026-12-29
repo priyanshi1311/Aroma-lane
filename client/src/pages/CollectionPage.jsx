@@ -21,12 +21,12 @@ const QUICK_COLLECTIONS = [
 
 const COLLECTION_COPY = {
   'for-him': { tag: 'Masculine · Bold · Dark', theme: 'dark' },
-  'for-her': { tag: 'Floral · Soft · Luminous', theme: 'light' },
+  'for-her': { tag: 'Floral · Soft · Luminous', theme: 'dark' },
   unisex: { tag: 'Shared · Balanced · Modern', theme: 'dark' },
-  'gift-sets': { tag: 'Curated · Discovery · Boxed', theme: 'light' },
+  'gift-sets': { tag: 'Curated · Discovery · Boxed', theme: 'dark' },
   'new-arrivals': { tag: 'Latest Pours · Fresh Stock', theme: 'dark' },
   bestsellers: { tag: 'Most Loved · Signature Edit', theme: 'dark' },
-  'decants-minis': { tag: '5ml & 10ml · Authentic Pours', theme: 'light' },
+  'decants-minis': { tag: '5ml & 10ml · Authentic Pours', theme: 'dark' },
 };
 
 const FILTERS = [

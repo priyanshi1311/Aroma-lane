@@ -78,7 +78,9 @@ export default function HeroShowcaseMedia({
             key={`img-${animKey}`}
             src={image}
             alt={alt}
-            className="hero-image-reveal hero-ken h-full w-full object-cover"
+            className={`hero-image-reveal hero-ken h-full w-full object-cover ${
+              isDark ? 'brightness-[0.9] contrast-[1.06]' : ''
+            }`}
             draggable={false}
           />
           {badge && (
