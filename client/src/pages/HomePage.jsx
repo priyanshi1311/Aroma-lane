@@ -116,7 +116,7 @@ export default function HomePage() {
       <HeroSlider slides={heroes} homeData={data} />
 
       {stories.length > 0 && (
-        <section className="border-b border-[#E6DDD0] bg-[#FAF7F2] py-8 md:py-14" data-lux="section">
+        <section className="border-b border-[#E6DDD0] bg-[#FAF7F2]/55 py-8 md:py-14" data-lux="section">
           <div className="container-pad">
             <div
               className="flex gap-5 overflow-x-auto pb-2 md:justify-center md:gap-12"
@@ -241,7 +241,7 @@ export default function HomePage() {
       </section>
 
       {styleTiles.length > 0 && (
-        <section className="border-b border-[#E6DDD0] bg-[#F3ECE2] py-14 md:py-24" data-lux="section">
+        <section className="border-b border-[#E6DDD0] bg-[#F3ECE2]/60 py-14 md:py-24" data-lux="section">
           <div className="container-pad">
             <SectionHeading
               index="03"
@@ -370,7 +370,7 @@ export default function HomePage() {
         </section>
       )}
 
-      <section className="border-y border-[#E6DDD0] bg-[#F3ECE2]" data-lux="section">
+      <section className="border-y border-[#E6DDD0] bg-[#F3ECE2]/60" data-lux="section">
         <div className="container-pad grid items-center gap-8 py-14 md:grid-cols-2 md:gap-12 md:py-24">
           <div>
             <p className="eyebrow-label text-[#555550]">
@@ -448,7 +448,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="border-t border-[#E6DDD0] bg-[#F3ECE2] py-14 md:py-24" data-lux="section">
+      <section className="border-t border-[#E6DDD0] bg-[#F3ECE2]/60 py-14 md:py-24" data-lux="section">
         <div className="container-pad space-y-14 md:space-y-20">
           {(data.forHer || []).length > 0 && (
             <div>

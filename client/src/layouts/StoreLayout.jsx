@@ -90,21 +90,25 @@ function AmbientAtelierBackdrop() {
       <div
         className="absolute inset-0 transition-opacity duration-500"
         style={{
-          background: `radial-gradient(620px circle at ${spot.x}% ${spot.y}%, rgba(197, 155, 95, 0.11), transparent 65%)`,
+          background: `radial-gradient(640px circle at ${spot.x}% ${spot.y}%, rgba(197, 155, 95, 0.22), transparent 64%)`,
         }}
       />
-      {/* Floating ambient champagne & burgundy orbs */}
-      <div className="float-subtle absolute -right-24 top-24 h-80 w-80 rounded-full bg-[#C59B5F]/15 blur-3xl" />
+      {/* Floating ambient champagne & velvet-burgundy silk orbs */}
+      <div className="float-subtle absolute -right-24 top-20 h-[440px] w-[440px] rounded-full bg-[#C59B5F]/28 blur-3xl" />
       <div
-        className="float-subtle absolute -left-24 bottom-24 h-96 w-96 rounded-full bg-[#6B2330]/10 blur-3xl"
+        className="float-subtle absolute -left-24 bottom-20 h-[460px] w-[460px] rounded-full bg-[#6B2330]/16 blur-3xl"
         style={{ animationDelay: '2.2s' }}
       />
       <div
-        className="float-subtle absolute left-1/2 top-1/2 h-72 w-72 -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#C59B5F]/10 blur-3xl"
+        className="float-subtle absolute left-1/2 top-1/2 h-[380px] w-[380px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#DFC7A7]/35 blur-3xl"
         style={{ animationDelay: '1.1s' }}
       />
-      {/* Subtle rotating architectural halo */}
-      <div className="orbit-slow absolute -bottom-56 -right-56 h-[560px] w-[560px] rounded-full border border-dashed border-[#C59B5F]/20" />
+      {/* Subtle rotating architectural gold filigree rings */}
+      <div className="orbit-slow absolute -bottom-56 -right-56 h-[580px] w-[580px] rounded-full border border-dashed border-[#C59B5F]/30" />
+      <div
+        className="orbit-slow absolute -left-48 -top-48 h-[460px] w-[460px] rounded-full border border-dashed border-[#C59B5F]/22"
+        style={{ animationDirection: 'reverse' }}
+      />
     </div>
   );
 }

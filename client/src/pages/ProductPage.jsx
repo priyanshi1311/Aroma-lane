@@ -140,7 +140,7 @@ export default function ProductPage() {
   }
 
   return (
-    <div className="bg-white">
+    <div className="bg-transparent">
       <Seo
         title={product.name}
         description={product.description?.slice(0, 155)}

@@ -113,7 +113,7 @@ export default function CheckoutPage() {
   }
 
   return (
-    <div className="bg-white pb-20">
+    <div className="bg-transparent pb-20">
       <Seo title="Checkout" />
 
       <section className="border-b border-white/10 bg-[#0a0a0a] py-12 text-white">
