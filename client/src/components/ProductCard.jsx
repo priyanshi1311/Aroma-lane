@@ -56,10 +56,10 @@ export default function ProductCard({ product, dark: forceDark = false }) {
 
   return (
     <article
-      className={`group flex h-full flex-col overflow-hidden rounded-2xl backdrop-blur-md transition-all duration-500 ease-out hover:-translate-y-2 ${
+      className={`group flex h-full flex-col overflow-hidden rounded-2xl backdrop-blur-md transition-all duration-500 ease-out hover:-translate-y-2.5 ${
         dark
-          ? 'border border-[#D4AF6A]/20 bg-[#191512]/80 text-[#F5EFE6] shadow-[0_12px_36px_rgba(0,0,0,0.45)] hover:border-[#D4AF6A]/70 hover:shadow-[0_24px_60px_rgba(212,175,106,0.16)]'
-          : 'border border-[#E4DACB] bg-white/82 text-[#191512] shadow-[0_4px_20px_rgba(25,21,18,0.04)] hover:border-[#D4AF6A] hover:shadow-[0_24px_50px_rgba(212,175,106,0.18)]'
+          ? 'border border-[#D4AF6A]/28 bg-[#191512]/92 text-[#F5EFE6] shadow-[0_14px_40px_rgba(0,0,0,0.55)] hover:border-[#D4AF6A]/80 hover:shadow-[0_24px_60px_rgba(212,175,106,0.22)]'
+          : 'border border-[#D8CCBA] bg-white/94 text-[#191512] shadow-[0_8px_28px_rgba(25,21,18,0.08)] hover:border-[#D4AF6A] hover:shadow-[0_24px_50px_rgba(212,175,106,0.24)]'
       }`}
     >
       {/* Rounded Luxury Image Showcase */}
@@ -139,13 +139,13 @@ export default function ProductCard({ product, dark: forceDark = false }) {
         <div className="flex items-center justify-between gap-2">
           <p
             className={`truncate text-[10px] font-semibold uppercase tracking-[0.18em] ${
-              dark ? 'text-white/60' : 'text-[#666661]'
+              dark ? 'text-[#D4AF6A]' : 'text-[#8C4716]'
             }`}
           >
             {product.brand?.name || 'AROMA LANE'}
           </p>
           {product.ratingCount > 0 && (
-            <span className={`shrink-0 text-[11px] font-medium ${dark ? 'text-white/70' : 'text-[#555550]'}`}>
+            <span className={`shrink-0 text-[11px] font-semibold ${dark ? 'text-[#F5EFE6]/85' : 'text-[#4A4138]'}`}>
               ★ {Number(product.ratingAvg).toFixed(1)}
             </span>
           )}

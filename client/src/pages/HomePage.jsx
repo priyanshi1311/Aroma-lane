@@ -116,7 +116,7 @@ export default function HomePage() {
       <HeroSlider slides={heroes} homeData={data} />
 
       {stories.length > 0 && (
-        <section className="border-b border-[#e3e3de] bg-white/45 py-8 backdrop-blur-[2px] md:py-14" data-lux="section">
+        <section className="border-b border-[#e3e3de] bg-white/80 py-8 backdrop-blur-md md:py-14" data-lux="section">
           <div className="container-pad">
             <div
               className="flex gap-5 overflow-x-auto pb-2 md:justify-center md:gap-12"
@@ -178,19 +178,19 @@ export default function HomePage() {
               <Link
                 key={p.id}
                 to={`/products/${p.slug}`}
-                className="group relative overflow-hidden rounded-2xl border border-[#e3e3de] bg-white transition-all duration-300 hover:-translate-y-1.5 hover:border-[#0a0a0a] hover:shadow-[0_20px_45px_rgba(0,0,0,0.08)]"
+                className="group relative overflow-hidden rounded-2xl border border-[#e3e3de] bg-white/92 backdrop-blur-md transition-all duration-500 hover:-translate-y-2 hover:border-[#D4AF6A] hover:shadow-[0_22px_50px_rgba(212,175,106,0.2)]"
               >
-                <div className="h-48 overflow-hidden bg-[#f4f4f2] sm:h-56" data-lux="clip">
+                <div className="perfume-sheen h-48 overflow-hidden bg-[#f4f4f2] sm:h-56" data-lux="clip">
                   <img
                     src={resolveProductImages(p)[0]?.url}
                     alt={p.name}
                     data-lux="parallax"
                     data-speed="10"
-                    className="h-[116%] w-full object-cover will-change-transform transition-transform duration-700 group-hover:scale-105"
+                    className="h-[116%] w-full object-cover will-change-transform transition-transform duration-700 group-hover:scale-108"
                     loading="lazy"
                   />
                 </div>
-                <div className="border-t border-[#e3e3de] bg-white p-4">
+                <div className="border-t border-[#e3e3de] bg-white/95 p-4">
                   <div className="flex items-center justify-between text-[9px] uppercase tracking-[0.22em] text-[#666661]">
                     <span>{p.brand?.name}</span>
                     <span className="font-mono">0{idx + 1}</span>
@@ -252,14 +252,14 @@ export default function HomePage() {
             />
             <div className="grid gap-4 sm:gap-6 md:grid-cols-3 md:pb-10" data-lux="stagger">
               {styleTiles.map((c, i) => (
-                <Link
-                  key={c._id}
-                  to={`/collections/${c.slug}`}
-                  className={`group relative min-h-[260px] overflow-hidden border border-[#0a0a0a]/15 bg-[#0a0a0a] sm:min-h-[340px] md:min-h-[420px] ${
-                    i === 1 ? 'md:translate-y-10' : ''
-                  }`}
-                  data-lux="clip"
-                >
+              <Link
+                key={c._id}
+                to={`/collections/${c.slug}`}
+                className={`perfume-sheen group relative min-h-[260px] overflow-hidden rounded-2xl border border-[#D4AF6A]/25 bg-[#12100E] shadow-lg transition-all duration-500 hover:-translate-y-2 hover:border-[#D4AF6A]/70 sm:min-h-[340px] md:min-h-[420px] ${
+                  i === 1 ? 'md:translate-y-10' : ''
+                }`}
+                data-lux="clip"
+              >
                   {c.image && (
                     <img
                       src={resolveCollectionImage(c)}
@@ -341,7 +341,7 @@ export default function HomePage() {
               <Link
                 key={c._id}
                 to={`/collections/${c.slug}`}
-                className="group relative aspect-[5/4] overflow-hidden border border-[#0a0a0a]/12 bg-[#0a0a0a]"
+                className="perfume-sheen group relative aspect-[5/4] overflow-hidden rounded-2xl border border-[#D4AF6A]/25 bg-[#12100E] shadow-md transition-all duration-500 hover:-translate-y-1.5 hover:border-[#D4AF6A]/75"
                 data-lux="clip"
               >
                 {c.image && (
@@ -520,9 +520,9 @@ export default function HomePage() {
               <Link
                 key={b._id}
                 to={`/brands/${b.slug}`}
-                className="group overflow-hidden border border-[#e3e3de] bg-white transition-all hover:border-[#0a0a0a]"
+                className="group overflow-hidden rounded-2xl border border-[#e3e3de] bg-white/92 backdrop-blur-md transition-all duration-500 hover:-translate-y-1.5 hover:border-[#D4AF6A] hover:shadow-[0_18px_40px_rgba(212,175,106,0.18)]"
               >
-                <div className="aspect-[4/3] overflow-hidden bg-[#f4f4f2]" data-lux="clip">
+                <div className="perfume-sheen aspect-[4/3] overflow-hidden bg-[#f4f4f2]" data-lux="clip">
                   {b.logo && (
                     <img
                       src={resolveBrandImage(b, 'logo')}
