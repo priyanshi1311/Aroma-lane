@@ -28,7 +28,7 @@ const COLLECTION_COPY = {
 };
 
 const FILTERS = [
-  { key: 'gender', label: 'Gender', options: ['men', 'women', 'unisex'], layout: 'wrap' },
+  { key: 'gender', label: 'Gender', options: ['Men', 'Women', 'Unisex'], layout: 'wrap' },
   { key: 'family', label: 'Scent Family', options: ['Woody', 'Floral', 'Aquatic', 'Gourmand', 'Oriental'], layout: 'wrap' },
   { key: 'concentration', label: 'Concentration', options: ['EDP', 'EDT', 'Extrait', 'Parfum'], layout: 'wrap' },
   { key: 'inStock', label: 'Availability', options: [{ value: 'true', label: 'In stock only' }], layout: 'wrap' },
@@ -244,7 +244,7 @@ export default function CollectionPage() {
                 <Link
                   key={item.slug}
                   to={`/collections/${item.slug}`}
-                  className={`shrink-0 rounded-full border px-4 py-1.5 text-[10px] font-medium uppercase tracking-[0.18em] transition ${
+                  className={`shrink-0 rounded-full border px-4 py-1.5 text-xs font-medium tracking-wide transition ${
                     active
                       ? isLightHero
                         ? 'border-[#0a0a0a] bg-[#0a0a0a] text-white'
@@ -311,7 +311,7 @@ export default function CollectionPage() {
 
             <Select
               aria-label="Sort products"
-              className="w-auto min-w-[190px] py-2 text-[11px] uppercase tracking-[0.12em]"
+              className="w-auto min-w-[190px] py-2 text-xs font-medium tracking-wide"
               value={params.get('sort') || 'featured'}
               onChange={(e) => setFilter('sort', e.target.value)}
             >
@@ -439,7 +439,8 @@ export default function CollectionPage() {
                 >
                   <div className="flex flex-wrap gap-1.5">
                     {f.options.map((o) => {
-                      const value = typeof o === 'string' ? o : o.value;
+                      const rawValue = typeof o === 'string' ? o : o.value;
+                      const value = f.key === 'gender' ? rawValue.toLowerCase() : rawValue;
                       const label = typeof o === 'string' ? o : o.label;
                       const active = params.get(f.key) === value;
                       return (
@@ -447,10 +448,10 @@ export default function CollectionPage() {
                           key={value}
                           type="button"
                           onClick={() => setFilter(f.key, active ? '' : value)}
-                          className={`whitespace-nowrap border px-3 py-1.5 text-center text-[10px] font-medium uppercase tracking-[0.1em] transition-all duration-200 ${
+                          className={`whitespace-nowrap border px-3 py-1.5 text-center text-xs font-medium tracking-wide transition-all duration-200 ${
                             active
                               ? 'border-[#0a0a0a] bg-[#0a0a0a] text-white'
-                              : 'border-[#e3e3de] bg-white text-[#555550] hover:border-[#0a0a0a] hover:text-[#0a0a0a]'
+                              : 'border-[#e3e3de] bg-white text-[#444440] hover:border-[#0a0a0a] hover:text-[#0a0a0a]'
                           }`}
                         >
                           {label}
