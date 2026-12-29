@@ -17,7 +17,7 @@ export default function ScrollScrubVideoBackdrop({ isDark = false }) {
     }
 
     const startSlowPlayback = () => {
-      video.playbackRate = 0.65;
+      video.playbackRate = 1.05;
       const playPromise = video.play();
       if (playPromise && typeof playPromise.catch === 'function') {
         playPromise.catch(() => {});
