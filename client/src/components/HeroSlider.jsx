@@ -212,9 +212,9 @@ export default function HeroSlider({ slides = [], homeData = {} }) {
           )}
         </div>
 
-        {/* Compact Eye-Catching 3D Tilt + Golden Aura + Specular Spotlight Showcase */}
+        {/* Enlarged 3D Tilt + Golden Aura + Specular Spotlight Showcase */}
         <div
-          className="relative mx-auto w-full max-w-[340px] sm:max-w-[390px] lg:max-w-[420px]"
+          className="relative mx-auto w-full max-w-[400px] sm:max-w-[460px] lg:max-w-[500px]"
           style={{ perspective: '1200px' }}
           onPointerMove={handlePointerMove}
           onPointerLeave={() => {
@@ -295,27 +295,35 @@ export default function HeroSlider({ slides = [], homeData = {} }) {
             </div>
           </div>
 
-          {/* Zoomed-in Macro Detail Square of Current Slide Image */}
+          {/* Enlarged 3D Floating Macro Detail Card */}
           <Link
             to={current.href}
-            aria-label={`Zoomed view of ${current.heading}`}
-            className={`group absolute -bottom-6 -left-4 z-20 hidden h-32 w-32 overflow-hidden rounded-2xl border-2 p-1.5 backdrop-blur-md transition-all duration-500 hover:-translate-y-1 hover:scale-105 sm:block md:-left-12 md:h-40 md:w-40 ${
+            aria-label={`Zoomed 3D view of ${current.heading}`}
+            className={`group absolute -bottom-8 -left-4 z-20 hidden h-40 w-40 overflow-hidden rounded-2xl border-2 p-1.5 backdrop-blur-md transition-all duration-500 hover:-translate-y-2 hover:scale-105 sm:block sm:h-48 sm:w-48 md:-left-14 md:h-52 md:w-52 ${
               isDark
-                ? 'border-[#D4AF6A]/65 bg-[#12100E]/90 shadow-[0_20px_50px_rgba(0,0,0,0.7)]'
-                : 'border-[#D4AF6A]/80 bg-white/95 shadow-[0_20px_45px_rgba(25,21,18,0.2)]'
+                ? 'border-[#D4AF6A]/75 bg-[#12100E]/90 shadow-[0_32px_70px_rgba(0,0,0,0.85)] ring-1 ring-inset ring-white/20'
+                : 'border-[#D4AF6A]/85 bg-white/95 shadow-[0_28px_60px_rgba(25,21,18,0.28)] ring-1 ring-inset ring-white/60'
             }`}
+            style={{
+              transform: `perspective(900px) rotateX(${tilt.x * 1.35}deg) rotateY(${tilt.y * 1.35 - 6}deg) translateZ(42px)`,
+              transformStyle: 'preserve-3d',
+            }}
           >
             <div className="relative h-full w-full overflow-hidden rounded-xl">
               <img
                 key={`zoom-${safeActive}`}
                 src={current.image}
                 alt=""
-                className="hero-image-reveal h-full w-full scale-[2.15] object-cover transition-transform duration-700 group-hover:scale-[2.35]"
+                className="hero-image-reveal h-full w-full scale-[2.25] object-cover transition-transform duration-700 group-hover:scale-[2.45]"
                 draggable={false}
               />
-              <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent" />
-              <span className="absolute bottom-2 left-2.5 right-2.5 flex items-center justify-between text-[9px] font-semibold uppercase tracking-[0.18em] text-[#F5EFE6]">
-                <span>Detail</span>
+              {/* 3D glass bevel sheen */}
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-0 bg-gradient-to-br from-white/25 via-transparent to-black/65"
+              />
+              <span className="absolute bottom-2.5 left-3 right-3 flex items-center justify-between text-[10px] font-semibold uppercase tracking-[0.2em] text-[#F5EFE6] drop-shadow">
+                <span>Detail 3D</span>
                 <span>↗</span>
               </span>
             </div>

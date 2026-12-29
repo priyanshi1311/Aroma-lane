@@ -42,7 +42,7 @@ export default function ScrollScrubVideoBackdrop({ isDark = false }) {
         muted
         playsInline
         preload="auto"
-        className="h-full w-full object-cover"
+        className="h-full w-full scale-[1.14] object-cover object-center"
       />
       {/* Soft readability veil matching Charcoal Marble & Warm Ivory theme */}
       <div
