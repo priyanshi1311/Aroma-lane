@@ -4,7 +4,7 @@ import { BrandDiamond } from './BrandMark';
 import { Button } from './ui';
 import { resolveBannerImage, resolveProductImages } from '../lib/media';
 
-const SLIDE_INTERVAL = 2000;
+const SLIDE_INTERVAL = 3000;
 
 function isLightBanner(b) {
   const hay = `${b?.image || ''} ${b?.href || ''} ${b?.title || ''}`.toLowerCase();
@@ -26,7 +26,6 @@ export default function HeroSlider({ slides = [], homeData = {} }) {
   const [active, setActive] = useState(0);
   const [tilt, setTilt] = useState({ x: 0, y: 0 });
   const [glare, setGlare] = useState({ x: 50, y: 50, opacity: 0 });
-  const [paused, setPaused] = useState(false);
   const dragStartX = useRef(null);
 
   // 100% Backend-driven: render every active hero banner from /admin/banners directly.
@@ -60,10 +59,10 @@ export default function HeroSlider({ slides = [], homeData = {} }) {
   const prev = useCallback(() => setActive((i) => (i - 1 + count) % count), [count]);
 
   useEffect(() => {
-    if (count < 2 || paused) return;
+    if (count < 2) return;
     const t = setInterval(next, SLIDE_INTERVAL);
     return () => clearInterval(t);
-  }, [count, next, paused]);
+  }, [count, next]);
 
   if (!count) return null;
   const current = items[safeActive] || items[0];
@@ -86,8 +85,6 @@ export default function HeroSlider({ slides = [], homeData = {} }) {
           ? 'border-[#D4AF6A]/20 bg-[#12100E]/58 text-[#F5EFE6]'
           : 'border-[#E4DACB] bg-[#F7F2EA]/62 text-[#191512]'
       }`}
-      onMouseEnter={() => setPaused(true)}
-      onMouseLeave={() => setPaused(false)}
       onPointerDown={(e) => {
         dragStartX.current = e.clientX;
       }}
@@ -206,7 +203,6 @@ export default function HeroSlider({ slides = [], homeData = {} }) {
                         className={`slide-progress-bar block h-full w-full rounded-full ${
                           isDark ? 'bg-[#D4AF6A]' : 'bg-[#191512]'
                         }`}
-                        style={{ animationPlayState: paused ? 'paused' : 'running' }}
                       />
                     )}
                   </button>
