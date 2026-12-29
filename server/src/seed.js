@@ -17,14 +17,14 @@ const img = (seed, w = 800, h = 1000) =>
   `https://images.unsplash.com/photo-${seed}?auto=format&fit=crop&w=${w}&h=${h}&q=80`;
 
 const perfumeImages = [
-  img('1541643600914-78b084683601'),
-  img('1594035910387-fea47794261f'),
-  img('1587017539504-67cfbddac569'),
+  '/images/al-noir-bottle.jpg',
+  '/images/al-petal-bottle.jpg',
+  '/images/al-discovery-box.jpg',
   img('1592945403244-b3fbafd7f539'),
   img('1615634260167-c8cdede054de'),
   img('1595425970377-c9703cf48b6d'),
   img('1547887537-6158d64c35b3'),
-  img('1571875257727-256c39da42af'),
+  '/images/al-discovery-box.jpg',
 ];
 
 function variants(prefix, prices) {
