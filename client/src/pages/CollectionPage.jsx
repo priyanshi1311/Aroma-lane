@@ -243,25 +243,34 @@ export default function CollectionPage() {
 
         {/* Quick Collection Switcher Strip */}
         <div
-          className={`border-t ${
-            isLightHero ? 'border-[#e3e3de] bg-white' : 'border-white/10 bg-[#111110]'
+          className={`border-t border-b ${
+            isLightHero
+              ? 'border-[#e3e3de] bg-[#fbfaf8]'
+              : 'border-white/10 bg-[#111110]'
           }`}
         >
-          <div className="container-pad flex items-center gap-2 overflow-x-auto py-3">
+          <div className="container-pad flex items-center gap-2.5 overflow-x-auto py-3.5 no-scrollbar">
+            <span
+              className={`shrink-0 pr-1 text-[10px] font-semibold uppercase tracking-[0.2em] ${
+                isLightHero ? 'text-[#767670]' : 'text-white/45'
+              }`}
+            >
+              Browse
+            </span>
             {QUICK_COLLECTIONS.map((item) => {
               const active = slug === item.slug;
               return (
                 <Link
                   key={item.slug}
                   to={`/collections/${item.slug}`}
-                  className={`shrink-0 rounded-full border px-4 py-1.5 text-xs font-medium tracking-wide transition ${
+                  className={`shrink-0 rounded-full border px-4 py-1.5 text-xs font-medium tracking-wide transition-all duration-200 ${
                     active
                       ? isLightHero
-                        ? 'border-[#0a0a0a] bg-[#0a0a0a] text-white'
-                        : 'border-[#c8a97e] bg-[#c8a97e] text-[#0a0a0a]'
+                        ? 'border-[#0a0a0a] bg-[#0a0a0a] !text-white shadow-sm'
+                        : 'border-[#c8a97e] bg-[#c8a97e] !text-[#0a0a0a] shadow-sm'
                       : isLightHero
-                        ? 'border-[#d8d8d2] text-[#555550] hover:border-[#0a0a0a] hover:text-[#0a0a0a]'
-                        : 'border-white/15 text-white/70 hover:border-white hover:text-white'
+                        ? 'border-[#dcdcd6] bg-white text-[#4b4b46] hover:-translate-y-0.5 hover:border-[#0a0a0a] hover:text-[#0a0a0a]'
+                        : 'border-white/15 bg-white/[0.03] text-white/75 hover:-translate-y-0.5 hover:border-[#c8a97e]/60 hover:text-white'
                   }`}
                 >
                   {item.label}
