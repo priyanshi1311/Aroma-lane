@@ -50,7 +50,7 @@ function FilterSection({ title, activeValue, onReset, defaultOpen = true, childr
         onClick={() => setOpen((o) => !o)}
         className="flex w-full items-center justify-between text-left"
       >
-        <span className="flex items-center gap-2 text-[10px] font-semibold uppercase tracking-[0.24em] text-[#0a0a0a]">
+        <span className="flex items-center gap-2 text-xs font-semibold tracking-wide text-[#0a0a0a]">
           <span>{title}</span>
           {activeValue && <span className="h-1.5 w-1.5 rounded-full bg-[#0a0a0a]" />}
         </span>
