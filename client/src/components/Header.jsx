@@ -135,12 +135,12 @@ export default function Header({ announcement }) {
     <>
       <header ref={headerRef} className="fixed inset-x-0 top-0 z-40">
         {announcement && !scrolled && (
-          <div className="overflow-hidden border-b border-[#C59B5F]/20 bg-[#1B1412] text-[#FAF7F2]">
+          <div className="overflow-hidden border-b border-white/10 bg-[#0a0a0a] text-white">
             <div className="marquee-track flex w-max items-center gap-12 whitespace-nowrap px-4 py-1.5 text-[10px] font-medium uppercase tracking-[0.24em]">
               {[0, 1, 2, 3].map((i) => (
                 <span key={i} className="inline-flex items-center gap-12">
                   <span>{announcement}</span>
-                  <BrandDiamond className="h-1.5 w-1.5 text-[#C59B5F]" />
+                  <BrandDiamond className="h-1.5 w-1.5 text-white/50" />
                 </span>
               ))}
             </div>
@@ -150,8 +150,8 @@ export default function Header({ announcement }) {
         <div
           className={`relative border-b transition-all duration-500 ${
             scrolled
-              ? 'border-[#C59B5F]/25 bg-[#FAF7F2]/95 shadow-[0_6px_30px_rgba(27,20,18,0.08)] backdrop-blur-md'
-              : 'border-[#E6DDD0] bg-[#FAF7F2]/95 backdrop-blur-sm'
+              ? 'border-[#0a0a0a]/12 bg-white/95 shadow-[0_6px_30px_rgba(0,0,0,0.06)] backdrop-blur-md'
+              : 'border-[#e3e3de] bg-white/95 backdrop-blur-sm'
           }`}
         >
           <div className="container-pad hidden h-16 grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-8 md:grid">
@@ -159,12 +159,12 @@ export default function Header({ announcement }) {
               <span className="relative flex h-10 w-10 items-center justify-center overflow-hidden rounded-full border border-[#0a0a0a]/10 transition-transform duration-500 group-hover:scale-105">
                 <img src="/logo.png" alt="AROMA LANE" className="h-full w-full object-contain" />
               </span>
-              <span className="text-[13px] font-semibold uppercase tracking-[0.34em] text-[#1B1412]">
+              <span className="text-[13px] font-semibold uppercase tracking-[0.34em] text-[#0a0a0a]">
                 {shopName}
               </span>
             </Link>
 
-            <nav className="flex items-center justify-center gap-7 text-[11px] font-medium uppercase tracking-[0.2em] text-[#5C5048]">
+            <nav className="flex items-center justify-center gap-7 text-[11px] font-medium uppercase tracking-[0.2em] text-[#3a3a36]">
               {menus.map((item) => {
                 const current = isCurrent(item);
                 return (
@@ -177,8 +177,8 @@ export default function Header({ announcement }) {
                     <Link
                       to={item.href}
                       data-active={current ? 'true' : 'false'}
-                      className={`ink-link py-2 transition-colors hover:text-[#9E7438] ${
-                        current ? 'text-[#9E7438]' : ''
+                      className={`ink-link py-2 transition-colors hover:text-[#0a0a0a] ${
+                        current ? 'text-[#0a0a0a]' : ''
                       }`}
                     >
                       <span>{item.label}</span>
@@ -186,16 +186,16 @@ export default function Header({ announcement }) {
                     </Link>
 
                     {item.children?.length > 0 && openMenu === item.label && (
-                      <div className="fade-up absolute left-1/2 top-full z-50 min-w-52 -translate-x-1/2 rounded-xl border border-[#E6DDD0] bg-[#FAF7F2] p-4 shadow-[0_18px_40px_rgba(27,20,18,0.1)]">
-                        <div className="grid gap-2.5 text-[11px] uppercase tracking-[0.16em] text-[#5C5048]">
+                      <div className="fade-up absolute left-1/2 top-full z-50 min-w-52 -translate-x-1/2 border border-[#0a0a0a]/15 bg-white p-4 shadow-[0_18px_40px_rgba(0,0,0,0.08)]">
+                        <div className="grid gap-2.5 text-[11px] uppercase tracking-[0.16em] text-[#4a4a46]">
                           {item.children.map((child) => (
                             <Link
                               key={child.href}
                               to={child.href}
-                              className="flex items-center justify-between py-1 transition-all hover:translate-x-1 hover:text-[#9E7438]"
+                              className="flex items-center justify-between py-1 transition-all hover:translate-x-1 hover:text-[#0a0a0a]"
                             >
                               <span>{child.label}</span>
-                              <span className="text-[9px] text-[#C59B5F]">↗</span>
+                              <span className="text-[9px] opacity-40">↗</span>
                             </Link>
                           ))}
                         </div>
@@ -206,7 +206,7 @@ export default function Header({ announcement }) {
               })}
             </nav>
 
-            <div className="flex items-center justify-end gap-5 text-[#1B1412]">
+            <div className="flex items-center justify-end gap-5 text-[#0a0a0a]">
               <button
                 type="button"
                 aria-label="Search"

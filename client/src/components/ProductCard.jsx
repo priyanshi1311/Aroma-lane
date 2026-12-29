@@ -55,12 +55,12 @@ export default function ProductCard({ product, dark = false }) {
     <article
       className={`group flex h-full flex-col overflow-hidden rounded-2xl transition-all duration-500 ease-out hover:-translate-y-2 ${
         dark
-          ? 'border border-[#C59B5F]/18 bg-gradient-to-b from-[#251B18] to-[#17110F] text-[#FAF7F2] shadow-[0_12px_36px_rgba(0,0,0,0.45)] hover:border-[#C59B5F]/65 hover:shadow-[0_24px_60px_rgba(197,155,95,0.16)]'
-          : 'border border-[#E6DDD0] bg-white text-[#1B1412] shadow-[0_4px_20px_rgba(27,20,18,0.04)] hover:border-[#C59B5F] hover:shadow-[0_24px_50px_rgba(197,155,95,0.18)]'
+          ? 'border border-white/10 bg-gradient-to-b from-[#171716] to-[#0d0d0c] text-white shadow-[0_12px_36px_rgba(0,0,0,0.45)] hover:border-white/35 hover:shadow-[0_24px_60px_rgba(0,0,0,0.65)]'
+          : 'border border-[#e3e3de] bg-white text-[#0a0a0a] shadow-[0_4px_20px_rgba(0,0,0,0.03)] hover:border-[#0a0a0a]/45 hover:shadow-[0_24px_50px_rgba(0,0,0,0.08)]'
       }`}
     >
-      {/* Rounded Luxury Image Showcase */}
-      <div className={`perfume-sheen relative m-2 overflow-hidden rounded-xl ${dark ? 'bg-[#2E211E]' : 'bg-[#F3ECE2]'}`}>
+      {/* Rounded Monochrome Image Showcase */}
+      <div className={`perfume-sheen relative m-2 overflow-hidden rounded-xl ${dark ? 'bg-[#1f1f1d]' : 'bg-[#f7f7f5]'}`}>
         <Link to={`/products/${product.slug}`} className="relative block aspect-[4/5] overflow-hidden">
           {primary ? (
             <img
@@ -93,22 +93,22 @@ export default function ProductCard({ product, dark = false }) {
           {/* Modern Rounded Pill Badges */}
           <div className="pointer-events-none absolute left-2.5 top-2.5 z-10 flex flex-wrap gap-1.5">
             {product.discountPercent > 0 && (
-              <span className="rounded-full bg-[#6B2330]/95 px-2.5 py-0.5 text-[10px] font-semibold tracking-wide text-[#FAF7F2] backdrop-blur-md">
+              <span className="rounded-full bg-[#0a0a0a]/90 px-2.5 py-0.5 text-[10px] font-semibold tracking-wide text-white backdrop-blur-md">
                 −{product.discountPercent}%
               </span>
             )}
             {product.newArrival && (
-              <span className="rounded-full bg-[#FAF7F2]/95 px-2.5 py-0.5 text-[10px] font-semibold tracking-wide text-[#1B1412] shadow-sm backdrop-blur-md">
+              <span className="rounded-full bg-white/95 px-2.5 py-0.5 text-[10px] font-semibold tracking-wide text-[#0a0a0a] shadow-sm backdrop-blur-md">
                 New
               </span>
             )}
             {product.bestseller && (
-              <span className="rounded-full bg-[#C59B5F] px-2.5 py-0.5 text-[10px] font-semibold tracking-wide text-[#1B1412] shadow-sm">
+              <span className="rounded-full bg-[#0a0a0a] px-2.5 py-0.5 text-[10px] font-semibold tracking-wide text-white shadow-sm">
                 Bestseller
               </span>
             )}
             {!product.inStock && (
-              <span className="rounded-full bg-[#6B2330] px-2.5 py-0.5 text-[10px] font-semibold text-white">
+              <span className="rounded-full bg-rose-700 px-2.5 py-0.5 text-[10px] font-semibold text-white">
                 Sold out
               </span>
             )}
@@ -123,8 +123,8 @@ export default function ProductCard({ product, dark = false }) {
           title="Quick View"
           className={`absolute right-2.5 top-2.5 z-10 flex h-8 w-8 items-center justify-center rounded-full border backdrop-blur-md transition-all duration-300 hover:scale-110 active:scale-95 ${
             dark
-              ? 'border-[#C59B5F]/35 bg-[#1B1412]/80 text-[#FAF7F2] hover:border-[#C59B5F] hover:bg-[#C59B5F] hover:text-[#1B1412]'
-              : 'border-[#E6DDD0] bg-[#FAF7F2]/90 text-[#1B1412] shadow-sm hover:border-[#1B1412] hover:bg-[#1B1412] hover:text-[#FAF7F2]'
+              ? 'border-white/25 bg-[#0a0a0a]/80 text-white hover:border-white hover:bg-white hover:text-[#0a0a0a]'
+              : 'border-[#e3e3de] bg-white/90 text-[#0a0a0a] shadow-sm hover:border-[#0a0a0a] hover:bg-[#0a0a0a] hover:text-white'
           }`}
         >
           <EyeIcon />
@@ -136,7 +136,7 @@ export default function ProductCard({ product, dark = false }) {
         <div className="flex items-center justify-between gap-2">
           <p
             className={`truncate text-[10px] font-semibold uppercase tracking-[0.18em] ${
-              dark ? 'text-[#c8a97e]' : 'text-[#8c7352]'
+              dark ? 'text-white/60' : 'text-[#666661]'
             }`}
           >
             {product.brand?.name || 'AROMA LANE'}
@@ -152,8 +152,8 @@ export default function ProductCard({ product, dark = false }) {
           to={`/products/${product.slug}`}
           className={`mt-1 line-clamp-1 font-display text-lg font-medium leading-snug transition-colors duration-300 sm:text-[1.35rem] ${
             dark
-              ? 'text-[#FAF7F2] group-hover:text-[#D5AE74]'
-              : 'text-[#1B1412] group-hover:text-[#9E7438]'
+              ? 'text-white group-hover:text-white/80'
+              : 'text-[#0a0a0a] group-hover:text-[#555550]'
           }`}
         >
           {product.name}
@@ -161,7 +161,7 @@ export default function ProductCard({ product, dark = false }) {
 
         <div className="mt-2 flex items-baseline justify-between gap-2">
           <div className="flex items-baseline gap-2">
-            <span className={`text-sm font-bold tabular-nums sm:text-base ${dark ? 'text-[#FAF7F2]' : 'text-[#1B1412]'}`}>
+            <span className={`text-sm font-bold tabular-nums sm:text-base ${dark ? 'text-white' : 'text-[#0a0a0a]'}`}>
               {inr(product.fromPrice)}
             </span>
             {product.fromMrp > product.fromPrice && (
@@ -181,7 +181,7 @@ export default function ProductCard({ product, dark = false }) {
           )}
         </div>
 
-        {/* Sleek Full-Width Luxury Action Button */}
+        {/* Sleek Full-Width Monochrome Action Button */}
         <div className="mt-auto pt-3.5">
           <button
             type="button"
@@ -189,8 +189,8 @@ export default function ProductCard({ product, dark = false }) {
             disabled={!product.inStock}
             className={`btn-ink flex h-10 w-full items-center justify-center gap-2 rounded-lg px-4 text-[11px] font-semibold uppercase tracking-[0.18em] transition-all duration-300 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-40 ${
               dark
-                ? 'btn-ink-light border border-[#C59B5F] bg-[#C59B5F] text-[#1B1412] shadow-[0_6px_18px_rgba(197,155,95,0.2)] hover:border-[#D8B27C]'
-                : 'btn-ink-light border border-[#1B1412] bg-[#1B1412] text-[#FAF7F2] shadow-[0_6px_18px_rgba(27,20,18,0.12)] hover:border-[#C59B5F] hover:text-[#1B1412]'
+                ? 'btn-ink-dark border border-white bg-white text-[#0a0a0a] shadow-[0_6px_18px_rgba(255,255,255,0.12)] hover:text-white'
+                : 'btn-ink-light border border-[#0a0a0a] bg-[#0a0a0a] text-white shadow-[0_6px_18px_rgba(0,0,0,0.12)] hover:text-[#0a0a0a]'
             }`}
           >
             <BagIcon />

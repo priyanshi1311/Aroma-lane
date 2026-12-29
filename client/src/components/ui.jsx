@@ -10,17 +10,17 @@ export function Button({
     'btn-ink inline-flex items-center justify-center gap-2 px-6 py-3 text-[11px] font-medium uppercase tracking-[0.22em] disabled:cursor-not-allowed disabled:opacity-40';
   const styles = {
     primary:
-      'btn-ink-light border border-[#1B1412] bg-[#1B1412] text-[#FAF7F2] hover:border-[#C59B5F] hover:text-[#1B1412]',
+      'btn-ink-light border border-[#0a0a0a] bg-[#0a0a0a] text-white hover:text-[#0a0a0a]',
     secondary:
-      'btn-ink-dark border border-[#C59B5F] bg-[#C59B5F] text-[#1B1412] hover:border-[#FAF7F2] hover:text-[#FAF7F2]',
+      'btn-ink-dark border border-white bg-white text-[#0a0a0a] hover:border-white hover:text-white',
     outline:
-      'btn-ink-dark border border-[#1B1412] bg-transparent text-[#1B1412] hover:text-[#FAF7F2]',
+      'btn-ink-dark border border-[#0a0a0a] bg-transparent text-[#0a0a0a] hover:text-white',
     'outline-light':
-      'btn-ink-light border border-[#C59B5F]/70 bg-transparent text-[#FAF7F2] hover:border-[#C59B5F] hover:text-[#1B1412]',
+      'btn-ink-light border border-white/60 bg-transparent text-white hover:border-white hover:text-[#0a0a0a]',
     ghost:
-      'border border-transparent bg-transparent text-[#1B1412] hover:bg-[#1B1412]/5',
+      'border border-transparent bg-transparent text-[#0a0a0a] hover:bg-[#0a0a0a]/5',
     danger:
-      'btn-ink-dark border border-[#6B2330] bg-transparent text-[#6B2330] hover:bg-[#6B2330] hover:text-white',
+      'btn-ink-dark border border-rose-800 bg-transparent text-rose-800 hover:bg-rose-900 hover:text-white',
   };
   return (
     <button
@@ -35,7 +35,7 @@ export function Button({
 export function Input({ className = '', ...props }) {
   return (
     <input
-      className={`w-full border border-[#D8CEC0] bg-white px-3.5 py-2.5 text-sm text-[#1B1412] placeholder:text-[#8E8277] transition-colors focus:border-[#C59B5F] focus:outline-none ${className}`}
+      className={`w-full border border-[#d6d6d0] bg-white px-3.5 py-2.5 text-sm text-[#0a0a0a] placeholder:text-[#8f8f89] transition-colors focus:border-[#0a0a0a] focus:outline-none ${className}`}
       {...props}
     />
   );
@@ -44,7 +44,7 @@ export function Input({ className = '', ...props }) {
 export function Select({ className = '', children, ...props }) {
   return (
     <select
-      className={`w-full border border-[#D8CEC0] bg-white px-3.5 py-2.5 text-sm text-[#1B1412] transition-colors focus:border-[#C59B5F] focus:outline-none ${className}`}
+      className={`w-full border border-[#d6d6d0] bg-white px-3.5 py-2.5 text-sm text-[#0a0a0a] transition-colors focus:border-[#0a0a0a] focus:outline-none ${className}`}
       {...props}
     >
       {children}
@@ -55,7 +55,7 @@ export function Select({ className = '', children, ...props }) {
 export function Textarea({ className = '', ...props }) {
   return (
     <textarea
-      className={`w-full border border-[#D8CEC0] bg-white px-3.5 py-2.5 text-sm text-[#1B1412] placeholder:text-[#8E8277] transition-colors focus:border-[#C59B5F] focus:outline-none ${className}`}
+      className={`w-full border border-[#d6d6d0] bg-white px-3.5 py-2.5 text-sm text-[#0a0a0a] placeholder:text-[#8f8f89] transition-colors focus:border-[#0a0a0a] focus:outline-none ${className}`}
       {...props}
     />
   );
@@ -93,24 +93,24 @@ export function SectionHeading({
       className={`mb-8 flex flex-wrap gap-6 md:mb-12 ${
         align === 'center'
           ? 'flex-col items-center text-center'
-          : 'items-end justify-between border-b pb-6 ' + (isDark ? 'border-[#C59B5F]/20' : 'border-[#E6DDD0]')
+          : 'items-end justify-between border-b pb-6 ' + (isDark ? 'border-white/15' : 'border-[#0a0a0a]/12')
       }`}
     >
       <div className="max-w-2xl">
         {eyebrow && (
           <p
             className={`eyebrow-label mb-3 ${
-              isDark ? 'text-[#C59B5F]' : 'text-[#9E7438]'
+              isDark ? 'text-white/60' : 'text-[#555550]'
             } ${align === 'center' ? 'justify-center' : ''}`}
           >
-            {index && <span className="font-mono tracking-widest opacity-70">{index}</span>}
+            {index && <span className="font-mono tracking-widest opacity-60">{index}</span>}
             <BrandDiamond className="h-1.5 w-1.5" />
             <span>{eyebrow}</span>
           </p>
         )}
         <h2
           className={`font-display text-[2rem] font-normal leading-[1.06] sm:text-4xl md:text-[3.25rem] ${
-            isDark ? 'text-[#FAF7F2]' : 'text-[#1B1412]'
+            isDark ? 'text-white' : 'text-[#0a0a0a]'
           }`}
           data-lux="heading"
         >

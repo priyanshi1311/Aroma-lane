@@ -83,8 +83,8 @@ export default function HeroSlider({ slides = [], homeData = {} }) {
       data-lux="hero"
       className={`relative overflow-hidden border-b transition-colors duration-700 ${
         isDark
-          ? 'border-[#C59B5F]/20 bg-[radial-gradient(ellipse_at_top_right,_rgba(107,35,48,0.28),_#1B1412_62%)] text-[#FAF7F2]'
-          : 'border-[#E6DDD0] bg-[radial-gradient(ellipse_at_top_right,_rgba(197,155,95,0.18),_#F6EFE6_65%)] text-[#1B1412]'
+          ? 'border-white/10 bg-[#0a0a0a] text-white'
+          : 'border-[#e3e3de] bg-[#f7f7f5] text-[#0a0a0a]'
       }`}
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
@@ -102,20 +102,20 @@ export default function HeroSlider({ slides = [], homeData = {} }) {
       {/* Ambient rotating architectural halo */}
       <div
         aria-hidden="true"
-        className={`orbit-slow pointer-events-none absolute -right-40 -top-40 h-[520px] w-[520px] rounded-full border border-dashed opacity-25 ${
-          isDark ? 'border-[#C59B5F]' : 'border-[#9E7438]'
+        className={`orbit-slow pointer-events-none absolute -right-40 -top-40 h-[520px] w-[520px] rounded-full border border-dashed opacity-15 ${
+          isDark ? 'border-white' : 'border-[#0a0a0a]'
         }`}
       />
       <div
         aria-hidden="true"
         className={`pointer-events-none hidden lg:block lg:absolute lg:inset-y-0 lg:left-1/2 lg:w-px ${
-          isDark ? 'bg-[#C59B5F]/15' : 'bg-[#1B1412]/10'
+          isDark ? 'bg-white/10' : 'bg-[#0a0a0a]/10'
         }`}
       />
 
       <div className="container-pad relative grid items-center gap-8 py-8 lg:min-h-[calc(88vh-4.5rem)] lg:grid-cols-2 lg:gap-16 lg:py-14">
         <div key={`copy-${safeActive}`} className="relative z-10 flex flex-col justify-center">
-          <p className={`eyebrow-label hero-reveal ${isDark ? 'text-[#C59B5F]' : 'text-[#9E7438]'}`}>
+          <p className={`eyebrow-label hero-reveal ${isDark ? 'text-white/60' : 'text-[#555550]'}`}>
             <span className="font-mono tracking-widest">
               {String(safeActive + 1).padStart(2, '0')} / {String(count).padStart(2, '0')}
             </span>
@@ -153,7 +153,7 @@ export default function HeroSlider({ slides = [], homeData = {} }) {
             <Link
               to="/collections/decants-minis"
               className={`ink-link text-[11px] font-medium uppercase tracking-[0.22em] ${
-                isDark ? 'text-[#FAF7F2]/80 hover:text-[#C59B5F]' : 'text-[#1B1412]/80 hover:text-[#9E7438]'
+                isDark ? 'text-white/75 hover:text-white' : 'text-[#0a0a0a]/75 hover:text-[#0a0a0a]'
               }`}
             >
               Try Decants
@@ -169,8 +169,8 @@ export default function HeroSlider({ slides = [], homeData = {} }) {
                   aria-label="Previous slide"
                   className={`flex h-10 w-10 items-center justify-center rounded-full border text-base transition-all duration-300 hover:scale-105 ${
                     isDark
-                      ? 'border-[#C59B5F]/35 text-[#FAF7F2] hover:border-[#C59B5F] hover:bg-[#C59B5F] hover:text-[#1B1412]'
-                      : 'border-[#1B1412]/25 text-[#1B1412] hover:bg-[#1B1412] hover:text-[#FAF7F2]'
+                      ? 'border-white/25 text-white hover:bg-white hover:text-[#0a0a0a]'
+                      : 'border-[#0a0a0a]/25 text-[#0a0a0a] hover:bg-[#0a0a0a] hover:text-white'
                   }`}
                 >
                   ←
@@ -181,8 +181,8 @@ export default function HeroSlider({ slides = [], homeData = {} }) {
                   aria-label="Next slide"
                   className={`flex h-10 w-10 items-center justify-center rounded-full border text-base transition-all duration-300 hover:scale-105 ${
                     isDark
-                      ? 'border-[#C59B5F]/35 text-[#FAF7F2] hover:border-[#C59B5F] hover:bg-[#C59B5F] hover:text-[#1B1412]'
-                      : 'border-[#1B1412]/25 text-[#1B1412] hover:bg-[#1B1412] hover:text-[#FAF7F2]'
+                      ? 'border-white/25 text-white hover:bg-white hover:text-[#0a0a0a]'
+                      : 'border-[#0a0a0a]/25 text-[#0a0a0a] hover:bg-[#0a0a0a] hover:text-white'
                   }`}
                 >
                   →
@@ -197,14 +197,14 @@ export default function HeroSlider({ slides = [], homeData = {} }) {
                     aria-label={`Go to slide ${idx + 1}`}
                     onClick={() => setActive(idx)}
                     className={`relative h-[3px] flex-1 overflow-hidden rounded-full transition-opacity ${
-                      isDark ? 'bg-white/20' : 'bg-[#1B1412]/15'
+                      isDark ? 'bg-white/20' : 'bg-[#0a0a0a]/15'
                     }`}
                   >
                     {idx === safeActive && (
                       <span
                         key={safeActive}
                         className={`slide-progress-bar block h-full w-full rounded-full ${
-                          isDark ? 'bg-[#C59B5F]' : 'bg-[#1B1412]'
+                          isDark ? 'bg-white' : 'bg-[#0a0a0a]'
                         }`}
                         style={{ animationPlayState: paused ? 'paused' : 'running' }}
                       />
@@ -226,22 +226,26 @@ export default function HeroSlider({ slides = [], homeData = {} }) {
             setGlare((g) => ({ ...g, opacity: 0 }));
           }}
         >
-          {/* Floating ambient champagne & burgundy aura */}
+          {/* Floating ambient monochrome aura */}
           <div
             aria-hidden="true"
-            className="float-subtle pointer-events-none absolute -right-10 -top-10 h-56 w-56 rounded-full bg-[#C59B5F]/20 blur-3xl"
+            className={`float-subtle pointer-events-none absolute -right-10 -top-10 h-56 w-56 rounded-full blur-3xl ${
+              isDark ? 'bg-white/10' : 'bg-black/10'
+            }`}
           />
           <div
             aria-hidden="true"
-            className="float-subtle pointer-events-none absolute -bottom-10 -left-6 h-48 w-48 rounded-full bg-[#6B2330]/20 blur-3xl"
+            className={`float-subtle pointer-events-none absolute -bottom-10 -left-6 h-48 w-48 rounded-full blur-3xl ${
+              isDark ? 'bg-white/10' : 'bg-black/5'
+            }`}
             style={{ animationDelay: '1.8s' }}
           />
 
           <div
             className={`relative rounded-2xl border p-3 transition-transform duration-300 ease-out sm:p-4 ${
               isDark
-                ? 'border-[#C59B5F]/25 bg-white/[0.04] shadow-[0_24px_70px_rgba(0,0,0,0.5)]'
-                : 'border-[#E6DDD0] bg-white shadow-[0_24px_60px_rgba(27,20,18,0.12)]'
+                ? 'border-white/15 bg-white/[0.03] shadow-[0_24px_70px_rgba(0,0,0,0.5)]'
+                : 'border-[#0a0a0a]/12 bg-white shadow-[0_24px_60px_rgba(0,0,0,0.08)]'
             }`}
             style={{
               transform: `rotateX(${tilt.x}deg) rotateY(${tilt.y}deg)`,
@@ -251,7 +255,7 @@ export default function HeroSlider({ slides = [], homeData = {} }) {
             <div
               key={`sheen-${safeActive}`}
               className={`perfume-sheen perfume-sheen-active relative aspect-[4/3] w-full overflow-hidden rounded-xl sm:aspect-[4/5] lg:aspect-[5/6] ${
-                isDark ? 'bg-[#1B1412]' : 'bg-[#F6EFE6]'
+                isDark ? 'bg-[#0a0a0a]' : 'bg-[#f7f7f5]'
               }`}
             >
               <img
@@ -267,7 +271,7 @@ export default function HeroSlider({ slides = [], homeData = {} }) {
                 className="pointer-events-none absolute inset-0 transition-opacity duration-300"
                 style={{
                   opacity: glare.opacity,
-                  background: `radial-gradient(circle 240px at ${glare.x}% ${glare.y}%, rgba(255, 240, 212, 0.22), transparent 70%)`,
+                  background: `radial-gradient(circle 240px at ${glare.x}% ${glare.y}%, rgba(255, 255, 255, 0.24), transparent 70%)`,
                 }}
               />
               {/* Seamless edge-blend vignette matching the hero background */}
@@ -275,15 +279,15 @@ export default function HeroSlider({ slides = [], homeData = {} }) {
                 aria-hidden="true"
                 className={`pointer-events-none absolute inset-0 ${
                   isDark
-                    ? 'bg-gradient-to-t from-[#1B1412]/55 via-transparent to-[#1B1412]/15 shadow-[inset_0_0_48px_rgba(27,20,18,0.45)]'
-                    : 'bg-gradient-to-t from-[#F6EFE6]/35 via-transparent to-[#F6EFE6]/10 shadow-[inset_0_0_32px_rgba(246,239,230,0.45)]'
+                    ? 'bg-gradient-to-t from-[#0a0a0a]/55 via-transparent to-[#0a0a0a]/15 shadow-[inset_0_0_48px_rgba(10,10,10,0.45)]'
+                    : 'bg-gradient-to-t from-[#f7f7f5]/35 via-transparent to-[#f7f7f5]/10 shadow-[inset_0_0_32px_rgba(247,247,245,0.45)]'
                 }`}
               />
             </div>
 
             <div
               className={`mt-3 flex items-center justify-between text-[10px] uppercase tracking-[0.24em] ${
-                isDark ? 'text-[#C59B5F]/80' : 'text-[#6B6058]'
+                isDark ? 'text-white/55' : 'text-[#666661]'
               }`}
             >
               <span>AROMA LANE — ED. 0{safeActive + 1}</span>
@@ -296,8 +300,8 @@ export default function HeroSlider({ slides = [], homeData = {} }) {
             aria-label="Shop featured"
             className={`float-subtle group absolute -bottom-5 -left-4 z-20 hidden h-24 w-24 items-center justify-center rounded-full border sm:flex md:-left-8 ${
               isDark
-                ? 'border-[#C59B5F]/50 bg-[#1B1412] text-[#FAF7F2] hover:bg-[#C59B5F] hover:text-[#1B1412]'
-                : 'border-[#C59B5F]/60 bg-[#FAF7F2] text-[#1B1412] hover:bg-[#1B1412] hover:text-[#FAF7F2]'
+                ? 'border-white/30 bg-[#0a0a0a] text-white hover:bg-white hover:text-[#0a0a0a]'
+                : 'border-[#0a0a0a]/30 bg-white text-[#0a0a0a] hover:bg-[#0a0a0a] hover:text-white'
             } shadow-2xl transition-colors duration-300`}
           >
             <svg
