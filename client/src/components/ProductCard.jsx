@@ -105,10 +105,10 @@ export default function ProductCard({ product, dark = false }) {
         </div>
       </div>
 
-      <div className="flex flex-1 flex-col p-4 sm:p-5">
+      <div className="flex flex-1 flex-col p-3 sm:p-5">
         <div className="flex items-center justify-between gap-2">
           <p
-            className={`truncate text-[9px] font-medium uppercase tracking-[0.24em] ${
+            className={`truncate text-[9px] font-medium uppercase tracking-[0.2em] ${
               dark ? 'text-white/55' : 'text-[#666661]'
             }`}
           >
@@ -116,7 +116,7 @@ export default function ProductCard({ product, dark = false }) {
           </p>
           {product.concentration && (
             <span
-              className={`shrink-0 text-[9px] uppercase tracking-[0.18em] ${
+              className={`shrink-0 text-[9px] uppercase tracking-[0.16em] ${
                 dark ? 'text-white/45' : 'text-[#8f8f89]'
               }`}
             >
@@ -127,7 +127,7 @@ export default function ProductCard({ product, dark = false }) {
 
         <Link
           to={`/products/${product.slug}`}
-          className={`mt-2 font-display text-xl leading-tight transition-opacity duration-300 group-hover:opacity-75 sm:text-[1.45rem] ${
+          className={`mt-1.5 font-display text-base leading-tight transition-opacity duration-300 group-hover:opacity-75 sm:mt-2 sm:text-[1.45rem] ${
             dark ? 'text-white' : 'text-[#0a0a0a]'
           }`}
         >
@@ -135,7 +135,7 @@ export default function ProductCard({ product, dark = false }) {
         </Link>
 
         <div
-          className={`mt-auto flex items-baseline justify-between gap-2 border-t pt-3 mt-4 ${
+          className={`mt-auto flex items-baseline justify-between gap-2 border-t pt-2.5 mt-3 sm:pt-3 sm:mt-4 ${
             dark ? 'border-white/10' : 'border-[#ecece7]'
           }`}
         >

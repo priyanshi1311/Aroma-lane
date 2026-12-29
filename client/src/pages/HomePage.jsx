@@ -92,19 +92,19 @@ export default function HomePage() {
       <HeroSlider slides={heroes} homeData={data} />
 
       {stories.length > 0 && (
-        <section className="border-b border-[#e3e3de] bg-white py-12 md:py-16" data-lux="section">
+        <section className="border-b border-[#e3e3de] bg-white py-8 md:py-14" data-lux="section">
           <div className="container-pad">
             <div
-              className="flex gap-6 overflow-x-auto pb-2 md:justify-center md:gap-12"
+              className="flex gap-5 overflow-x-auto pb-2 md:justify-center md:gap-12"
               data-lux="stories"
             >
               {stories.map((s) => (
                 <Link
                   key={s._id}
                   to={s.href}
-                  className="group min-w-[82px] shrink-0 text-center sm:min-w-[98px]"
+                  className="group min-w-[72px] shrink-0 text-center sm:min-w-[92px]"
                 >
-                  <div className="relative mx-auto h-[82px] w-[82px] rounded-full border border-[#0a0a0a]/20 p-1.5 transition-all duration-500 group-hover:border-[#0a0a0a] sm:h-[98px] sm:w-[98px]">
+                  <div className="relative mx-auto h-[72px] w-[72px] rounded-full border border-[#0a0a0a]/20 p-1 transition-all duration-500 group-hover:border-[#0a0a0a] sm:h-[92px] sm:w-[92px]">
                     <img
                       src={resolveStoryImage(s)}
                       alt={s.title}
@@ -112,7 +112,7 @@ export default function HomePage() {
                       loading="lazy"
                     />
                   </div>
-                  <p className="mt-3 text-[10px] font-medium uppercase tracking-[0.22em] text-[#555550] transition group-hover:text-[#0a0a0a]">
+                  <p className="mt-2.5 text-[10px] font-medium uppercase tracking-[0.2em] text-[#555550] transition group-hover:text-[#0a0a0a]">
                     {s.title}
                   </p>
                 </Link>
@@ -134,7 +134,7 @@ export default function HomePage() {
       </section>
 
       {gifts.length > 0 && (
-        <section className="container-pad py-20 md:py-28" data-lux="section">
+        <section className="container-pad py-12 md:py-24" data-lux="section">
           <SectionHeading
             index="01"
             eyebrow={copy.gifts?.eyebrow || 'Gifting'}
@@ -149,14 +149,14 @@ export default function HomePage() {
               </Link>
             }
           />
-          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3" data-lux="stagger">
+          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 md:gap-5" data-lux="stagger">
             {gifts.map((p, idx) => (
               <Link
                 key={p.id}
                 to={`/products/${p.slug}`}
                 className="arch-corners group relative overflow-hidden border border-[#e3e3de] bg-white transition-colors hover:border-[#0a0a0a]"
               >
-                <div className="aspect-[4/5] overflow-hidden bg-[#f4f4f2]" data-lux="clip">
+                <div className="h-48 overflow-hidden bg-[#f4f4f2] sm:h-56" data-lux="clip">
                   <img
                     src={resolveProductImages(p)[0]?.url}
                     alt={p.name}
@@ -166,13 +166,13 @@ export default function HomePage() {
                     loading="lazy"
                   />
                 </div>
-                <div className="border-t border-[#e3e3de] bg-white p-5">
-                  <div className="flex items-center justify-between text-[10px] uppercase tracking-[0.22em] text-[#666661]">
+                <div className="border-t border-[#e3e3de] bg-white p-4">
+                  <div className="flex items-center justify-between text-[9px] uppercase tracking-[0.22em] text-[#666661]">
                     <span>{p.brand?.name}</span>
                     <span className="font-mono">0{idx + 1}</span>
                   </div>
-                  <p className="mt-2 font-display text-2xl text-[#0a0a0a]">{p.name}</p>
-                  <div className="mt-4 flex items-center justify-between">
+                  <p className="mt-1.5 font-display text-xl text-[#0a0a0a] sm:text-2xl">{p.name}</p>
+                  <div className="mt-3 flex items-center justify-between">
                     <span className="text-sm font-medium tabular-nums text-[#0a0a0a]">
                       {inr(p.fromPrice)}
                     </span>
@@ -188,7 +188,7 @@ export default function HomePage() {
       )}
 
       <section
-        className="relative overflow-hidden bg-[#0a0a0a] py-20 text-white md:py-28"
+        className="relative overflow-hidden bg-[#0a0a0a] py-14 text-white md:py-24"
         data-lux="section"
       >
         <ScrollAtmosphere className="opacity-70" />
@@ -208,7 +208,7 @@ export default function HomePage() {
               </Link>
             }
           />
-          <div className="grid grid-cols-2 gap-4 md:grid-cols-4 md:gap-6" data-lux="stagger">
+          <div className="grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-4 md:gap-6" data-lux="stagger">
             {(data.bestsellers || []).map((p) => (
               <ProductCard key={p.id} product={p} dark />
             ))}
@@ -217,7 +217,7 @@ export default function HomePage() {
       </section>
 
       {styleTiles.length > 0 && (
-        <section className="border-b border-[#e3e3de] bg-[#f7f7f5] py-20 md:py-28" data-lux="section">
+        <section className="border-b border-[#e3e3de] bg-[#f7f7f5] py-14 md:py-24" data-lux="section">
           <div className="container-pad">
             <SectionHeading
               index="03"
@@ -226,12 +226,12 @@ export default function HomePage() {
               title={copy.edit?.title || 'Shop by mood'}
               subtitle={copy.edit?.subtitle}
             />
-            <div className="grid gap-6 md:grid-cols-3 md:pb-10" data-lux="stagger">
+            <div className="grid gap-4 sm:gap-6 md:grid-cols-3 md:pb-10" data-lux="stagger">
               {styleTiles.map((c, i) => (
                 <Link
                   key={c._id}
                   to={`/collections/${c.slug}`}
-                  className={`group relative min-h-[340px] overflow-hidden border border-[#0a0a0a]/15 bg-[#0a0a0a] md:min-h-[460px] ${
+                  className={`group relative min-h-[260px] overflow-hidden border border-[#0a0a0a]/15 bg-[#0a0a0a] sm:min-h-[340px] md:min-h-[420px] ${
                     i === 1 ? 'md:translate-y-10' : ''
                   }`}
                   data-lux="clip"
@@ -270,7 +270,7 @@ export default function HomePage() {
 
       {promo && (
         <section
-          className="relative min-h-[60vh] overflow-hidden bg-[#0a0a0a]"
+          className="relative min-h-[44vh] overflow-hidden bg-[#0a0a0a] md:min-h-[58vh]"
           data-lux="promo"
         >
           <img
@@ -281,20 +281,20 @@ export default function HomePage() {
             loading="lazy"
           />
           <div className="absolute inset-0 bg-gradient-to-r from-black/85 via-black/60 to-black/25" />
-          <div className="container-pad relative flex min-h-[60vh] items-center py-20">
+          <div className="container-pad relative flex min-h-[44vh] items-center py-14 md:min-h-[58vh] md:py-20">
             <div className="max-w-xl text-white" data-lux="promo-copy">
               <p className="eyebrow-label text-white/65">
                 <BrandDiamond className="h-1.5 w-1.5" />
                 <span>{promo.eyebrow || 'Limited Edit'}</span>
               </p>
-              <h2 className="mt-4 font-display text-5xl font-normal leading-[1.02] md:text-7xl">
+              <h2 className="mt-4 font-display text-4xl font-normal leading-[1.04] sm:text-5xl md:text-7xl">
                 {promo.title}
               </h2>
-              <p className="mt-5 max-w-md text-sm leading-relaxed text-white/75 md:text-base">
+              <p className="mt-4 max-w-md text-sm leading-relaxed text-white/75 md:text-base">
                 {promo.subtitle}
               </p>
-              <Link to={promo.href || '/collections/gift-sets'} className="mt-9 inline-block">
-                <Button variant="secondary" className="px-9 py-3.5">
+              <Link to={promo.href || '/collections/gift-sets'} className="mt-7 inline-block md:mt-9">
+                <Button variant="secondary" className="px-7 py-3 md:px-9 md:py-3.5">
                   {promo.ctaLabel || 'Discover'} →
                 </Button>
               </Link>
@@ -304,7 +304,7 @@ export default function HomePage() {
       )}
 
       {notes.length > 0 && (
-        <section className="container-pad py-20 md:py-28" data-lux="section">
+        <section className="container-pad py-14 md:py-24" data-lux="section">
           <SectionHeading
             index="04"
             align="center"
@@ -347,7 +347,7 @@ export default function HomePage() {
       )}
 
       <section className="border-y border-[#e3e3de] bg-[#f7f7f5]" data-lux="section">
-        <div className="container-pad grid items-center gap-12 py-20 md:grid-cols-2 md:py-28">
+        <div className="container-pad grid items-center gap-8 py-14 md:grid-cols-2 md:gap-12 md:py-24">
           <div>
             <p className="eyebrow-label text-[#555550]">
               <BrandDiamond className="h-1.5 w-1.5" />
@@ -402,7 +402,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="container-pad py-20 md:py-28" data-lux="section">
+      <section className="container-pad py-14 md:py-24" data-lux="section">
         <SectionHeading
           index="05"
           eyebrow={copy.arrivals?.eyebrow || 'Just In'}
@@ -417,15 +417,15 @@ export default function HomePage() {
             </Link>
           }
         />
-        <div className="grid grid-cols-2 gap-4 md:grid-cols-4 md:gap-6" data-lux="stagger">
+        <div className="grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-4 md:gap-6" data-lux="stagger">
           {(data.newArrivals || []).map((p) => (
             <ProductCard key={p.id} product={p} />
           ))}
         </div>
       </section>
 
-      <section className="border-t border-[#e3e3de] bg-[#f7f7f5] py-20 md:py-28" data-lux="section">
-        <div className="container-pad space-y-20">
+      <section className="border-t border-[#e3e3de] bg-[#f7f7f5] py-14 md:py-24" data-lux="section">
+        <div className="container-pad space-y-14 md:space-y-20">
           {(data.forHer || []).length > 0 && (
             <div>
               <SectionHeading
@@ -441,7 +441,7 @@ export default function HomePage() {
                   </Link>
                 }
               />
-              <div className="grid grid-cols-2 gap-4 md:grid-cols-4 md:gap-6" data-lux="stagger">
+              <div className="grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-4 md:gap-6" data-lux="stagger">
                 {data.forHer.map((p) => (
                   <ProductCard key={p.id} product={p} />
                 ))}
@@ -464,7 +464,7 @@ export default function HomePage() {
                   </Link>
                 }
               />
-              <div className="grid grid-cols-2 gap-4 md:grid-cols-4 md:gap-6" data-lux="stagger">
+              <div className="grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-4 md:gap-6" data-lux="stagger">
                 {data.forHim.map((p) => (
                   <ProductCard key={p.id} product={p} />
                 ))}
@@ -475,7 +475,7 @@ export default function HomePage() {
       </section>
 
       {(data.brands || []).length > 0 && (
-        <section className="container-pad py-20 md:py-28" data-lux="section">
+        <section className="container-pad py-14 md:py-24" data-lux="section">
           <SectionHeading
             index="08"
             align="center"

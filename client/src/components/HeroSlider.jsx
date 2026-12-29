@@ -147,7 +147,7 @@ export default function HeroSlider({ slides = [], homeData = {} }) {
         }`}
       />
 
-      <div className="container-pad relative grid min-h-[calc(88vh-4.5rem)] items-center gap-10 py-12 lg:grid-cols-2 lg:gap-16 lg:py-14">
+      <div className="container-pad relative grid items-center gap-8 py-8 lg:min-h-[calc(88vh-4.5rem)] lg:grid-cols-2 lg:gap-16 lg:py-14">
         <div key={`copy-${active}`} className="relative z-10 flex flex-col justify-center">
           <p className={`eyebrow-label fade-up ${isDark ? 'text-white/60' : 'text-[#555550]'}`}>
             <span className="font-mono tracking-widest">
@@ -158,7 +158,7 @@ export default function HeroSlider({ slides = [], homeData = {} }) {
           </p>
 
           <h1
-            className="fade-up mt-6 font-display text-[clamp(3rem,6.4vw,5.6rem)] font-normal leading-[0.98] tracking-[-0.01em]"
+            className="fade-up mt-4 font-display text-[clamp(2.35rem,6.4vw,5.6rem)] font-normal leading-[1] tracking-[-0.01em] sm:mt-6"
             style={{ animationDelay: '70ms' }}
           >
             {current.heading}
@@ -254,7 +254,7 @@ export default function HeroSlider({ slides = [], homeData = {} }) {
               isDark ? 'border-white/15 bg-white/[0.03]' : 'border-[#0a0a0a]/15 bg-white'
             }`}
           >
-            <div className="relative aspect-[4/5] w-full overflow-hidden bg-[#141414] sm:aspect-[5/6]">
+            <div className="relative aspect-[4/3] w-full overflow-hidden bg-[#141414] sm:aspect-[4/5] lg:aspect-[5/6]">
               <img
                 key={`img-${active}`}
                 src={current.image}
