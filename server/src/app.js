@@ -22,7 +22,14 @@ app.use(helmet({ crossOriginResourcePolicy: { policy: 'cross-origin' } }));
 app.use(
   cors({
     origin(origin, callback) {
-      if (!origin || env.clientUrls.includes(origin)) return callback(null, true);
+      if (
+        !origin ||
+        env.clientUrls.includes(origin) ||
+        /^https:\/\/[a-z0-9-]+\.vercel\.app$/i.test(origin) ||
+        /^http:\/\/localhost:\d+$/i.test(origin)
+      ) {
+        return callback(null, true);
+      }
       return callback(null, false);
     },
     exposedHeaders: ['x-cart-token'],
