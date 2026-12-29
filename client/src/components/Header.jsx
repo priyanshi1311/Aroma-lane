@@ -155,12 +155,12 @@ export default function Header({ announcement }) {
     <>
       <header ref={headerRef} className="fixed inset-x-0 top-0 z-40">
         {announcement && !scrolled && (
-          <div className="overflow-hidden border-b border-white/10 bg-[#0a0a0a] text-white">
+          <div className="overflow-hidden border-b border-[#D4AF6A]/20 bg-[#12100E] text-[#F5EFE6]">
             <div className="marquee-track flex w-max items-center gap-12 whitespace-nowrap px-4 py-1.5 text-[10px] font-medium uppercase tracking-[0.24em]">
               {[0, 1, 2, 3].map((i) => (
                 <span key={i} className="inline-flex items-center gap-12">
                   <span>{announcement}</span>
-                  <BrandDiamond className="h-1.5 w-1.5 text-white/50" />
+                  <BrandDiamond className="h-1.5 w-1.5 text-[#D4AF6A]" />
                 </span>
               ))}
             </div>
@@ -170,8 +170,8 @@ export default function Header({ announcement }) {
         <div
           className={`relative border-b transition-all duration-500 ${
             scrolled
-              ? 'border-[#0a0a0a]/12 bg-white/95 shadow-[0_6px_30px_rgba(0,0,0,0.06)] backdrop-blur-md'
-              : 'border-[#e3e3de] bg-white/95 backdrop-blur-sm'
+              ? 'border-[#D4AF6A]/25 bg-white/95 shadow-[0_6px_30px_rgba(18,16,14,0.08)] backdrop-blur-md'
+              : 'border-[#E4DACB] bg-white/95 backdrop-blur-sm'
           }`}
         >
           <div className="container-pad hidden h-16 grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-8 md:grid">
@@ -234,8 +234,8 @@ export default function Header({ announcement }) {
                 title={isDarkTheme ? 'Light Mode' : 'Dark Mode'}
                 className={`inline-flex h-8 items-center gap-1.5 rounded-full border px-2.5 text-[10px] font-medium uppercase tracking-[0.16em] transition-all ${
                   isDarkTheme
-                    ? 'border-white/25 bg-white/10 text-white hover:bg-white hover:text-[#0a0a0a]'
-                    : 'border-[#0a0a0a]/20 bg-[#f7f7f5] text-[#0a0a0a] hover:bg-[#0a0a0a] hover:text-white'
+                    ? 'border-[#D4AF6A]/45 bg-[#D4AF6A]/15 text-[#F5EFE6] hover:bg-[#D4AF6A] hover:text-[#12100E]'
+                    : 'border-[#191512]/20 bg-[#F7F2EA] text-[#191512] hover:bg-[#191512] hover:text-[#F5EFE6]'
                 }`}
               >
                 {isDarkTheme ? <IconSun /> : <IconMoon />}

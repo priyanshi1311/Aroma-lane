@@ -56,14 +56,14 @@ export default function ProductCard({ product, dark: forceDark = false }) {
 
   return (
     <article
-      className={`group flex h-full flex-col overflow-hidden rounded-2xl transition-all duration-500 ease-out hover:-translate-y-2 ${
+      className={`group flex h-full flex-col overflow-hidden rounded-2xl backdrop-blur-md transition-all duration-500 ease-out hover:-translate-y-2 ${
         dark
-          ? 'border border-white/10 bg-gradient-to-b from-[#171716] to-[#0d0d0c] text-white shadow-[0_12px_36px_rgba(0,0,0,0.45)] hover:border-white/35 hover:shadow-[0_24px_60px_rgba(0,0,0,0.65)]'
-          : 'border border-[#e3e3de] bg-white text-[#0a0a0a] shadow-[0_4px_20px_rgba(0,0,0,0.03)] hover:border-[#0a0a0a]/45 hover:shadow-[0_24px_50px_rgba(0,0,0,0.08)]'
+          ? 'border border-[#D4AF6A]/20 bg-[#191512]/80 text-[#F5EFE6] shadow-[0_12px_36px_rgba(0,0,0,0.45)] hover:border-[#D4AF6A]/70 hover:shadow-[0_24px_60px_rgba(212,175,106,0.16)]'
+          : 'border border-[#E4DACB] bg-white/82 text-[#191512] shadow-[0_4px_20px_rgba(25,21,18,0.04)] hover:border-[#D4AF6A] hover:shadow-[0_24px_50px_rgba(212,175,106,0.18)]'
       }`}
     >
-      {/* Rounded Monochrome Image Showcase */}
-      <div className={`perfume-sheen relative m-2 overflow-hidden rounded-xl ${dark ? 'bg-[#1f1f1d]' : 'bg-[#f7f7f5]'}`}>
+      {/* Rounded Luxury Image Showcase */}
+      <div className={`perfume-sheen relative m-2 overflow-hidden rounded-xl ${dark ? 'bg-[#241E19]' : 'bg-[#F2EBE0]'}`}>
         <Link to={`/products/${product.slug}`} className="relative block aspect-[4/5] overflow-hidden">
           {primary ? (
             <img
@@ -96,17 +96,17 @@ export default function ProductCard({ product, dark: forceDark = false }) {
           {/* Modern Rounded Pill Badges */}
           <div className="pointer-events-none absolute left-2.5 top-2.5 z-10 flex flex-wrap gap-1.5">
             {product.discountPercent > 0 && (
-              <span className="rounded-full bg-[#0a0a0a]/90 px-2.5 py-0.5 text-[10px] font-semibold tracking-wide text-white backdrop-blur-md">
+              <span className="rounded-full bg-[#8C4716]/95 px-2.5 py-0.5 text-[10px] font-semibold tracking-wide text-[#F5EFE6] backdrop-blur-md">
                 −{product.discountPercent}%
               </span>
             )}
             {product.newArrival && (
-              <span className="rounded-full bg-white/95 px-2.5 py-0.5 text-[10px] font-semibold tracking-wide text-[#0a0a0a] shadow-sm backdrop-blur-md">
+              <span className="rounded-full bg-[#F5EFE6]/95 px-2.5 py-0.5 text-[10px] font-semibold tracking-wide text-[#191512] shadow-sm backdrop-blur-md">
                 New
               </span>
             )}
             {product.bestseller && (
-              <span className="rounded-full bg-[#0a0a0a] px-2.5 py-0.5 text-[10px] font-semibold tracking-wide text-white shadow-sm">
+              <span className="rounded-full bg-[#D4AF6A] px-2.5 py-0.5 text-[10px] font-semibold tracking-wide text-[#191512] shadow-sm">
                 Bestseller
               </span>
             )}
@@ -184,7 +184,7 @@ export default function ProductCard({ product, dark: forceDark = false }) {
           )}
         </div>
 
-        {/* Sleek Full-Width Monochrome Action Button */}
+        {/* Sleek Full-Width Action Button */}
         <div className="mt-auto pt-3.5">
           <button
             type="button"
@@ -192,8 +192,8 @@ export default function ProductCard({ product, dark: forceDark = false }) {
             disabled={!product.inStock}
             className={`btn-ink flex h-10 w-full items-center justify-center gap-2 rounded-lg px-4 text-[11px] font-semibold uppercase tracking-[0.18em] transition-all duration-300 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-40 ${
               dark
-                ? 'btn-ink-dark border border-white bg-white text-[#0a0a0a] shadow-[0_6px_18px_rgba(255,255,255,0.12)] hover:text-white'
-                : 'btn-ink-light border border-[#0a0a0a] bg-[#0a0a0a] text-white shadow-[0_6px_18px_rgba(0,0,0,0.12)] hover:text-[#0a0a0a]'
+                ? 'btn-ink-light border border-[#D4AF6A] bg-[#D4AF6A] text-[#191512] shadow-[0_6px_18px_rgba(212,175,106,0.22)]'
+                : 'btn-ink-light border border-[#191512] bg-[#191512] text-[#F5EFE6] shadow-[0_6px_18px_rgba(25,21,18,0.14)] hover:border-[#D4AF6A] hover:text-[#191512]'
             }`}
           >
             <BagIcon />

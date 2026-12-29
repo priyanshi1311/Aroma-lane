@@ -44,10 +44,10 @@ export default function ScrollScrubVideoBackdrop({ isDark = false }) {
         preload="auto"
         className="h-full w-full object-cover"
       />
-      {/* Soft readability veil matching Light / Dark theme */}
+      {/* Soft readability veil matching Charcoal Marble & Warm Ivory theme */}
       <div
         className={`absolute inset-0 transition-colors duration-300 ${
-          isDark ? 'bg-[#1a1714]/55' : 'bg-white/55'
+          isDark ? 'bg-[#12100E]/42' : 'bg-[#FAF6EF]/58'
         }`}
       />
     </div>

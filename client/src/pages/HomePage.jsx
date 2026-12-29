@@ -146,12 +146,12 @@ export default function HomePage() {
         </section>
       )}
 
-      <section className="overflow-hidden border-b border-white/10 bg-[#0a0a0a] py-4 text-white">
-        <div className="marquee-track flex w-max items-center gap-14 whitespace-nowrap px-4 text-[10px] font-medium uppercase tracking-[0.28em] text-white/80">
+      <section className="overflow-hidden border-b border-[#D4AF6A]/20 bg-[#12100E] py-4 text-[#F5EFE6]">
+        <div className="marquee-track flex w-max items-center gap-14 whitespace-nowrap px-4 text-[10px] font-medium uppercase tracking-[0.28em] text-[#F5EFE6]/85">
           {[...trustItems, ...trustItems, ...trustItems].map((item, i) => (
             <span key={i} className="inline-flex items-center gap-14">
               <span>{item}</span>
-              <BrandDiamond className="h-1.5 w-1.5 text-white/40" />
+              <BrandDiamond className="h-1.5 w-1.5 text-[#D4AF6A]" />
             </span>
           ))}
         </div>
@@ -212,7 +212,7 @@ export default function HomePage() {
       )}
 
       <section
-        className="relative overflow-hidden bg-[#25211D]/70 py-14 text-white backdrop-blur-[2px] md:py-24"
+        className="relative overflow-hidden bg-[#12100E]/68 py-14 text-[#F5EFE6] backdrop-blur-[2px] md:py-24"
         data-lux="section"
       >
         <ScrollAtmosphere className="opacity-70" />
@@ -542,7 +542,7 @@ export default function HomePage() {
       )}
 
       {(data.testimonials || []).length > 0 && (
-        <section className="border-t border-white/10 bg-[#25211D]/70 py-20 text-white backdrop-blur-[2px] md:py-28" data-lux="section">
+        <section className="border-t border-[#D4AF6A]/20 bg-[#12100E]/68 py-20 text-[#F5EFE6] backdrop-blur-[2px] md:py-28" data-lux="section">
           <div className="container-pad">
             <SectionHeading
               index="09"

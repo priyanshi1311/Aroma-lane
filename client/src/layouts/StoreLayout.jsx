@@ -85,11 +85,11 @@ function VelvetRouteTransition({ pathname }) {
     <div
       key={transitionKey}
       aria-hidden="true"
-      className="velvet-route-curtain pointer-events-none fixed inset-0 z-[90] flex flex-col items-center justify-center bg-[#25211D]"
+      className="velvet-route-curtain pointer-events-none fixed inset-0 z-[90] flex flex-col items-center justify-center bg-[#12100E]"
     >
       <div className="flex flex-col items-center gap-3">
-        <span className="h-2.5 w-2.5 rotate-45 border border-white/70 bg-white/20" />
-        <p className="font-display text-xl uppercase tracking-[0.42em] text-white">
+        <span className="h-2.5 w-2.5 rotate-45 border border-[#D4AF6A] bg-[#D4AF6A]/30" />
+        <p className="font-display text-xl uppercase tracking-[0.42em] text-[#D4AF6A]">
           AROMA LANE
         </p>
       </div>
@@ -106,7 +106,7 @@ function StoreFrame() {
   return (
     <div
       className={`relative flex min-h-screen flex-col transition-colors duration-300 ${
-        isDark ? 'bg-[#25211D] text-[#FAF7F2]' : 'bg-white text-[#0a0a0a]'
+        isDark ? 'bg-[#12100E] text-[#F5EFE6]' : 'bg-[#FAF6EF] text-[#191512]'
       }`}
     >
       <ScrollScrubVideoBackdrop isDark={isDark} />

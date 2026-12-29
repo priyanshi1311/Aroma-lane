@@ -83,8 +83,8 @@ export default function HeroSlider({ slides = [], homeData = {} }) {
       data-lux="hero"
       className={`relative overflow-hidden border-b backdrop-blur-[2px] transition-colors duration-700 ${
         isDark
-          ? 'border-white/15 bg-[#25211D]/65 text-[#FAF7F2]'
-          : 'border-[#e3e3de] bg-[#f7f7f5]/55 text-[#0a0a0a]'
+          ? 'border-[#D4AF6A]/20 bg-[#12100E]/58 text-[#F5EFE6]'
+          : 'border-[#E4DACB] bg-[#F7F2EA]/62 text-[#191512]'
       }`}
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
@@ -102,20 +102,20 @@ export default function HeroSlider({ slides = [], homeData = {} }) {
       {/* Ambient rotating architectural halo */}
       <div
         aria-hidden="true"
-        className={`orbit-slow pointer-events-none absolute -right-40 -top-40 h-[520px] w-[520px] rounded-full border border-dashed opacity-15 ${
-          isDark ? 'border-white' : 'border-[#0a0a0a]'
+        className={`orbit-slow pointer-events-none absolute -right-40 -top-40 h-[520px] w-[520px] rounded-full border border-dashed opacity-20 ${
+          isDark ? 'border-[#D4AF6A]' : 'border-[#8C4716]'
         }`}
       />
       <div
         aria-hidden="true"
         className={`pointer-events-none hidden lg:block lg:absolute lg:inset-y-0 lg:left-1/2 lg:w-px ${
-          isDark ? 'bg-white/10' : 'bg-[#0a0a0a]/10'
+          isDark ? 'bg-[#D4AF6A]/15' : 'bg-[#191512]/10'
         }`}
       />
 
       <div className="container-pad relative grid items-center gap-8 py-8 lg:min-h-[calc(88vh-4.5rem)] lg:grid-cols-2 lg:gap-16 lg:py-14">
         <div key={`copy-${safeActive}`} className="relative z-10 flex flex-col justify-center">
-          <p className={`eyebrow-label hero-reveal ${isDark ? 'text-white/60' : 'text-[#555550]'}`}>
+          <p className={`eyebrow-label hero-reveal ${isDark ? 'text-[#D4AF6A]' : 'text-[#8C4716]'}`}>
             <span className="font-mono tracking-widest">
               {String(safeActive + 1).padStart(2, '0')} / {String(count).padStart(2, '0')}
             </span>
@@ -204,7 +204,7 @@ export default function HeroSlider({ slides = [], homeData = {} }) {
                       <span
                         key={safeActive}
                         className={`slide-progress-bar block h-full w-full rounded-full ${
-                          isDark ? 'bg-white' : 'bg-[#0a0a0a]'
+                          isDark ? 'bg-[#D4AF6A]' : 'bg-[#191512]'
                         }`}
                         style={{ animationPlayState: paused ? 'paused' : 'running' }}
                       />
@@ -244,8 +244,8 @@ export default function HeroSlider({ slides = [], homeData = {} }) {
           <div
             className={`relative rounded-2xl border p-3 transition-transform duration-300 ease-out sm:p-4 ${
               isDark
-                ? 'border-white/15 bg-white/[0.03] shadow-[0_24px_70px_rgba(0,0,0,0.5)]'
-                : 'border-[#0a0a0a]/12 bg-white shadow-[0_24px_60px_rgba(0,0,0,0.08)]'
+                ? 'border-[#D4AF6A]/25 bg-[#191512]/70 shadow-[0_24px_70px_rgba(0,0,0,0.6)] backdrop-blur-md'
+                : 'border-[#E4DACB] bg-white/80 shadow-[0_24px_60px_rgba(25,21,18,0.1)] backdrop-blur-md'
             }`}
             style={{
               transform: `rotateX(${tilt.x}deg) rotateY(${tilt.y}deg)`,
@@ -300,8 +300,8 @@ export default function HeroSlider({ slides = [], homeData = {} }) {
             aria-label="Shop featured"
             className={`float-subtle group absolute -bottom-5 -left-4 z-20 hidden h-24 w-24 items-center justify-center rounded-full border sm:flex md:-left-8 ${
               isDark
-                ? 'border-white/30 bg-[#0a0a0a] text-white hover:bg-white hover:text-[#0a0a0a]'
-                : 'border-[#0a0a0a]/30 bg-white text-[#0a0a0a] hover:bg-[#0a0a0a] hover:text-white'
+                ? 'border-[#D4AF6A]/50 bg-[#12100E] text-[#F5EFE6] hover:bg-[#D4AF6A] hover:text-[#12100E]'
+                : 'border-[#D4AF6A]/60 bg-[#F7F2EA] text-[#191512] hover:bg-[#191512] hover:text-[#F5EFE6]'
             } shadow-2xl transition-colors duration-300`}
           >
             <svg

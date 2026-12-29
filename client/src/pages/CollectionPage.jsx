@@ -193,8 +193,8 @@ export default function CollectionPage() {
       <section
         className={`relative overflow-hidden border-b backdrop-blur-[2px] transition-colors duration-500 ${
           isLightHero
-            ? 'border-[#e3e3de] bg-[#f7f7f5]/55 text-[#0a0a0a]'
-            : 'border-white/10 bg-[#25211D]/70 text-white'
+            ? 'border-[#E4DACB] bg-[#F7F2EA]/62 text-[#191512]'
+            : 'border-[#D4AF6A]/20 bg-[#12100E]/65 text-[#F5EFE6]'
         }`}
       >
         <div className="container-pad grid min-h-[34vh] items-center gap-8 py-12 lg:grid-cols-[1.15fr_0.85fr] lg:py-16">

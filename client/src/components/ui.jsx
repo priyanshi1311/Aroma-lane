@@ -10,17 +10,17 @@ export function Button({
     'btn-ink inline-flex items-center justify-center gap-2 px-6 py-3 text-[11px] font-medium uppercase tracking-[0.22em] disabled:cursor-not-allowed disabled:opacity-40';
   const styles = {
     primary:
-      'btn-ink-light border border-[#0a0a0a] bg-[#0a0a0a] text-white hover:text-[#0a0a0a]',
+      'btn-ink-light border border-[#191512] bg-[#191512] text-[#F5EFE6] hover:border-[#D4AF6A] hover:text-[#191512]',
     secondary:
-      'btn-ink-dark border border-white bg-white text-[#0a0a0a] hover:border-white hover:text-white',
+      'btn-ink-dark border border-[#D4AF6A] bg-[#D4AF6A] text-[#191512] hover:border-[#F5EFE6] hover:text-[#F5EFE6]',
     outline:
-      'btn-ink-dark border border-[#0a0a0a] bg-transparent text-[#0a0a0a] hover:text-white',
+      'btn-ink-dark border border-[#191512] bg-transparent text-[#191512] hover:text-[#F5EFE6]',
     'outline-light':
-      'btn-ink-light border border-white/60 bg-transparent text-white hover:border-white hover:text-[#0a0a0a]',
+      'btn-ink-light border border-[#D4AF6A]/65 bg-transparent text-[#F5EFE6] hover:border-[#D4AF6A] hover:text-[#191512]',
     ghost:
-      'border border-transparent bg-transparent text-[#0a0a0a] hover:bg-[#0a0a0a]/5',
+      'border border-transparent bg-transparent text-[#191512] hover:bg-[#191512]/5',
     danger:
-      'btn-ink-dark border border-rose-800 bg-transparent text-rose-800 hover:bg-rose-900 hover:text-white',
+      'btn-ink-dark border border-[#8C4716] bg-transparent text-[#8C4716] hover:bg-[#8C4716] hover:text-white',
   };
   return (
     <button
@@ -93,14 +93,14 @@ export function SectionHeading({
       className={`mb-8 flex flex-wrap gap-6 md:mb-12 ${
         align === 'center'
           ? 'flex-col items-center text-center'
-          : 'items-end justify-between border-b pb-6 ' + (isDark ? 'border-white/15' : 'border-[#0a0a0a]/12')
+          : 'items-end justify-between border-b pb-6 ' + (isDark ? 'border-[#D4AF6A]/20' : 'border-[#E4DACB]')
       }`}
     >
       <div className="max-w-2xl">
         {eyebrow && (
           <p
             className={`eyebrow-label mb-3 ${
-              isDark ? 'text-white/60' : 'text-[#555550]'
+              isDark ? 'text-[#D4AF6A]' : 'text-[#8C4716]'
             } ${align === 'center' ? 'justify-center' : ''}`}
           >
             {index && <span className="font-mono tracking-widest opacity-60">{index}</span>}
@@ -110,7 +110,7 @@ export function SectionHeading({
         )}
         <h2
           className={`font-display text-[2rem] font-normal leading-[1.06] sm:text-4xl md:text-[3.25rem] ${
-            isDark ? 'text-white' : 'text-[#0a0a0a]'
+            isDark ? 'text-[#F5EFE6]' : 'text-[#191512]'
           }`}
           data-lux="heading"
         >
