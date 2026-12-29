@@ -19,23 +19,32 @@ import useLuxuryHomeMotion from '../hooks/useLuxuryHomeMotion';
 export default function HomePage() {
   const rootRef = useRef(null);
   const [data, setData] = useState(null);
+  const [attempt, setAttempt] = useState(0);
 
   useLuxuryHomeMotion(rootRef, Boolean(data && !data.error));
 
   useEffect(() => {
     let alive = true;
-    api
-      .get('/cms/home')
-      .then((r) => {
+    let timer;
+    const load = async (retriesLeft = 2) => {
+      try {
+        const r = await api.get('/cms/home');
         if (alive) setData(r.data);
-      })
-      .catch(() => {
-        if (alive) setData({ error: true });
-      });
+      } catch {
+        if (!alive) return;
+        if (retriesLeft > 0) {
+          timer = setTimeout(() => load(retriesLeft - 1), 2500);
+        } else {
+          setData({ error: true });
+        }
+      }
+    };
+    load();
     return () => {
       alive = false;
+      if (timer) clearTimeout(timer);
     };
-  }, []);
+  }, [attempt]);
 
   if (!data) return <Spinner label="Preparing Atelier" />;
   if (data.error) {
@@ -43,7 +52,19 @@ export default function HomePage() {
       <div className="container-pad py-28 text-center">
         <BrandDiamond className="mx-auto mb-5 h-3 w-3 text-[#0a0a0a]/40" />
         <h2 className="font-display text-3xl text-[#0a0a0a]">Storefront Unavailable</h2>
-        <p className="mt-2 text-sm text-[#666661]">Could not connect to the API. Please try again shortly.</p>
+        <p className="mt-2 text-sm text-[#666661]">
+          The server is waking up or temporarily unreachable. Please try again.
+        </p>
+        <Button
+          variant="outline"
+          className="mt-6"
+          onClick={() => {
+            setData(null);
+            setAttempt((a) => a + 1);
+          }}
+        >
+          Retry Connection →
+        </Button>
       </div>
     );
   }
