@@ -110,7 +110,7 @@ export default function HeroSlider({ slides = [], homeData = {} }) {
         }`}
       />
 
-      <div className="container-pad relative grid items-center gap-8 py-8 lg:min-h-[calc(74vh-4.5rem)] lg:grid-cols-[1.1fr_0.9fr] lg:gap-12 lg:py-10">
+      <div className="container-pad relative grid min-h-[calc(100svh-4.5rem)] items-center gap-8 py-8 lg:grid-cols-[1.1fr_0.9fr] lg:gap-12 lg:py-12">
         <div key={`copy-${safeActive}`} className="relative z-10 flex flex-col justify-center">
           <p className={`eyebrow-label hero-reveal ${isDark ? 'text-[#D4AF6A]' : 'text-[#8C4716]'}`}>
             <span className="font-mono tracking-widest">

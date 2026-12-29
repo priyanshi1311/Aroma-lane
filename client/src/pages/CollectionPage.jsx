@@ -189,15 +189,16 @@ export default function CollectionPage() {
     <div className="bg-transparent pb-24">
       <Seo title={data.collection.name} description={data.collection.description} />
 
-      {/* Category Hero */}
+      {/* Full-Viewport Category Hero */}
       <section
-        className={`relative overflow-hidden border-b backdrop-blur-[2px] transition-colors duration-500 ${
+        className={`relative flex min-h-[calc(100svh-4rem)] flex-col justify-between overflow-hidden border-b backdrop-blur-[2px] transition-colors duration-500 ${
           isLightHero
             ? 'border-[#E4DACB] bg-[#F7F2EA]/62 text-[#191512]'
             : 'border-[#D4AF6A]/20 bg-[#12100E]/65 text-[#F5EFE6]'
         }`}
       >
-        <div className="container-pad grid min-h-[34vh] items-center gap-8 py-12 lg:grid-cols-[1.15fr_0.85fr] lg:py-16">
+        <div className="container-pad flex flex-1 items-center py-10 lg:py-16">
+          <div className="grid w-full items-center gap-8 lg:grid-cols-[1.15fr_0.85fr] lg:gap-12">
           <div className="fade-up">
             <p className={`eyebrow-label ${isLightHero ? 'text-[#555550]' : 'text-white/55'}`}>
               <Link to="/" className={isLightHero ? 'hover:text-[#0a0a0a]' : 'hover:text-white'}>Home</Link>
@@ -226,8 +227,8 @@ export default function CollectionPage() {
 
           {heroImage && (
             <div
-              className={`overflow-hidden rounded-2xl border p-2.5 ${
-                isLightHero ? 'border-[#0a0a0a]/10 bg-white shadow-sm' : 'border-white/15 bg-white/5'
+              className={`mx-auto w-full max-w-md overflow-hidden rounded-2xl border p-2.5 lg:max-w-none ${
+                isLightHero ? 'border-[#0a0a0a]/10 bg-white shadow-sm' : 'border-[#D4AF6A]/25 bg-white/5'
               }`}
             >
               <div className="aspect-[16/10] overflow-hidden rounded-xl">
@@ -239,6 +240,7 @@ export default function CollectionPage() {
               </div>
             </div>
           )}
+          </div>
         </div>
 
         {/* Quick Collection Switcher Strip */}
@@ -305,7 +307,7 @@ export default function CollectionPage() {
             </span>
           </div>
 
-          <div className="flex w-full items-center justify-between gap-3 sm:w-auto sm:justify-end">
+          <div className="flex w-full min-w-0 items-center justify-between gap-3 sm:w-auto sm:justify-end">
             <div className="hidden items-center gap-1 rounded-full border border-[#dcd8cf] bg-white p-1 lg:flex">
               {[
                 { n: 3, label: '3 columns' },
@@ -329,7 +331,7 @@ export default function CollectionPage() {
 
             <Select
               aria-label="Sort products"
-              className="w-full min-w-[165px] rounded-full py-2 text-xs font-medium tracking-wide sm:w-auto sm:min-w-[195px]"
+              className="min-w-0 max-w-full rounded-full py-2 text-xs font-medium tracking-wide sm:!w-auto sm:min-w-[185px]"
               value={params.get('sort') || 'featured'}
               onChange={(e) => setFilter('sort', e.target.value)}
             >
