@@ -116,7 +116,7 @@ export default function HomePage() {
       <HeroSlider slides={heroes} homeData={data} />
 
       {stories.length > 0 && (
-        <section className="border-b border-[#e3e3de] bg-white/45 py-8 backdrop-blur-[2px] md:py-14" data-lux="section">
+        <section className="border-b border-[#e3e3de] bg-white py-8 md:py-14" data-lux="section">
           <div className="container-pad">
             <div
               className="flex gap-5 overflow-x-auto pb-2 md:justify-center md:gap-12"
@@ -212,7 +212,7 @@ export default function HomePage() {
       )}
 
       <section
-        className="relative overflow-hidden bg-[#25211D]/82 py-14 text-white backdrop-blur-[2px] md:py-24"
+        className="relative overflow-hidden bg-[#25211D] py-14 text-white md:py-24"
         data-lux="section"
       >
         <ScrollAtmosphere className="opacity-70" />
@@ -241,7 +241,7 @@ export default function HomePage() {
       </section>
 
       {styleTiles.length > 0 && (
-        <section className="border-b border-[#e3e3de] bg-[#f7f7f5]/50 py-14 backdrop-blur-[2px] md:py-24" data-lux="section">
+        <section className="border-b border-[#e3e3de] bg-[#f7f7f5] py-14 md:py-24" data-lux="section">
           <div className="container-pad">
             <SectionHeading
               index="03"
@@ -370,7 +370,7 @@ export default function HomePage() {
         </section>
       )}
 
-      <section className="border-y border-[#e3e3de] bg-[#f7f7f5]/50 backdrop-blur-[2px]" data-lux="section">
+      <section className="border-y border-[#e3e3de] bg-[#f7f7f5]" data-lux="section">
         <div className="container-pad grid items-center gap-8 py-14 md:grid-cols-2 md:gap-12 md:py-24">
           <div>
             <p className="eyebrow-label text-[#555550]">
@@ -448,7 +448,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="border-t border-[#e3e3de] bg-[#f7f7f5]/50 py-14 backdrop-blur-[2px] md:py-24" data-lux="section">
+      <section className="border-t border-[#e3e3de] bg-[#f7f7f5] py-14 md:py-24" data-lux="section">
         <div className="container-pad space-y-14 md:space-y-20">
           {(data.forHer || []).length > 0 && (
             <div>
@@ -542,7 +542,7 @@ export default function HomePage() {
       )}
 
       {(data.testimonials || []).length > 0 && (
-        <section className="border-t border-white/10 bg-[#25211D]/82 py-20 text-white backdrop-blur-[2px] md:py-28" data-lux="section">
+        <section className="border-t border-white/10 bg-[#25211D] py-20 text-white md:py-28" data-lux="section">
           <div className="container-pad">
             <SectionHeading
               index="09"

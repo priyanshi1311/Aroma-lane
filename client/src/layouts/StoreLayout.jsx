@@ -6,7 +6,6 @@ import Footer from '../components/Footer';
 import CartDrawer from '../components/CartDrawer';
 import QuickView from '../components/QuickView';
 import Toast from '../components/Toast';
-import LiquidGoldBackdrop from '../components/LiquidGoldBackdrop';
 import { bootstrapAuth } from '../store/authSlice';
 import { fetchCart } from '../store/cartSlice';
 import { SiteProvider, useSiteContent } from '../lib/siteContent';
@@ -106,10 +105,9 @@ function StoreFrame() {
   return (
     <div
       className={`relative flex min-h-screen flex-col transition-colors duration-300 ${
-        isDark ? 'bg-[#25211D] text-[#FAF7F2]' : 'bg-[#faf6ef] text-[#0a0a0a]'
+        isDark ? 'bg-[#25211D] text-[#FAF7F2]' : 'bg-white text-[#0a0a0a]'
       }`}
     >
-      <LiquidGoldBackdrop isDark={isDark} />
       <BrandIntroCurtain />
       <VelvetRouteTransition pathname={pathname} />
       <Header announcement={site?.announcement || ''} />

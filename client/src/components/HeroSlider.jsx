@@ -83,8 +83,8 @@ export default function HeroSlider({ slides = [], homeData = {} }) {
       data-lux="hero"
       className={`relative overflow-hidden border-b transition-colors duration-700 ${
         isDark
-          ? 'border-white/15 bg-[#25211D]/85 text-[#FAF7F2] backdrop-blur-[2px]'
-          : 'border-[#e3e3de] bg-[#f7f7f5]/70 text-[#0a0a0a] backdrop-blur-[2px]'
+          ? 'border-white/15 bg-[#25211D] text-[#FAF7F2]'
+          : 'border-[#e3e3de] bg-[#f7f7f5] text-[#0a0a0a]'
       }`}
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
