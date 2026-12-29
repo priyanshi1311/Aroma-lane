@@ -5,6 +5,7 @@ import { resolveBrandImage } from '../lib/media';
 import Seo from '../components/Seo';
 import ProductCard from '../components/ProductCard';
 import { BrandDiamond } from '../components/BrandMark';
+import HeroShowcaseMedia from '../components/HeroShowcaseMedia';
 import { Button, Input, Spinner, Textarea, EmptyState } from '../components/ui';
 
 export function SearchPage() {
@@ -73,18 +74,32 @@ export function BrandsPage() {
 
   if (!brands) return <Spinner label="Loading Houses" />;
 
+  const heroBrandImg = brands[0] ? resolveBrandImage(brands[0], 'banner') : '';
+
   return (
     <div>
-      <section className="border-b border-white/10 bg-[#0a0a0a] py-16 text-white md:py-24">
-        <div className="container-pad">
-          <p className="eyebrow-label text-white/55">
-            <BrandDiamond className="h-1.5 w-1.5" />
-            <span>Curated Directory</span>
-          </p>
-          <h1 className="mt-4 font-display text-5xl font-normal md:text-7xl">Fragrance Houses</h1>
-          <p className="mt-4 max-w-lg text-sm text-white/65">
-            Independent and atelier houses curated and stocked exclusively for AROMA LANE.
-          </p>
+      <section className="relative flex min-h-[calc(100svh-4rem)] items-center overflow-hidden border-b border-[#D4AF6A]/20 bg-[#12100E]/68 py-12 text-[#F5EFE6] backdrop-blur-[2px] lg:py-16">
+        <div className="container-pad grid w-full items-center gap-10 lg:grid-cols-[1.05fr_0.95fr] lg:gap-12">
+          <div>
+            <p className="eyebrow-label text-[#D4AF6A]">
+              <BrandDiamond className="h-1.5 w-1.5" />
+              <span>Curated Directory</span>
+            </p>
+            <h1 className="mt-4 font-display text-5xl font-normal md:text-7xl">Fragrance Houses</h1>
+            <p className="mt-4 max-w-lg text-sm text-[#F5EFE6]/70">
+              Independent and atelier houses curated and stocked exclusively for AROMA LANE.
+            </p>
+          </div>
+          {heroBrandImg && (
+            <HeroShowcaseMedia
+              image={heroBrandImg}
+              alt="Fragrance Houses"
+              badge="Curated Houses"
+              edition="ATELIER DIRECTORY"
+              isDark
+              animKey="brands"
+            />
+          )}
         </div>
       </section>
 
@@ -130,28 +145,32 @@ export function BrandPage() {
 
   if (!data) return <Spinner label="Loading House" />;
 
+  const brandImg = (data.brand.banner || data.brand.logo) ? resolveBrandImage(data.brand, 'banner') : '';
+
   return (
     <div>
       <Seo title={data.brand.name} description={data.brand.description} />
-      <section className="relative overflow-hidden border-b border-white/10 bg-[#0a0a0a] text-white">
-        {(data.brand.banner || data.brand.logo) && (
-          <img
-            src={resolveBrandImage(data.brand, 'banner')}
-            alt=""
-            className="absolute inset-0 h-full w-full object-cover opacity-50"
-          />
-        )}
-        <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/45 to-black/30" />
-        <div className="container-pad relative flex min-h-[38vh] items-end pb-12 pt-20">
+      <section className="relative flex min-h-[calc(100svh-4rem)] items-center overflow-hidden border-b border-[#D4AF6A]/20 bg-[#12100E]/68 py-12 text-[#F5EFE6] backdrop-blur-[2px] lg:py-16">
+        <div className="container-pad relative grid w-full items-center gap-10 lg:grid-cols-[1.05fr_0.95fr] lg:gap-12">
           <div>
-            <p className="eyebrow-label text-white/60">
+            <p className="eyebrow-label text-[#D4AF6A]">
               <Link to="/brands" className="hover:text-white">Houses</Link>
               <span>/</span>
               <span>{data.brand.name}</span>
             </p>
             <h1 className="mt-4 font-display text-5xl font-normal md:text-7xl">{data.brand.name}</h1>
-            <p className="mt-4 max-w-2xl text-sm text-white/75">{data.brand.description}</p>
+            <p className="mt-4 max-w-2xl text-sm text-[#F5EFE6]/75">{data.brand.description}</p>
           </div>
+          {brandImg && (
+            <HeroShowcaseMedia
+              image={brandImg}
+              alt={data.brand.name}
+              badge="Signature House"
+              edition={data.brand.name}
+              isDark
+              animKey={slug}
+            />
+          )}
         </div>
       </section>
 

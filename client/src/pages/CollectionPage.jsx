@@ -5,6 +5,7 @@ import { resolveCollectionImage } from '../lib/media';
 import ProductCard from '../components/ProductCard';
 import Seo from '../components/Seo';
 import { BrandDiamond } from '../components/BrandMark';
+import HeroShowcaseMedia from '../components/HeroShowcaseMedia';
 import { Button, EmptyState, Select, Spinner } from '../components/ui';
 
 const QUICK_COLLECTIONS = [
@@ -226,19 +227,14 @@ export default function CollectionPage() {
           </div>
 
           {heroImage && (
-            <div
-              className={`mx-auto w-full max-w-md overflow-hidden rounded-2xl border p-2.5 lg:max-w-none ${
-                isLightHero ? 'border-[#0a0a0a]/10 bg-white shadow-sm' : 'border-[#D4AF6A]/25 bg-white/5'
-              }`}
-            >
-              <div className="aspect-[16/10] overflow-hidden rounded-xl">
-                <img
-                  src={heroImage}
-                  alt={data.collection.name}
-                  className="h-full w-full object-cover transition-transform duration-700 hover:scale-105"
-                />
-              </div>
-            </div>
+            <HeroShowcaseMedia
+              image={heroImage}
+              alt={data.collection.name}
+              badge={meta.tag}
+              edition={data.collection.name}
+              isDark={!isLightHero}
+              animKey={slug}
+            />
           )}
           </div>
         </div>
