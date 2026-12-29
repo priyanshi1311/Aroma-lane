@@ -17,8 +17,8 @@
   --color-danger: #9f1239;
   --color-border: #e3e3de;
   --color-border-dark: #262624;
-  --font-display: "Times New Roman", "Playfair Display", Times, Georgia, serif;
-  --font-body: "Times New Roman", Times, Georgia, serif;
+  --font-display: "Cormorant Garamond", Georgia, serif;
+  --font-body: "Montserrat", system-ui, -apple-system, sans-serif;
   --font-arabic: "Amiri", "Noto Naskh Arabic", serif;
   --ease-lux: cubic-bezier(0.22, 1, 0.36, 1);
   --ease-sharp: cubic-bezier(0.77, 0, 0.175, 1);
@@ -354,7 +354,43 @@ button:not(:disabled):active {
     transform: translateY(0);
   }
   50% {
-    transform: translateY(-7px);
+    transform: translateY(-9px);
+  }
+}
+
+@keyframes orbitSlow {
+  0% {
+    transform: rotate(0deg) scale(1);
+  }
+  50% {
+    transform: rotate(180deg) scale(1.03);
+  }
+  100% {
+    transform: rotate(360deg) scale(1);
+  }
+}
+
+@keyframes heroRevealUp {
+  from {
+    opacity: 0;
+    transform: translateY(28px);
+    filter: blur(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0);
+  }
+}
+
+@keyframes imageCurtain {
+  from {
+    clip-path: inset(0 0 100% 0);
+    transform: scale(1.12);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+    transform: scale(1);
   }
 }
 
@@ -395,7 +431,19 @@ button:not(:disabled):active {
 }
 
 .hero-ken {
-  animation: kenBurns 9s var(--ease-lux) both;
+  animation: kenBurns 8.5s var(--ease-lux) both;
+}
+
+.hero-reveal {
+  animation: heroRevealUp 0.9s var(--ease-lux) both;
+}
+
+.hero-image-reveal {
+  animation: imageCurtain 1.05s var(--ease-lux) both;
+}
+
+.orbit-slow {
+  animation: orbitSlow 32s linear infinite;
 }
 
 .slide-progress-bar {

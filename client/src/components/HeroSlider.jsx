@@ -4,7 +4,7 @@ import { BrandDiamond } from './BrandMark';
 import { Button } from './ui';
 import { resolveBannerImage, resolveProductImages } from '../lib/media';
 
-const SLIDE_INTERVAL = 4000;
+const SLIDE_INTERVAL = 4500;
 
 const FALLBACK_CONFIG = [
   {
@@ -140,6 +140,13 @@ export default function HeroSlider({ slides = [], homeData = {} }) {
         dragStartX.current = null;
       }}
     >
+      {/* Ambient rotating architectural halo */}
+      <div
+        aria-hidden="true"
+        className={`orbit-slow pointer-events-none absolute -right-40 -top-40 h-[520px] w-[520px] rounded-full border border-dashed opacity-15 ${
+          isDark ? 'border-white' : 'border-[#0a0a0a]'
+        }`}
+      />
       <div
         aria-hidden="true"
         className={`pointer-events-none hidden lg:block lg:absolute lg:inset-y-0 lg:left-1/2 lg:w-px ${
@@ -149,34 +156,36 @@ export default function HeroSlider({ slides = [], homeData = {} }) {
 
       <div className="container-pad relative grid items-center gap-8 py-8 lg:min-h-[calc(88vh-4.5rem)] lg:grid-cols-2 lg:gap-16 lg:py-14">
         <div key={`copy-${active}`} className="relative z-10 flex flex-col justify-center">
-          <p className={`eyebrow-label fade-up ${isDark ? 'text-white/60' : 'text-[#555550]'}`}>
+          <p className={`eyebrow-label hero-reveal ${isDark ? 'text-white/60' : 'text-[#555550]'}`}>
             <span className="font-mono tracking-widest">
               {String(active + 1).padStart(2, '0')} / {String(count).padStart(2, '0')}
             </span>
-            <BrandDiamond className="h-1.5 w-1.5" />
+            <BrandDiamond className="diamond-pulse h-1.5 w-1.5" />
             <span>{current.eyebrow}</span>
           </p>
 
           <h1
-            className="fade-up mt-4 font-display text-[clamp(2.35rem,6.4vw,5.6rem)] font-normal leading-[1] tracking-[-0.01em] sm:mt-6"
-            style={{ animationDelay: '70ms' }}
+            className="hero-reveal mt-4 font-display text-[clamp(2.5rem,6.4vw,5.75rem)] font-normal leading-[0.98] tracking-[-0.01em] sm:mt-6"
+            style={{ animationDelay: '90ms' }}
           >
             {current.heading}
-            {current.accent && <span className="block italic opacity-75">{current.accent}</span>}
+            {current.accent && (
+              <span className="block font-light italic opacity-80">{current.accent}</span>
+            )}
           </h1>
 
           <p
-            className={`fade-up mt-6 max-w-md text-sm leading-relaxed md:text-[15px] ${
+            className={`hero-reveal mt-5 max-w-md text-sm leading-relaxed md:text-[15px] ${
               isDark ? 'text-white/65' : 'text-[#555550]'
             }`}
-            style={{ animationDelay: '140ms' }}
+            style={{ animationDelay: '180ms' }}
           >
             {current.description}
           </p>
 
           <div
-            className="fade-up mt-9 flex flex-wrap items-center gap-4"
-            style={{ animationDelay: '210ms' }}
+            className="hero-reveal mt-8 flex flex-wrap items-center gap-4"
+            style={{ animationDelay: '260ms' }}
           >
             <Link to={current.href}>
               <Button variant={isDark ? 'secondary' : 'primary'} className="px-8 py-3.5">
@@ -194,13 +203,13 @@ export default function HeroSlider({ slides = [], homeData = {} }) {
           </div>
 
           {count > 1 && (
-            <div className="fade-up mt-12 flex items-center gap-5" style={{ animationDelay: '280ms' }}>
+            <div className="hero-reveal mt-10 flex items-center gap-5" style={{ animationDelay: '320ms' }}>
               <div className="flex items-center gap-2">
                 <button
                   type="button"
                   onClick={prev}
                   aria-label="Previous slide"
-                  className={`flex h-10 w-10 items-center justify-center border text-base transition ${
+                  className={`flex h-10 w-10 items-center justify-center rounded-full border text-base transition ${
                     isDark
                       ? 'border-white/25 text-white hover:bg-white hover:text-[#0a0a0a]'
                       : 'border-[#0a0a0a]/25 text-[#0a0a0a] hover:bg-[#0a0a0a] hover:text-white'
@@ -212,7 +221,7 @@ export default function HeroSlider({ slides = [], homeData = {} }) {
                   type="button"
                   onClick={next}
                   aria-label="Next slide"
-                  className={`flex h-10 w-10 items-center justify-center border text-base transition ${
+                  className={`flex h-10 w-10 items-center justify-center rounded-full border text-base transition ${
                     isDark
                       ? 'border-white/25 text-white hover:bg-white hover:text-[#0a0a0a]'
                       : 'border-[#0a0a0a]/25 text-[#0a0a0a] hover:bg-[#0a0a0a] hover:text-white'
@@ -222,7 +231,7 @@ export default function HeroSlider({ slides = [], homeData = {} }) {
                 </button>
               </div>
 
-              <div className="flex flex-1 max-w-[200px] items-center gap-2">
+              <div className="flex flex-1 max-w-[210px] items-center gap-2">
                 {items.map((_, idx) => (
                   <button
                     key={idx}
@@ -248,9 +257,9 @@ export default function HeroSlider({ slides = [], homeData = {} }) {
           )}
         </div>
 
-        <div className="relative mx-auto w-full max-w-[560px] lg:max-w-none">
+        <div className="relative mx-auto w-full max-w-[540px] lg:max-w-none">
           <div
-            className={`relative border p-3 sm:p-4 ${
+            className={`arch-corners relative border p-3 sm:p-4 ${
               isDark ? 'border-white/15 bg-white/[0.03]' : 'border-[#0a0a0a]/15 bg-white'
             }`}
           >
@@ -259,7 +268,7 @@ export default function HeroSlider({ slides = [], homeData = {} }) {
                 key={`img-${active}`}
                 src={current.image}
                 alt={current.heading}
-                className="hero-ken h-full w-full object-cover"
+                className="hero-image-reveal hero-ken h-full w-full object-cover"
                 draggable={false}
               />
               <div
@@ -285,11 +294,11 @@ export default function HeroSlider({ slides = [], homeData = {} }) {
               isDark
                 ? 'border-white/30 bg-[#0a0a0a] text-white hover:bg-white hover:text-[#0a0a0a]'
                 : 'border-[#0a0a0a]/30 bg-white text-[#0a0a0a] hover:bg-[#0a0a0a] hover:text-white'
-            } shadow-xl transition-colors duration-300`}
+            } shadow-2xl transition-colors duration-300`}
           >
             <svg
               viewBox="0 0 100 100"
-              className="spin-slow absolute inset-1 h-[calc(100%-8px)] w-[calc(100%-8px)] opacity-40"
+              className="spin-slow absolute inset-1 h-[calc(100%-8px)] w-[calc(100%-8px)] opacity-45"
             >
               <circle
                 cx="50"
