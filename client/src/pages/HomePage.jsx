@@ -116,7 +116,7 @@ export default function HomePage() {
       <HeroSlider slides={heroes} homeData={data} />
 
       {stories.length > 0 && (
-        <section className="border-b border-[#e3e3de] bg-white py-8 md:py-14" data-lux="section">
+        <section className="border-b border-[#E6DDD0] bg-[#FAF7F2] py-8 md:py-14" data-lux="section">
           <div className="container-pad">
             <div
               className="flex gap-5 overflow-x-auto pb-2 md:justify-center md:gap-12"
@@ -128,7 +128,7 @@ export default function HomePage() {
                   to={s.href}
                   className="group min-w-[72px] shrink-0 text-center sm:min-w-[92px]"
                 >
-                  <div className="relative mx-auto h-[72px] w-[72px] rounded-full border border-[#0a0a0a]/20 p-1 transition-all duration-500 group-hover:border-[#0a0a0a] sm:h-[92px] sm:w-[92px]">
+                  <div className="relative mx-auto h-[72px] w-[72px] rounded-full border-2 border-[#C59B5F]/45 p-1 shadow-sm transition-all duration-500 group-hover:border-[#C59B5F] group-hover:shadow-[0_0_20px_rgba(197,155,95,0.3)] sm:h-[92px] sm:w-[92px]">
                     <img
                       src={resolveStoryImage(s)}
                       alt={s.title}
@@ -136,7 +136,7 @@ export default function HomePage() {
                       loading="lazy"
                     />
                   </div>
-                  <p className="mt-2.5 text-[10px] font-medium uppercase tracking-[0.2em] text-[#555550] transition group-hover:text-[#0a0a0a]">
+                  <p className="mt-2.5 text-[10px] font-semibold uppercase tracking-[0.2em] text-[#6B6058] transition group-hover:text-[#9E7438]">
                     {s.title}
                   </p>
                 </Link>
@@ -146,12 +146,12 @@ export default function HomePage() {
         </section>
       )}
 
-      <section className="overflow-hidden border-b border-white/10 bg-[#0a0a0a] py-4 text-white">
-        <div className="marquee-track flex w-max items-center gap-14 whitespace-nowrap px-4 text-[10px] font-medium uppercase tracking-[0.28em] text-white/80">
+      <section className="overflow-hidden border-b border-[#C59B5F]/20 bg-[#1B1412] py-4 text-[#FAF7F2]">
+        <div className="marquee-track flex w-max items-center gap-14 whitespace-nowrap px-4 text-[10px] font-medium uppercase tracking-[0.28em] text-[#FAF7F2]/85">
           {[...trustItems, ...trustItems, ...trustItems].map((item, i) => (
             <span key={i} className="inline-flex items-center gap-14">
               <span>{item}</span>
-              <BrandDiamond className="h-1.5 w-1.5 text-white/40" />
+              <BrandDiamond className="h-1.5 w-1.5 text-[#C59B5F]" />
             </span>
           ))}
         </div>
@@ -178,9 +178,9 @@ export default function HomePage() {
               <Link
                 key={p.id}
                 to={`/products/${p.slug}`}
-                className="arch-corners group relative overflow-hidden border border-[#e3e3de] bg-white transition-colors hover:border-[#0a0a0a]"
+                className="group relative overflow-hidden rounded-2xl border border-[#E6DDD0] bg-white transition-all duration-300 hover:-translate-y-1.5 hover:border-[#C59B5F] hover:shadow-[0_20px_45px_rgba(197,155,95,0.16)]"
               >
-                <div className="h-48 overflow-hidden bg-[#f4f4f2] sm:h-56" data-lux="clip">
+                <div className="h-48 overflow-hidden bg-[#F3ECE2] sm:h-56" data-lux="clip">
                   <img
                     src={resolveProductImages(p)[0]?.url}
                     alt={p.name}
@@ -190,17 +190,17 @@ export default function HomePage() {
                     loading="lazy"
                   />
                 </div>
-                <div className="border-t border-[#e3e3de] bg-white p-4">
-                  <div className="flex items-center justify-between text-[9px] uppercase tracking-[0.22em] text-[#666661]">
+                <div className="border-t border-[#E6DDD0] bg-white p-4">
+                  <div className="flex items-center justify-between text-[9px] uppercase tracking-[0.22em] text-[#9E7438]">
                     <span>{p.brand?.name}</span>
                     <span className="font-mono">0{idx + 1}</span>
                   </div>
-                  <p className="mt-1.5 font-display text-xl text-[#0a0a0a] sm:text-2xl">{p.name}</p>
+                  <p className="mt-1.5 font-display text-xl text-[#1B1412] sm:text-2xl">{p.name}</p>
                   <div className="mt-3 flex items-center justify-between">
-                    <span className="text-sm font-medium tabular-nums text-[#0a0a0a]">
+                    <span className="text-sm font-semibold tabular-nums text-[#1B1412]">
                       {inr(p.fromPrice)}
                     </span>
-                    <span className="ink-link text-[10px] font-medium uppercase tracking-[0.22em] text-[#0a0a0a]">
+                    <span className="ink-link text-[10px] font-medium uppercase tracking-[0.22em] text-[#9E7438]">
                       Shop Set →
                     </span>
                   </div>
@@ -212,7 +212,7 @@ export default function HomePage() {
       )}
 
       <section
-        className="relative overflow-hidden bg-[#0a0a0a] py-14 text-white md:py-24"
+        className="relative overflow-hidden bg-[radial-gradient(ellipse_at_top,_rgba(107,35,48,0.28),_#1B1412_65%)] py-14 text-[#FAF7F2] md:py-24"
         data-lux="section"
       >
         <ScrollAtmosphere className="opacity-70" />
@@ -241,7 +241,7 @@ export default function HomePage() {
       </section>
 
       {styleTiles.length > 0 && (
-        <section className="border-b border-[#e3e3de] bg-[#f7f7f5] py-14 md:py-24" data-lux="section">
+        <section className="border-b border-[#E6DDD0] bg-[#F3ECE2] py-14 md:py-24" data-lux="section">
           <div className="container-pad">
             <SectionHeading
               index="03"
@@ -370,7 +370,7 @@ export default function HomePage() {
         </section>
       )}
 
-      <section className="border-y border-[#e3e3de] bg-[#f7f7f5]" data-lux="section">
+      <section className="border-y border-[#E6DDD0] bg-[#F3ECE2]" data-lux="section">
         <div className="container-pad grid items-center gap-8 py-14 md:grid-cols-2 md:gap-12 md:py-24">
           <div>
             <p className="eyebrow-label text-[#555550]">
@@ -448,7 +448,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="border-t border-[#e3e3de] bg-[#f7f7f5] py-14 md:py-24" data-lux="section">
+      <section className="border-t border-[#E6DDD0] bg-[#F3ECE2] py-14 md:py-24" data-lux="section">
         <div className="container-pad space-y-14 md:space-y-20">
           {(data.forHer || []).length > 0 && (
             <div>
@@ -542,7 +542,7 @@ export default function HomePage() {
       )}
 
       {(data.testimonials || []).length > 0 && (
-        <section className="border-t border-white/10 bg-[#0a0a0a] py-20 text-white md:py-28" data-lux="section">
+        <section className="border-t border-[#C59B5F]/20 bg-[radial-gradient(ellipse_at_bottom,_rgba(197,155,95,0.12),_#1B1412_70%)] py-20 text-[#FAF7F2] md:py-28" data-lux="section">
           <div className="container-pad">
             <SectionHeading
               index="09"
@@ -556,18 +556,18 @@ export default function HomePage() {
               {data.testimonials.map((t, i) => (
                 <blockquote
                   key={i}
-                  className="flex flex-col justify-between border border-white/15 bg-white/[0.025] p-8 transition-colors duration-300 hover:border-white/50"
+                  className="flex flex-col justify-between rounded-2xl border border-[#C59B5F]/20 bg-white/[0.03] p-8 transition-all duration-300 hover:border-[#C59B5F]/60"
                 >
                   <div>
-                    <p className="text-xs tracking-[0.3em] text-white/80">
+                    <p className="text-xs tracking-[0.3em] text-[#C59B5F]">
                       {'★'.repeat(t.rating || 5)}
                     </p>
-                    <p className="mt-5 font-display text-2xl font-normal italic leading-snug text-white md:text-[1.75rem]">
+                    <p className="mt-5 font-display text-2xl font-normal italic leading-snug text-[#FAF7F2] md:text-[1.75rem]">
                       “{t.quote}”
                     </p>
                   </div>
-                  <footer className="mt-8 flex items-center gap-3 border-t border-white/10 pt-5 text-[10px] uppercase tracking-[0.26em] text-white/50">
-                    <BrandDiamond className="h-1.5 w-1.5 text-white/60" />
+                  <footer className="mt-8 flex items-center gap-3 border-t border-[#C59B5F]/15 pt-5 text-[10px] uppercase tracking-[0.26em] text-[#C59B5F]/80">
+                    <BrandDiamond className="h-1.5 w-1.5 text-[#C59B5F]" />
                     <span>{t.name}</span>
                   </footer>
                 </blockquote>

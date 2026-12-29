@@ -186,15 +186,15 @@ export default function CollectionPage() {
   const isLightHero = meta.theme === 'light';
 
   return (
-    <div className="bg-white pb-24">
+    <div className="bg-[#FAF7F2] pb-24">
       <Seo title={data.collection.name} description={data.collection.description} />
 
       {/* Category Hero */}
       <section
         className={`relative overflow-hidden border-b transition-colors duration-500 ${
           isLightHero
-            ? 'border-[#e3e3de] bg-[#f7f5f0] text-[#0a0a0a]'
-            : 'border-white/10 bg-[#0a0a0a] text-white'
+            ? 'border-[#E6DDD0] bg-[radial-gradient(ellipse_at_top_right,_rgba(216,180,166,0.22),_#F6EFE6_68%)] text-[#1B1412]'
+            : 'border-[#C59B5F]/20 bg-[radial-gradient(ellipse_at_top_right,_rgba(107,35,48,0.28),_#1B1412_65%)] text-[#FAF7F2]'
         }`}
       >
         <div className="container-pad grid min-h-[34vh] items-center gap-8 py-12 lg:grid-cols-[1.15fr_0.85fr] lg:py-16">
@@ -245,14 +245,14 @@ export default function CollectionPage() {
         <div
           className={`border-t border-b ${
             isLightHero
-              ? 'border-[#e3e3de] bg-[#fbfaf8]'
-              : 'border-white/10 bg-[#111110]'
+              ? 'border-[#E6DDD0] bg-[#FAF7F2]'
+              : 'border-[#C59B5F]/15 bg-[#221917]'
           }`}
         >
           <div className="container-pad flex items-center gap-2.5 overflow-x-auto py-3.5 no-scrollbar">
             <span
               className={`shrink-0 pr-1 text-[10px] font-semibold uppercase tracking-[0.2em] ${
-                isLightHero ? 'text-[#767670]' : 'text-white/45'
+                isLightHero ? 'text-[#9E7438]' : 'text-[#C59B5F]'
               }`}
             >
               Browse
@@ -266,11 +266,11 @@ export default function CollectionPage() {
                   className={`shrink-0 rounded-full border px-4 py-1.5 text-xs font-medium tracking-wide transition-all duration-200 ${
                     active
                       ? isLightHero
-                        ? 'border-[#0a0a0a] bg-[#0a0a0a] !text-white shadow-sm'
-                        : 'border-[#c8a97e] bg-[#c8a97e] !text-[#0a0a0a] shadow-sm'
+                        ? 'border-[#1B1412] bg-[#1B1412] !text-[#FAF7F2] shadow-sm'
+                        : 'border-[#C59B5F] bg-[#C59B5F] !text-[#1B1412] shadow-sm'
                       : isLightHero
-                        ? 'border-[#dcdcd6] bg-white text-[#4b4b46] hover:-translate-y-0.5 hover:border-[#0a0a0a] hover:text-[#0a0a0a]'
-                        : 'border-white/15 bg-white/[0.03] text-white/75 hover:-translate-y-0.5 hover:border-[#c8a97e]/60 hover:text-white'
+                        ? 'border-[#E6DDD0] bg-white text-[#5C5048] hover:-translate-y-0.5 hover:border-[#C59B5F] hover:text-[#1B1412]'
+                        : 'border-[#C59B5F]/20 bg-white/[0.04] text-[#FAF7F2]/80 hover:-translate-y-0.5 hover:border-[#C59B5F] hover:text-white'
                   }`}
                 >
                   {item.label}

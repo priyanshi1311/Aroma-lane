@@ -1,22 +1,22 @@
 @import "tailwindcss";
 
 /* ═══════════════════════════════════════════════════════════════════════
-   AROMA LANE — Monochrome Architectural Design System
-   Strictly derived from the black-and-white geometric AL logo mark.
+   AROMA LANE — Velvet Atelier Luxury Design System
+   Warm Alabaster Ivory, Deep Velvet Espresso, Burnished Champagne Gold & Burgundy.
    ═══════════════════════════════════════════════════════════════════════ */
 
 :root {
-  --color-primary: #0a0a0a;
-  --color-secondary: #141414;
-  --color-background: #ffffff;
-  --color-surface: #f7f7f5;
-  --color-surface-alt: #efefec;
-  --color-text: #0a0a0a;
-  --color-muted: #666661;
-  --color-accent: #000000;
-  --color-danger: #9f1239;
-  --color-border: #e3e3de;
-  --color-border-dark: #262624;
+  --color-primary: #1B1412;
+  --color-secondary: #261B18;
+  --color-background: #FAF7F2;
+  --color-surface: #F3ECE2;
+  --color-surface-alt: #EAE0D2;
+  --color-text: #1B1412;
+  --color-muted: #6B6058;
+  --color-accent: #C59B5F;
+  --color-danger: #6B2330;
+  --color-border: #E6DDD0;
+  --color-border-dark: #342622;
   --font-display: "Cormorant Garamond", Georgia, serif;
   --font-body: "Montserrat", system-ui, -apple-system, sans-serif;
   --font-arabic: "Amiri", "Noto Naskh Arabic", serif;
@@ -49,17 +49,17 @@
     scroll-behavior: smooth;
     overflow-x: hidden;
     overflow-y: auto;
-    background-color: #ffffff;
+    background-color: #FAF7F2;
   }
 
   body {
     margin: 0;
     font-family: var(--font-body);
     color: var(--color-text);
-    background-color: #ffffff;
+    background-color: #FAF7F2;
     background-image:
-      linear-gradient(to right, rgba(10, 10, 10, 0.025) 1px, transparent 1px),
-      linear-gradient(to bottom, rgba(10, 10, 10, 0.025) 1px, transparent 1px);
+      linear-gradient(to right, rgba(197, 155, 95, 0.045) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(197, 155, 95, 0.045) 1px, transparent 1px);
     background-size: 96px 96px;
     min-height: 100vh;
     -webkit-font-smoothing: antialiased;
@@ -98,8 +98,8 @@
 }
 
 ::selection {
-  background: #0a0a0a;
-  color: #ffffff;
+  background: #C59B5F;
+  color: #1B1412;
 }
 
 ::-webkit-scrollbar {
@@ -108,15 +108,15 @@
 }
 
 ::-webkit-scrollbar-track {
-  background: #f5f5f3;
+  background: #F3ECE2;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #b8b8b2;
+  background: #C59B5F;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #0a0a0a;
+  background: #9E7438;
 }
 
 .container-pad {
@@ -185,7 +185,7 @@
   position: absolute;
   inset: 0;
   z-index: -1;
-  background: #40403d;
+  background: linear-gradient(135deg, #C59B5F 0%, #9E7438 100%);
   transform: translateY(102%);
   transition: transform 0.38s var(--ease-sharp);
 }
@@ -199,22 +199,22 @@
   height: 100%;
   z-index: 1;
   pointer-events: none;
-  background: linear-gradient(120deg, transparent 0%, rgba(255, 255, 255, 0.28) 50%, transparent 100%);
+  background: linear-gradient(120deg, transparent 0%, rgba(255, 248, 232, 0.38) 50%, transparent 100%);
   transform: skewX(-18deg);
   transition: left 0.65s var(--ease-lux);
 }
 
 .btn-ink-light::before {
-  background: #f0f0ed;
+  background: linear-gradient(135deg, #D5AE74 0%, #C59B5F 100%);
 }
 
 .btn-ink-dark::before {
-  background: #0a0a0a;
+  background: #1B1412;
 }
 
 .btn-ink:hover:not(:disabled) {
   transform: translateY(-2px);
-  box-shadow: 0 8px 22px rgba(10, 10, 10, 0.16);
+  box-shadow: 0 10px 26px rgba(197, 155, 95, 0.28);
 }
 
 .btn-ink:hover:not(:disabled)::before {

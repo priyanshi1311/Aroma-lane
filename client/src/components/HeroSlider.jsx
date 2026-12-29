@@ -75,8 +75,8 @@ export default function HeroSlider({ slides = [], homeData = {} }) {
       data-lux="hero"
       className={`relative overflow-hidden border-b transition-colors duration-700 ${
         isDark
-          ? 'border-white/10 bg-[#0a0a0a] text-white'
-          : 'border-[#e3e3de] bg-[#f7f7f5] text-[#0a0a0a]'
+          ? 'border-[#C59B5F]/20 bg-[radial-gradient(ellipse_at_top_right,_rgba(107,35,48,0.28),_#1B1412_62%)] text-[#FAF7F2]'
+          : 'border-[#E6DDD0] bg-[radial-gradient(ellipse_at_top_right,_rgba(197,155,95,0.18),_#F6EFE6_65%)] text-[#1B1412]'
       }`}
       onPointerDown={(e) => {
         dragStartX.current = e.clientX;
@@ -92,20 +92,20 @@ export default function HeroSlider({ slides = [], homeData = {} }) {
       {/* Ambient rotating architectural halo */}
       <div
         aria-hidden="true"
-        className={`orbit-slow pointer-events-none absolute -right-40 -top-40 h-[520px] w-[520px] rounded-full border border-dashed opacity-15 ${
-          isDark ? 'border-white' : 'border-[#0a0a0a]'
+        className={`orbit-slow pointer-events-none absolute -right-40 -top-40 h-[520px] w-[520px] rounded-full border border-dashed opacity-25 ${
+          isDark ? 'border-[#C59B5F]' : 'border-[#9E7438]'
         }`}
       />
       <div
         aria-hidden="true"
         className={`pointer-events-none hidden lg:block lg:absolute lg:inset-y-0 lg:left-1/2 lg:w-px ${
-          isDark ? 'bg-white/10' : 'bg-[#0a0a0a]/10'
+          isDark ? 'bg-[#C59B5F]/15' : 'bg-[#1B1412]/10'
         }`}
       />
 
       <div className="container-pad relative grid items-center gap-8 py-8 lg:min-h-[calc(88vh-4.5rem)] lg:grid-cols-2 lg:gap-16 lg:py-14">
         <div key={`copy-${safeActive}`} className="relative z-10 flex flex-col justify-center">
-          <p className={`eyebrow-label hero-reveal ${isDark ? 'text-white/60' : 'text-[#555550]'}`}>
+          <p className={`eyebrow-label hero-reveal ${isDark ? 'text-[#C59B5F]' : 'text-[#9E7438]'}`}>
             <span className="font-mono tracking-widest">
               {String(safeActive + 1).padStart(2, '0')} / {String(count).padStart(2, '0')}
             </span>
@@ -143,7 +143,7 @@ export default function HeroSlider({ slides = [], homeData = {} }) {
             <Link
               to="/collections/decants-minis"
               className={`ink-link text-[11px] font-medium uppercase tracking-[0.22em] ${
-                isDark ? 'text-white/75 hover:text-white' : 'text-[#0a0a0a]/75 hover:text-[#0a0a0a]'
+                isDark ? 'text-[#FAF7F2]/80 hover:text-[#C59B5F]' : 'text-[#1B1412]/80 hover:text-[#9E7438]'
               }`}
             >
               Try Decants

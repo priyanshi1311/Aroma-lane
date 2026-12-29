@@ -27,7 +27,7 @@ export default function Footer() {
   }
 
   return (
-    <footer className="relative overflow-hidden border-t border-white/15 bg-[#0a0a0a] text-white">
+    <footer className="relative overflow-hidden border-t border-[#C59B5F]/20 bg-[#1B1412] text-[#FAF7F2]">
       <div className="container-pad relative z-10 grid gap-12 py-16 md:grid-cols-[1.5fr_1fr_1fr] md:py-24">
         <div>
           <div className="flex items-center gap-4">
@@ -59,10 +59,10 @@ export default function Footer() {
               'Architectural fragrances, honest decants, and gift-ready discovery sets — composed in monochrome clarity.'}
           </p>
 
-          <p className="mt-8 text-[10px] font-medium uppercase tracking-[0.28em] text-white/50">
+          <p className="mt-8 text-[10px] font-medium uppercase tracking-[0.28em] text-[#C59B5F]">
             Private Dispatches
           </p>
-          <form onSubmit={subscribe} className="mt-3 flex max-w-md border-b border-white/30 pb-2 focus-within:border-white">
+          <form onSubmit={subscribe} className="mt-3 flex max-w-md border-b border-[#C59B5F]/35 pb-2 focus-within:border-[#C59B5F]">
             <input
               type="email"
               required
@@ -86,7 +86,7 @@ export default function Footer() {
         </div>
 
         <div>
-          <h4 className="mb-6 text-[10px] font-medium uppercase tracking-[0.3em] text-white/45">
+          <h4 className="mb-6 text-[10px] font-medium uppercase tracking-[0.3em] text-[#C59B5F]">
             Index
           </h4>
           <div className="grid gap-3 text-sm text-white/70">
@@ -103,7 +103,7 @@ export default function Footer() {
         </div>
 
         <div>
-          <h4 className="mb-6 text-[10px] font-medium uppercase tracking-[0.3em] text-white/45">
+          <h4 className="mb-6 text-[10px] font-medium uppercase tracking-[0.3em] text-[#C59B5F]">
             Atelier Desk
           </h4>
           <p className="text-sm text-white/75">{site?.supportEmail || 'hello@aromalane.com'}</p>
