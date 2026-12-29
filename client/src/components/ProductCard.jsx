@@ -114,6 +114,21 @@ export default function ProductCard({ product, dark = false }) {
             )}
           </div>
         </Link>
+
+        {/* Floating Quick View Icon */}
+        <button
+          type="button"
+          onClick={openQuickView}
+          aria-label={`Quick view ${product.name}`}
+          title="Quick View"
+          className={`absolute right-2.5 top-2.5 z-10 flex h-8 w-8 items-center justify-center rounded-full border backdrop-blur-md transition-all duration-300 hover:scale-110 active:scale-95 ${
+            dark
+              ? 'border-[#C59B5F]/35 bg-[#1B1412]/80 text-[#FAF7F2] hover:border-[#C59B5F] hover:bg-[#C59B5F] hover:text-[#1B1412]'
+              : 'border-[#E6DDD0] bg-[#FAF7F2]/90 text-[#1B1412] shadow-sm hover:border-[#1B1412] hover:bg-[#1B1412] hover:text-[#FAF7F2]'
+          }`}
+        >
+          <EyeIcon />
+        </button>
       </div>
 
       {/* Card Body */}
@@ -166,35 +181,20 @@ export default function ProductCard({ product, dark = false }) {
           )}
         </div>
 
-        {/* Modern Pill Action Row */}
-        <div className="mt-auto grid grid-cols-[1fr_auto] items-center gap-2 pt-3.5">
+        {/* Sleek Full-Width Luxury Action Button */}
+        <div className="mt-auto pt-3.5">
           <button
             type="button"
             onClick={quickAdd}
             disabled={!product.inStock}
-            className={`btn-ink flex h-10 items-center justify-center gap-1.5 rounded-full px-3 text-xs font-semibold tracking-wide transition-all duration-300 hover:scale-[1.02] active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-40 ${
+            className={`btn-ink flex h-10 w-full items-center justify-center gap-2 rounded-lg px-4 text-[11px] font-semibold uppercase tracking-[0.18em] transition-all duration-300 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-40 ${
               dark
-                ? 'btn-ink-light bg-[#C59B5F] text-[#1B1412] shadow-[0_6px_18px_rgba(197,155,95,0.25)] hover:bg-[#D8B27C]'
-                : 'btn-ink-light bg-[#1B1412] text-[#FAF7F2] shadow-[0_6px_18px_rgba(27,20,18,0.16)] hover:text-[#1B1412]'
+                ? 'btn-ink-light border border-[#C59B5F] bg-[#C59B5F] text-[#1B1412] shadow-[0_6px_18px_rgba(197,155,95,0.2)] hover:border-[#D8B27C]'
+                : 'btn-ink-light border border-[#1B1412] bg-[#1B1412] text-[#FAF7F2] shadow-[0_6px_18px_rgba(27,20,18,0.12)] hover:border-[#C59B5F] hover:text-[#1B1412]'
             }`}
           >
             <BagIcon />
-            <span className="truncate">{product.inStock ? 'Add to Cart' : 'Sold Out'}</span>
-          </button>
-
-          <button
-            type="button"
-            onClick={openQuickView}
-            aria-label={`View ${product.name}`}
-            title="Quick View"
-            className={`flex h-10 items-center justify-center gap-1.5 rounded-full border px-3.5 text-xs font-medium transition-all duration-300 hover:scale-[1.03] active:scale-[0.97] ${
-              dark
-                ? 'border-[#C59B5F]/30 bg-white/5 text-[#FAF7F2] hover:border-[#C59B5F] hover:bg-[#C59B5F] hover:text-[#1B1412]'
-                : 'border-[#E6DDD0] bg-[#FAF7F2] text-[#1B1412] hover:border-[#1B1412] hover:bg-[#1B1412] hover:text-[#FAF7F2]'
-            }`}
-          >
-            <EyeIcon />
-            <span className="hidden sm:inline">View</span>
+            <span>{product.inStock ? 'Add to Bag' : 'Sold Out'}</span>
           </button>
         </div>
       </div>
