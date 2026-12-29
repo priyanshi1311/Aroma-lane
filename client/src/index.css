@@ -484,7 +484,7 @@ button:not(:disabled):active {
 
 .slide-progress-bar {
   transform-origin: left center;
-  animation: slideProgress 4s linear forwards;
+  animation: slideProgress 3s linear forwards;
 }
 
 .diamond-pulse {

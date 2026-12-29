@@ -4,7 +4,12 @@ import { BrandDiamond } from './BrandMark';
 import { Button } from './ui';
 import { resolveBannerImage, resolveProductImages } from '../lib/media';
 
-const SLIDE_INTERVAL = 4500;
+const SLIDE_INTERVAL = 3000;
+
+function isLightBanner(b) {
+  const hay = `${b?.image || ''} ${b?.href || ''} ${b?.title || ''}`.toLowerCase();
+  return hay.includes('petal') || hay.includes('for-her') || hay.includes('floral');
+}
 
 const FALLBACK_CONFIG = [
   {
@@ -36,7 +41,7 @@ export default function HeroSlider({ slides = [], homeData = {} }) {
         href: b.href || '/collections/bestsellers',
         cta: b.ctaLabel || 'Explore Collection',
         image: resolveBannerImage(b),
-        dark: i % 2 === 0,
+        dark: !isLightBanner(b),
       }));
     }
 
@@ -245,7 +250,9 @@ export default function HeroSlider({ slides = [], homeData = {} }) {
           >
             <div
               key={`sheen-${safeActive}`}
-              className="perfume-sheen perfume-sheen-active relative aspect-[4/3] w-full overflow-hidden rounded-xl bg-[#1B1412] sm:aspect-[4/5] lg:aspect-[5/6]"
+              className={`perfume-sheen perfume-sheen-active relative aspect-[4/3] w-full overflow-hidden rounded-xl sm:aspect-[4/5] lg:aspect-[5/6] ${
+                isDark ? 'bg-[#1B1412]' : 'bg-[#F6EFE6]'
+              }`}
             >
               <img
                 key={`img-${safeActive}`}
@@ -263,9 +270,14 @@ export default function HeroSlider({ slides = [], homeData = {} }) {
                   background: `radial-gradient(circle 240px at ${glare.x}% ${glare.y}%, rgba(255, 240, 212, 0.22), transparent 70%)`,
                 }}
               />
+              {/* Seamless edge-blend vignette matching the hero background */}
               <div
                 aria-hidden="true"
-                className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent"
+                className={`pointer-events-none absolute inset-0 ${
+                  isDark
+                    ? 'bg-gradient-to-t from-[#1B1412]/55 via-transparent to-[#1B1412]/15 shadow-[inset_0_0_48px_rgba(27,20,18,0.45)]'
+                    : 'bg-gradient-to-t from-[#F6EFE6]/35 via-transparent to-[#F6EFE6]/10 shadow-[inset_0_0_32px_rgba(246,239,230,0.45)]'
+                }`}
               />
             </div>
 
