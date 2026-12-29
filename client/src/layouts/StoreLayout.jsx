@@ -6,6 +6,7 @@ import Footer from '../components/Footer';
 import CartDrawer from '../components/CartDrawer';
 import QuickView from '../components/QuickView';
 import Toast from '../components/Toast';
+import LiquidGoldBackdrop from '../components/LiquidGoldBackdrop';
 import { bootstrapAuth } from '../store/authSlice';
 import { fetchCart } from '../store/cartSlice';
 import { SiteProvider, useSiteContent } from '../lib/siteContent';
@@ -63,73 +64,6 @@ function BrandIntroCurtain() {
   );
 }
 
-function AmbientAtelierBackdrop({ isDark }) {
-  const [spot, setSpot] = useState({ x: 50, y: 30 });
-
-  useEffect(() => {
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    let raf = 0;
-    const onMove = (e) => {
-      cancelAnimationFrame(raf);
-      raf = requestAnimationFrame(() => {
-        setSpot({
-          x: (e.clientX / Math.max(1, window.innerWidth)) * 100,
-          y: (e.clientY / Math.max(1, window.innerHeight)) * 100,
-        });
-      });
-    };
-    window.addEventListener('pointermove', onMove, { passive: true });
-    return () => {
-      cancelAnimationFrame(raf);
-      window.removeEventListener('pointermove', onMove);
-    };
-  }, []);
-
-  return (
-    <div aria-hidden="true" className="pointer-events-none fixed inset-0 z-0 overflow-hidden">
-      {/* Pointer-following subtle ink/silver aura */}
-      <div
-        className="absolute inset-0 transition-opacity duration-500"
-        style={{
-          background: isDark
-            ? `radial-gradient(640px circle at ${spot.x}% ${spot.y}%, rgba(255, 255, 255, 0.08), transparent 64%)`
-            : `radial-gradient(640px circle at ${spot.x}% ${spot.y}%, rgba(10, 10, 10, 0.06), transparent 64%)`,
-        }}
-      />
-      {/* Floating ambient monochrome mist orbs */}
-      <div
-        className={`float-subtle absolute -right-24 top-20 h-[440px] w-[440px] rounded-full blur-3xl ${
-          isDark ? 'bg-white/[0.05]' : 'bg-black/[0.045]'
-        }`}
-      />
-      <div
-        className={`float-subtle absolute -left-24 bottom-20 h-[460px] w-[460px] rounded-full blur-3xl ${
-          isDark ? 'bg-white/[0.04]' : 'bg-black/[0.035]'
-        }`}
-        style={{ animationDelay: '2.2s' }}
-      />
-      <div
-        className={`float-subtle absolute left-1/2 top-1/2 h-[380px] w-[380px] -translate-x-1/2 -translate-y-1/2 rounded-full blur-3xl ${
-          isDark ? 'bg-white/[0.03]' : 'bg-neutral-400/15'
-        }`}
-        style={{ animationDelay: '1.1s' }}
-      />
-      {/* Subtle rotating architectural filigree rings */}
-      <div
-        className={`orbit-slow absolute -bottom-56 -right-56 h-[580px] w-[580px] rounded-full border border-dashed ${
-          isDark ? 'border-white/15' : 'border-[#0a0a0a]/12'
-        }`}
-      />
-      <div
-        className={`orbit-slow absolute -left-48 -top-48 h-[460px] w-[460px] rounded-full border border-dashed ${
-          isDark ? 'border-white/10' : 'border-[#0a0a0a]/10'
-        }`}
-        style={{ animationDirection: 'reverse' }}
-      />
-    </div>
-  );
-}
-
 function VelvetRouteTransition({ pathname }) {
   const firstRender = useRef(true);
   const [transitionKey, setTransitionKey] = useState(0);
@@ -172,10 +106,10 @@ function StoreFrame() {
   return (
     <div
       className={`relative flex min-h-screen flex-col transition-colors duration-300 ${
-        isDark ? 'bg-[#0a0a0a] text-white' : 'bg-white text-[#0a0a0a]'
+        isDark ? 'bg-[#0d0a07] text-white' : 'bg-[#faf6ef] text-[#0a0a0a]'
       }`}
     >
-      <AmbientAtelierBackdrop isDark={isDark} />
+      <LiquidGoldBackdrop isDark={isDark} />
       <BrandIntroCurtain />
       <VelvetRouteTransition pathname={pathname} />
       <Header announcement={site?.announcement || ''} />

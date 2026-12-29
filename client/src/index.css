@@ -635,8 +635,9 @@ html[data-theme="dark"] .bg-white\/95 {
   background-color: #141413 !important;
 }
 
+html[data-theme="dark"] .bg-white\/45,
 html[data-theme="dark"] .bg-white\/55 {
-  background-color: rgba(20, 20, 19, 0.65) !important;
+  background-color: rgba(16, 13, 9, 0.58) !important;
 }
 
 html[data-theme="dark"] .bg-\[\#f7f7f5\],
@@ -646,8 +647,10 @@ html[data-theme="dark"] .bg-\[\#f7f5f0\] {
   background-color: #121211 !important;
 }
 
+html[data-theme="dark"] .bg-\[\#f7f7f5\]\/50,
+html[data-theme="dark"] .bg-\[\#f7f7f5\]\/55,
 html[data-theme="dark"] .bg-\[\#f7f7f5\]\/60 {
-  background-color: rgba(18, 18, 17, 0.65) !important;
+  background-color: rgba(16, 13, 9, 0.62) !important;
 }
 
 html[data-theme="dark"] .text-\[\#0a0a0a\],
