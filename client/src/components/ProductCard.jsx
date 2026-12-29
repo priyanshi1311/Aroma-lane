@@ -4,7 +4,6 @@ import { addToCart } from '../store/cartSlice';
 import { openCart, setQuickView, showToast } from '../store/uiSlice';
 import { inr } from '../lib/api';
 import { resolveProductImages } from '../lib/media';
-import { Badge } from './ui';
 
 function BagIcon() {
   return (
@@ -54,20 +53,20 @@ export default function ProductCard({ product, dark = false }) {
 
   return (
     <article
-      className={`group flex h-full flex-col transition-all duration-300 ${
+      className={`group flex h-full flex-col overflow-hidden rounded-2xl transition-all duration-500 ease-out hover:-translate-y-2 ${
         dark
-          ? 'border border-white/15 bg-[#111110] text-white hover:border-white/50'
-          : 'border border-[#deded8] bg-white text-[#0a0a0a] hover:border-[#0a0a0a] hover:shadow-[0_14px_32px_rgba(0,0,0,0.07)]'
+          ? 'border border-white/10 bg-gradient-to-b from-[#171716] to-[#0d0d0c] text-white shadow-[0_12px_36px_rgba(0,0,0,0.45)] hover:border-[#c8a97e]/50 hover:shadow-[0_24px_60px_rgba(0,0,0,0.65)]'
+          : 'border border-[#eae6df] bg-white text-[#111110] shadow-[0_4px_20px_rgba(0,0,0,0.03)] hover:border-[#c8a97e]/60 hover:shadow-[0_24px_50px_rgba(20,16,12,0.1)]'
       }`}
     >
-      {/* Clean Unobstructed Image with Glossy Sheen */}
-      <div className={`perfume-sheen relative overflow-hidden ${dark ? 'bg-[#1a1a18]' : 'bg-[#f4f4f2]'}`}>
+      {/* Rounded Luxury Image Showcase */}
+      <div className={`perfume-sheen relative m-2 overflow-hidden rounded-xl ${dark ? 'bg-[#1f1f1d]' : 'bg-[#f6f4f0]'}`}>
         <Link to={`/products/${product.slug}`} className="relative block aspect-[4/5] overflow-hidden">
           {primary ? (
             <img
               src={primary}
               alt={product.name}
-              className="h-full w-full object-cover transition duration-700 ease-out group-hover:scale-[1.05]"
+              className="h-full w-full object-cover transition-transform duration-[1000ms] ease-out group-hover:scale-110"
               loading="lazy"
             />
           ) : (
@@ -80,47 +79,66 @@ export default function ProductCard({ product, dark = false }) {
             <img
               src={secondary}
               alt=""
-              className="absolute inset-0 h-full w-full object-cover opacity-0 transition duration-700 ease-out group-hover:scale-[1.04] group-hover:opacity-100"
+              className="absolute inset-0 h-full w-full object-cover opacity-0 transition-all duration-[900ms] ease-out group-hover:scale-105 group-hover:opacity-100"
               loading="lazy"
             />
           )}
 
-          <div className="pointer-events-none absolute left-2.5 top-2.5 z-10 flex flex-col items-start gap-1 sm:left-3 sm:top-3">
+          {/* Subtle gradient vignette on hover */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/35 via-transparent to-transparent opacity-0 transition-opacity duration-500 group-hover:opacity-100"
+          />
+
+          {/* Modern Rounded Pill Badges */}
+          <div className="pointer-events-none absolute left-2.5 top-2.5 z-10 flex flex-wrap gap-1.5">
             {product.discountPercent > 0 && (
-              <Badge tone={dark ? 'light' : 'dark'}>−{product.discountPercent}%</Badge>
+              <span className="rounded-full bg-[#0a0a0a]/90 px-2.5 py-0.5 text-[10px] font-semibold tracking-wide text-white backdrop-blur-md">
+                −{product.discountPercent}%
+              </span>
             )}
-            {product.newArrival && <Badge tone="soft">New</Badge>}
-            {product.bestseller && <Badge tone={dark ? 'soft' : 'dark'}>Bestseller</Badge>}
-            {!product.inStock && <Badge tone="danger">Sold out</Badge>}
+            {product.newArrival && (
+              <span className="rounded-full bg-white/95 px-2.5 py-0.5 text-[10px] font-semibold tracking-wide text-[#0a0a0a] shadow-sm backdrop-blur-md">
+                New
+              </span>
+            )}
+            {product.bestseller && (
+              <span className="rounded-full bg-[#c8a97e] px-2.5 py-0.5 text-[10px] font-semibold tracking-wide text-[#0a0a0a] shadow-sm">
+                Bestseller
+              </span>
+            )}
+            {!product.inStock && (
+              <span className="rounded-full bg-rose-700 px-2.5 py-0.5 text-[10px] font-semibold text-white">
+                Sold out
+              </span>
+            )}
           </div>
         </Link>
       </div>
 
-      {/* Product Info + High-Contrast Action Buttons */}
-      <div className="flex flex-1 flex-col p-3 sm:p-4">
+      {/* Card Body */}
+      <div className="flex flex-1 flex-col px-3.5 pb-4 pt-2 sm:px-4 sm:pb-5">
         <div className="flex items-center justify-between gap-2">
           <p
-            className={`truncate text-[10px] font-medium tracking-wider ${
-              dark ? 'text-white/60' : 'text-[#666661]'
+            className={`truncate text-[10px] font-semibold uppercase tracking-[0.18em] ${
+              dark ? 'text-[#c8a97e]' : 'text-[#8c7352]'
             }`}
           >
             {product.brand?.name || 'AROMA LANE'}
           </p>
-          {product.concentration && (
-            <span
-              className={`shrink-0 text-[10px] font-medium ${
-                dark ? 'text-white/50' : 'text-[#8f8f89]'
-              }`}
-            >
-              {product.concentration}
+          {product.ratingCount > 0 && (
+            <span className={`shrink-0 text-[11px] font-medium ${dark ? 'text-white/70' : 'text-[#555550]'}`}>
+              ★ {Number(product.ratingAvg).toFixed(1)}
             </span>
           )}
         </div>
 
         <Link
           to={`/products/${product.slug}`}
-          className={`mt-1 line-clamp-1 font-display text-lg font-medium leading-snug transition-opacity group-hover:opacity-75 sm:text-[1.35rem] ${
-            dark ? 'text-white' : 'text-[#0a0a0a]'
+          className={`mt-1 line-clamp-1 font-display text-lg font-medium leading-snug transition-colors duration-300 sm:text-[1.35rem] ${
+            dark
+              ? 'text-white group-hover:text-[#e4cda8]'
+              : 'text-[#111110] group-hover:text-[#8c7352]'
           }`}
         >
           {product.name}
@@ -128,32 +146,36 @@ export default function ProductCard({ product, dark = false }) {
 
         <div className="mt-2 flex items-baseline justify-between gap-2">
           <div className="flex items-baseline gap-2">
-            <span className={`text-sm font-semibold tabular-nums sm:text-base ${dark ? 'text-white' : 'text-[#0a0a0a]'}`}>
+            <span className={`text-sm font-bold tabular-nums sm:text-base ${dark ? 'text-white' : 'text-[#111110]'}`}>
               {inr(product.fromPrice)}
             </span>
             {product.fromMrp > product.fromPrice && (
-              <span className={`text-xs tabular-nums line-through ${dark ? 'text-white/40' : 'text-[#8f8f89]'}`}>
+              <span className={`text-xs tabular-nums line-through ${dark ? 'text-white/40' : 'text-[#9b958e]'}`}>
                 {inr(product.fromMrp)}
               </span>
             )}
           </div>
-          {product.ratingCount > 0 && (
-            <span className={`text-[11px] font-medium ${dark ? 'text-white/65' : 'text-[#555550]'}`}>
-              ★ {Number(product.ratingAvg).toFixed(1)}
+          {product.concentration && (
+            <span
+              className={`rounded-full border px-2 py-0.5 text-[9px] font-medium ${
+                dark ? 'border-white/15 text-white/60' : 'border-[#e3dfd7] text-[#666661]'
+              }`}
+            >
+              {product.concentration}
             </span>
           )}
         </div>
 
-        {/* Always-Visible, High-Contrast Buttons */}
-        <div className="mt-auto grid grid-cols-[1fr_auto] gap-2 pt-3.5">
+        {/* Modern Pill Action Row */}
+        <div className="mt-auto grid grid-cols-[1fr_auto] items-center gap-2 pt-3.5">
           <button
             type="button"
             onClick={quickAdd}
             disabled={!product.inStock}
-            className={`flex h-10 items-center justify-center gap-1.5 px-3 text-xs font-semibold tracking-wide transition-all duration-200 hover:-translate-y-0.5 active:translate-y-0 disabled:cursor-not-allowed disabled:opacity-40 ${
+            className={`btn-ink flex h-10 items-center justify-center gap-1.5 rounded-full px-3 text-xs font-semibold tracking-wide transition-all duration-300 hover:scale-[1.02] active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-40 ${
               dark
-                ? 'bg-white text-[#0a0a0a] hover:bg-[#e4e4df]'
-                : 'bg-[#0a0a0a] text-white hover:bg-[#2b2b28]'
+                ? 'btn-ink-dark bg-white text-[#0a0a0a] shadow-[0_6px_18px_rgba(255,255,255,0.12)] hover:bg-[#c8a97e] hover:text-[#0a0a0a]'
+                : 'btn-ink-light bg-[#0a0a0a] text-white shadow-[0_6px_18px_rgba(0,0,0,0.14)] hover:bg-[#c8a97e] hover:text-[#0a0a0a]'
             }`}
           >
             <BagIcon />
@@ -164,10 +186,11 @@ export default function ProductCard({ product, dark = false }) {
             type="button"
             onClick={openQuickView}
             aria-label={`View ${product.name}`}
-            className={`flex h-10 items-center justify-center gap-1.5 border px-3 text-xs font-medium transition-all duration-200 hover:-translate-y-0.5 active:translate-y-0 ${
+            title="Quick View"
+            className={`flex h-10 items-center justify-center gap-1.5 rounded-full border px-3.5 text-xs font-medium transition-all duration-300 hover:scale-[1.03] active:scale-[0.97] ${
               dark
-                ? 'border-white/40 bg-white/10 text-white hover:border-white hover:bg-white hover:text-[#0a0a0a]'
-                : 'border-[#0a0a0a] bg-[#f4f4f2] text-[#0a0a0a] hover:bg-[#0a0a0a] hover:text-white'
+                ? 'border-white/20 bg-white/5 text-white hover:border-[#c8a97e] hover:bg-[#c8a97e] hover:text-[#0a0a0a]'
+                : 'border-[#dcd7ce] bg-[#f8f6f2] text-[#111110] hover:border-[#0a0a0a] hover:bg-[#0a0a0a] hover:text-white'
             }`}
           >
             <EyeIcon />
