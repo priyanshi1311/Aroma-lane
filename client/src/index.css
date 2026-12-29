@@ -495,8 +495,44 @@ button:not(:disabled):active {
   animation: floatY 5s ease-in-out infinite;
 }
 
+@keyframes velvetCurtainSweep {
+  0% {
+    clip-path: inset(0 0 100% 0);
+    opacity: 0.96;
+  }
+  38% {
+    clip-path: inset(0 0 0% 0);
+    opacity: 1;
+  }
+  62% {
+    clip-path: inset(0 0 0% 0);
+    opacity: 1;
+  }
+  100% {
+    clip-path: inset(100% 0 0 0);
+    opacity: 0.96;
+  }
+}
+
+@keyframes velvetPageEnter {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.992);
+    filter: blur(5px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    filter: blur(0px);
+  }
+}
+
+.velvet-route-curtain {
+  animation: velvetCurtainSweep 0.72s cubic-bezier(0.76, 0, 0.24, 1) forwards;
+}
+
 .page-enter {
-  animation: fadeUp 0.5s var(--ease-lux) both;
+  animation: velvetPageEnter 0.65s var(--ease-lux) both;
 }
 
 .mono-photo {

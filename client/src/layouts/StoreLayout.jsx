@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Outlet, useLocation } from 'react-router-dom';
 import { useDispatch } from 'react-redux';
 import Header from '../components/Header';
@@ -109,6 +109,39 @@ function AmbientAtelierBackdrop() {
   );
 }
 
+function VelvetRouteTransition({ pathname }) {
+  const firstRender = useRef(true);
+  const [transitionKey, setTransitionKey] = useState(0);
+
+  useEffect(() => {
+    if (firstRender.current) {
+      firstRender.current = false;
+      return;
+    }
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    setTransitionKey((k) => k + 1);
+    const t = setTimeout(() => setTransitionKey(0), 750);
+    return () => clearTimeout(t);
+  }, [pathname]);
+
+  if (!transitionKey) return null;
+
+  return (
+    <div
+      key={transitionKey}
+      aria-hidden="true"
+      className="velvet-route-curtain pointer-events-none fixed inset-0 z-[90] flex flex-col items-center justify-center bg-[radial-gradient(ellipse_at_center,_rgba(107,35,48,0.42),_#1B1412_70%)]"
+    >
+      <div className="flex flex-col items-center gap-3">
+        <span className="h-2.5 w-2.5 rotate-45 border border-[#C59B5F] bg-[#C59B5F]/30" />
+        <p className="font-display text-xl uppercase tracking-[0.42em] text-[#C59B5F]">
+          AROMA LANE
+        </p>
+      </div>
+    </div>
+  );
+}
+
 function StoreFrame() {
   const site = useSiteContent();
   const { pathname } = useLocation();
@@ -117,6 +150,7 @@ function StoreFrame() {
     <div className="relative flex min-h-screen flex-col bg-[#FAF7F2] text-[#1B1412]">
       <AmbientAtelierBackdrop />
       <BrandIntroCurtain />
+      <VelvetRouteTransition pathname={pathname} />
       <Header announcement={site?.announcement || ''} />
       <main key={pathname} className="page-enter relative z-10 flex-1">
         <Outlet />
