@@ -45,19 +45,66 @@ function BrandIntroCurtain() {
   return (
     <div
       aria-hidden="true"
-      className={`fixed inset-0 z-[100] flex flex-col items-center justify-center bg-[#0a0a0a] text-white ${
+      className={`fixed inset-0 z-[100] flex flex-col items-center justify-center bg-[#1B1412] text-[#FAF7F2] ${
         phase === 'exit' ? 'curtain-exit' : ''
       }`}
     >
       <div className="relative flex h-28 w-28 items-center justify-center">
-        <svg viewBox="0 0 100 100" className="spin-slow absolute inset-0 h-full w-full text-white/35">
+        <svg viewBox="0 0 100 100" className="spin-slow absolute inset-0 h-full w-full text-[#C59B5F]/55">
           <circle cx="50" cy="50" r="47" fill="none" stroke="currentColor" strokeWidth="0.75" strokeDasharray="160 18 40 12" />
         </svg>
         <img src="/logo.png" alt="" className="h-20 w-20 rounded-full object-contain invert" />
       </div>
-      <p className="mt-5 text-[11px] font-medium uppercase tracking-[0.46em] text-white/90">
+      <p className="mt-5 text-[11px] font-medium uppercase tracking-[0.46em] text-[#C59B5F]">
         AROMA LANE
       </p>
+    </div>
+  );
+}
+
+function AmbientAtelierBackdrop() {
+  const [spot, setSpot] = useState({ x: 50, y: 30 });
+
+  useEffect(() => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    let raf = 0;
+    const onMove = (e) => {
+      cancelAnimationFrame(raf);
+      raf = requestAnimationFrame(() => {
+        setSpot({
+          x: (e.clientX / Math.max(1, window.innerWidth)) * 100,
+          y: (e.clientY / Math.max(1, window.innerHeight)) * 100,
+        });
+      });
+    };
+    window.addEventListener('pointermove', onMove, { passive: true });
+    return () => {
+      cancelAnimationFrame(raf);
+      window.removeEventListener('pointermove', onMove);
+    };
+  }, []);
+
+  return (
+    <div aria-hidden="true" className="pointer-events-none fixed inset-0 z-0 overflow-hidden">
+      {/* Pointer-following warm champagne aura */}
+      <div
+        className="absolute inset-0 transition-opacity duration-500"
+        style={{
+          background: `radial-gradient(620px circle at ${spot.x}% ${spot.y}%, rgba(197, 155, 95, 0.11), transparent 65%)`,
+        }}
+      />
+      {/* Floating ambient champagne & burgundy orbs */}
+      <div className="float-subtle absolute -right-24 top-24 h-80 w-80 rounded-full bg-[#C59B5F]/15 blur-3xl" />
+      <div
+        className="float-subtle absolute -left-24 bottom-24 h-96 w-96 rounded-full bg-[#6B2330]/10 blur-3xl"
+        style={{ animationDelay: '2.2s' }}
+      />
+      <div
+        className="float-subtle absolute left-1/2 top-1/2 h-72 w-72 -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#C59B5F]/10 blur-3xl"
+        style={{ animationDelay: '1.1s' }}
+      />
+      {/* Subtle rotating architectural halo */}
+      <div className="orbit-slow absolute -bottom-56 -right-56 h-[560px] w-[560px] rounded-full border border-dashed border-[#C59B5F]/20" />
     </div>
   );
 }
@@ -67,13 +114,16 @@ function StoreFrame() {
   const { pathname } = useLocation();
 
   return (
-    <div className="flex min-h-screen flex-col bg-white text-[#0a0a0a]">
+    <div className="relative flex min-h-screen flex-col bg-[#FAF7F2] text-[#1B1412]">
+      <AmbientAtelierBackdrop />
       <BrandIntroCurtain />
       <Header announcement={site?.announcement || ''} />
-      <main key={pathname} className="page-enter flex-1">
+      <main key={pathname} className="page-enter relative z-10 flex-1">
         <Outlet />
       </main>
-      <Footer />
+      <div className="relative z-10">
+        <Footer />
+      </div>
       <CartDrawer />
       <QuickView />
       <Toast />

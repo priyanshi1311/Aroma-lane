@@ -186,7 +186,7 @@ export default function CollectionPage() {
   const isLightHero = meta.theme === 'light';
 
   return (
-    <div className="bg-[#FAF7F2] pb-24">
+    <div className="bg-transparent pb-24">
       <Seo title={data.collection.name} description={data.collection.description} />
 
       {/* Category Hero */}
