@@ -50,10 +50,10 @@ export default function LiquidGoldBackdrop({ isDark = false }) {
 
       const grad = ctx.createLinearGradient(0, yBase - amp1 - 15, w * 0.45, yBase + 115);
       if (dark) {
-        grad.addColorStop(0, `rgba(248, 223, 168, ${0.22 + (i % 2) * 0.08})`);
-        grad.addColorStop(0.28, 'rgba(199, 152, 78, 0.34)');
-        grad.addColorStop(0.65, 'rgba(110, 74, 28, 0.28)');
-        grad.addColorStop(1, 'rgba(18, 13, 8, 0.42)');
+        grad.addColorStop(0, `rgba(248, 223, 168, ${0.24 + (i % 2) * 0.08})`);
+        grad.addColorStop(0.28, 'rgba(210, 165, 92, 0.34)');
+        grad.addColorStop(0.65, 'rgba(138, 100, 48, 0.25)');
+        grad.addColorStop(1, 'rgba(54, 46, 36, 0.28)');
       } else {
         grad.addColorStop(0, 'rgba(255, 246, 222, 0.65)');
         grad.addColorStop(0.25, 'rgba(226, 189, 122, 0.38)');

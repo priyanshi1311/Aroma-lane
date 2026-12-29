@@ -85,7 +85,7 @@ function VelvetRouteTransition({ pathname }) {
     <div
       key={transitionKey}
       aria-hidden="true"
-      className="velvet-route-curtain pointer-events-none fixed inset-0 z-[90] flex flex-col items-center justify-center bg-[#0a0a0a]"
+      className="velvet-route-curtain pointer-events-none fixed inset-0 z-[90] flex flex-col items-center justify-center bg-[#25211D]"
     >
       <div className="flex flex-col items-center gap-3">
         <span className="h-2.5 w-2.5 rotate-45 border border-white/70 bg-white/20" />
@@ -106,7 +106,7 @@ function StoreFrame() {
   return (
     <div
       className={`relative flex min-h-screen flex-col transition-colors duration-300 ${
-        isDark ? 'bg-[#0d0a07] text-white' : 'bg-[#faf6ef] text-[#0a0a0a]'
+        isDark ? 'bg-[#25211D] text-[#FAF7F2]' : 'bg-[#faf6ef] text-[#0a0a0a]'
       }`}
     >
       <LiquidGoldBackdrop isDark={isDark} />

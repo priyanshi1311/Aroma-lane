@@ -27,7 +27,7 @@ export default function Footer() {
   }
 
   return (
-    <footer className="relative overflow-hidden border-t border-white/15 bg-[#0a0a0a] text-white">
+    <footer className="relative overflow-hidden border-t border-white/15 bg-[#25211D] text-[#FAF7F2]">
       <div className="container-pad relative z-10 grid gap-12 py-16 md:grid-cols-[1.5fr_1fr_1fr] md:py-24">
         <div>
           <div className="flex items-center gap-4">

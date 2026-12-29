@@ -4,7 +4,7 @@ import { BrandDiamond } from './BrandMark';
 import { Button } from './ui';
 import { resolveBannerImage, resolveProductImages } from '../lib/media';
 
-const SLIDE_INTERVAL = 3000;
+const SLIDE_INTERVAL = 2000;
 
 function isLightBanner(b) {
   const hay = `${b?.image || ''} ${b?.href || ''} ${b?.title || ''}`.toLowerCase();
@@ -83,8 +83,8 @@ export default function HeroSlider({ slides = [], homeData = {} }) {
       data-lux="hero"
       className={`relative overflow-hidden border-b transition-colors duration-700 ${
         isDark
-          ? 'border-white/10 bg-[#0a0a0a] text-white'
-          : 'border-[#e3e3de] bg-[#f7f7f5] text-[#0a0a0a]'
+          ? 'border-white/15 bg-[#25211D]/85 text-[#FAF7F2] backdrop-blur-[2px]'
+          : 'border-[#e3e3de] bg-[#f7f7f5]/70 text-[#0a0a0a] backdrop-blur-[2px]'
       }`}
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}

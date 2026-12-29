@@ -609,53 +609,53 @@ a:focus-visible {
 }
 
 /* ═══════════════════════════════════════════════════════════════════════
-   STOREFRONT DARK MODE (toggled from Header via data-theme="dark")
+   STOREFRONT EVENING / SOFT SLATE THEME (toggled from Header via data-theme="dark")
    Admin panel is untouched because StoreLayout unmounts data-theme on exit.
    ═══════════════════════════════════════════════════════════════════════ */
 html[data-theme="dark"] {
-  --color-background: #0a0a0a;
-  --color-surface: #141413;
-  --color-surface-alt: #1b1b19;
-  --color-text: #ffffff;
-  --color-muted: #a1a19a;
-  --color-border: #262624;
+  --color-background: #25211d;
+  --color-surface: #2f2a25;
+  --color-surface-alt: #38322c;
+  --color-text: #faf7f2;
+  --color-muted: #cdc5ba;
+  --color-border: #433c34;
   color-scheme: dark;
 }
 
 html[data-theme="dark"] body {
-  background-color: #0a0a0a;
-  color: #ffffff;
+  background-color: #25211d;
+  color: #faf7f2;
   background-image:
-    linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+    linear-gradient(to right, rgba(255, 245, 228, 0.035) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 245, 228, 0.035) 1px, transparent 1px);
 }
 
 html[data-theme="dark"] .bg-white,
 html[data-theme="dark"] .bg-white\/95 {
-  background-color: #141413 !important;
+  background-color: #2f2a25 !important;
 }
 
 html[data-theme="dark"] .bg-white\/45,
 html[data-theme="dark"] .bg-white\/55 {
-  background-color: rgba(16, 13, 9, 0.58) !important;
+  background-color: rgba(47, 42, 37, 0.62) !important;
 }
 
 html[data-theme="dark"] .bg-\[\#f7f7f5\],
 html[data-theme="dark"] .bg-\[\#f4f4f2\],
 html[data-theme="dark"] .bg-\[\#fbfaf8\],
 html[data-theme="dark"] .bg-\[\#f7f5f0\] {
-  background-color: #121211 !important;
+  background-color: #2b2621 !important;
 }
 
 html[data-theme="dark"] .bg-\[\#f7f7f5\]\/50,
 html[data-theme="dark"] .bg-\[\#f7f7f5\]\/55,
 html[data-theme="dark"] .bg-\[\#f7f7f5\]\/60 {
-  background-color: rgba(16, 13, 9, 0.62) !important;
+  background-color: rgba(43, 38, 33, 0.64) !important;
 }
 
 html[data-theme="dark"] .text-\[\#0a0a0a\],
 html[data-theme="dark"] .text-\[\#111110\] {
-  color: #ffffff !important;
+  color: #faf7f2 !important;
 }
 
 html[data-theme="dark"] .text-\[\#3a3a36\],
@@ -664,14 +664,14 @@ html[data-theme="dark"] .text-\[\#4b4b46\],
 html[data-theme="dark"] .text-\[\#555550\],
 html[data-theme="dark"] .text-\[\#666661\],
 html[data-theme="dark"] .text-\[\#767670\] {
-  color: #b5b5ae !important;
+  color: #d0c8bd !important;
 }
 
 html[data-theme="dark"] .border-\[\#e3e3de\],
 html[data-theme="dark"] .border-\[\#ecece7\],
 html[data-theme="dark"] .border-\[\#d6d6d0\],
 html[data-theme="dark"] .border-\[\#dcdcd6\] {
-  border-color: #262624 !important;
+  border-color: #463f37 !important;
 }
 
 html[data-theme="dark"] .border-\[\#0a0a0a\]\/12,
@@ -679,7 +679,7 @@ html[data-theme="dark"] .border-\[\#0a0a0a\]\/15,
 html[data-theme="dark"] .border-\[\#0a0a0a\]\/20,
 html[data-theme="dark"] .border-\[\#0a0a0a\]\/25,
 html[data-theme="dark"] .border-\[\#0a0a0a\]\/30 {
-  border-color: rgba(255, 255, 255, 0.22) !important;
+  border-color: rgba(250, 247, 242, 0.24) !important;
 }
 
 html[data-theme="dark"] header img[src="/logo.png"] {
@@ -689,9 +689,9 @@ html[data-theme="dark"] header img[src="/logo.png"] {
 html[data-theme="dark"] input,
 html[data-theme="dark"] select,
 html[data-theme="dark"] textarea {
-  background-color: #141413;
-  color: #ffffff;
-  border-color: #2c2c29;
+  background-color: #2f2a25;
+  color: #faf7f2;
+  border-color: #4b433b;
 }
 
 @media (prefers-reduced-motion: reduce) {
