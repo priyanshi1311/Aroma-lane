@@ -4,6 +4,7 @@ import { addToCart } from '../store/cartSlice';
 import { openCart, setQuickView, showToast } from '../store/uiSlice';
 import { inr } from '../lib/api';
 import { resolveProductImages } from '../lib/media';
+import { useTheme } from '../lib/theme';
 
 function BagIcon() {
   return (
@@ -23,7 +24,9 @@ function EyeIcon() {
   );
 }
 
-export default function ProductCard({ product, dark = false }) {
+export default function ProductCard({ product, dark: forceDark = false }) {
+  const { theme } = useTheme();
+  const dark = forceDark || theme === 'dark';
   const dispatch = useDispatch();
   const images = resolveProductImages(product);
   const primary = images[0]?.url;

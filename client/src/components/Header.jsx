@@ -3,8 +3,26 @@ import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { useDispatch, useSelector } from 'react-redux';
 import api from '../lib/api';
 import { useSiteContent } from '../lib/siteContent';
+import { useTheme } from '../lib/theme';
 import { openCart, toggleMobileNav, closeMobileNav } from '../store/uiSlice';
 import { BrandDiamond } from './BrandMark';
+
+function IconSun() {
+  return (
+    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true">
+      <circle cx="12" cy="12" r="4" />
+      <path d="M12 2v2.5M12 19.5V22M4.93 4.93l1.77 1.77M17.3 17.3l1.77 1.77M2 12h2.5M19.5 12H22M4.93 19.07l1.77-1.77M17.3 6.7l1.77-1.77" strokeLinecap="round" />
+    </svg>
+  );
+}
+
+function IconMoon() {
+  return (
+    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true">
+      <path d="M20.2 14.4A8.5 8.5 0 0 1 9.6 3.8a8.5 8.5 0 1 0 10.6 10.6Z" strokeLinejoin="round" />
+    </svg>
+  );
+}
 
 function IconSearch() {
   return (
@@ -51,6 +69,8 @@ function IconChevron() {
 
 export default function Header({ announcement }) {
   const site = useSiteContent();
+  const { theme, toggleTheme } = useTheme();
+  const isDarkTheme = theme === 'dark';
   const shopName = site?.storeName || 'AROMA LANE';
   const dispatch = useDispatch();
   const navigate = useNavigate();
@@ -206,7 +226,22 @@ export default function Header({ announcement }) {
               })}
             </nav>
 
-            <div className="flex items-center justify-end gap-5 text-[#0a0a0a]">
+            <div className="flex items-center justify-end gap-4 text-[#0a0a0a]">
+              <button
+                type="button"
+                onClick={toggleTheme}
+                aria-label={isDarkTheme ? 'Switch to Light Mode' : 'Switch to Dark Mode'}
+                title={isDarkTheme ? 'Light Mode' : 'Dark Mode'}
+                className={`inline-flex h-8 items-center gap-1.5 rounded-full border px-2.5 text-[10px] font-medium uppercase tracking-[0.16em] transition-all ${
+                  isDarkTheme
+                    ? 'border-white/25 bg-white/10 text-white hover:bg-white hover:text-[#0a0a0a]'
+                    : 'border-[#0a0a0a]/20 bg-[#f7f7f5] text-[#0a0a0a] hover:bg-[#0a0a0a] hover:text-white'
+                }`}
+              >
+                {isDarkTheme ? <IconSun /> : <IconMoon />}
+                <span>{isDarkTheme ? 'Light' : 'Dark'}</span>
+              </button>
+
               <button
                 type="button"
                 aria-label="Search"
@@ -271,7 +306,15 @@ export default function Header({ announcement }) {
               </span>
             </Link>
 
-            <div className="flex shrink-0 items-center gap-3.5 text-[#0a0a0a]">
+            <div className="flex shrink-0 items-center gap-3 text-[#0a0a0a]">
+              <button
+                type="button"
+                onClick={toggleTheme}
+                aria-label={isDarkTheme ? 'Switch to Light Mode' : 'Switch to Dark Mode'}
+                className="flex h-8 w-8 items-center justify-center rounded-full border border-current/20"
+              >
+                {isDarkTheme ? <IconSun /> : <IconMoon />}
+              </button>
               <button type="button" aria-label="Search" onClick={() => setSearchOpen((o) => !o)}>
                 <IconSearch />
               </button>
