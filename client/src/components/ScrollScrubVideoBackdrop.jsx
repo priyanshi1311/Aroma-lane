@@ -44,10 +44,10 @@ export default function ScrollScrubVideoBackdrop({ isDark = false }) {
         preload="auto"
         className="h-full w-full scale-[1.14] object-cover object-center brightness-[1.28] contrast-[1.08]"
       />
-      {/* Balanced veil so background video is clearly visible while cards/text stay sharp */}
+      {/* Balanced readability veil so text stays sharp while video remains clearly visible */}
       <div
         className={`absolute inset-0 transition-colors duration-300 ${
-          isDark ? 'bg-[#0B0A09]/34' : 'bg-[#FAF6EF]/50'
+          isDark ? 'bg-[#0B0A09]/52' : 'bg-[#FAF6EF]/68'
         }`}
       />
     </div>

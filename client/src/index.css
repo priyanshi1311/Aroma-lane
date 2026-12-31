@@ -659,7 +659,7 @@ html[data-theme="dark"] :where(h1, h2, h3, h4, p, span, a, label, div):not(butto
 html[data-theme="dark"] :where(h1, h2, h3, h4, p, span, a, label, div):not(button):not([class*="bg-[#D4AF6A]"]):not([class*="bg-[#CDA86E]"]).text-\[\#111110\],
 html[data-theme="dark"] :where(h1, h2, h3, h4, p, span, a, label, div):not(button):not([class*="bg-[#D4AF6A]"]):not([class*="bg-[#CDA86E]"]).text-\[\#181512\],
 html[data-theme="dark"] :where(h1, h2, h3, h4, p, span, a, label, div):not(button):not([class*="bg-[#D4AF6A]"]):not([class*="bg-[#CDA86E]"]).text-\[\#191512\] {
-  color: #f2ede4 !important;
+  color: #ffffff !important;
 }
 
 html[data-theme="dark"] .text-\[\#3a3a36\],
@@ -670,8 +670,21 @@ html[data-theme="dark"] .text-\[\#5E554B\],
 html[data-theme="dark"] .text-\[\#666661\],
 html[data-theme="dark"] .text-\[\#6e6357\],
 html[data-theme="dark"] .text-\[\#767670\],
-html[data-theme="dark"] .text-\[\#8f8f89\] {
-  color: #b8afa2 !important;
+html[data-theme="dark"] .text-\[\#8f8f89\],
+html[data-theme="dark"] .text-\[\#B8AFA2\] {
+  color: #e6dfd3 !important;
+}
+
+html[data-theme="dark"] .text-white\/60,
+html[data-theme="dark"] .text-white\/65,
+html[data-theme="dark"] .text-white\/70,
+html[data-theme="dark"] .text-white\/75 {
+  color: rgba(255, 255, 255, 0.88) !important;
+}
+
+html[data-theme="dark"] .text-\[\#8C4716\],
+html[data-theme="dark"] .text-\[\#9E7A48\] {
+  color: #e5c380 !important;
 }
 
 html[data-theme="dark"] .border-\[\#e3e3de\],

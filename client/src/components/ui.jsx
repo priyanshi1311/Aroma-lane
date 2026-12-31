@@ -119,7 +119,7 @@ export function SectionHeading({
         {subtitle && (
           <p
             className={`mt-3.5 max-w-xl text-sm leading-relaxed md:text-[15px] ${
-              isDark ? 'text-white/60' : 'text-[#666661]'
+              isDark ? 'text-[#E6DFD3]' : 'text-[#4A423A]'
             } ${align === 'center' ? 'mx-auto' : ''}`}
           >
             {subtitle}
