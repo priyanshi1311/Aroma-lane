@@ -632,8 +632,8 @@ html[data-theme="dark"] body {
 
 html[data-theme="dark"] :where(div, section, article, aside, form, blockquote, a).bg-white,
 html[data-theme="dark"] :where(div, section, article, aside, form, blockquote, a)[class*="bg-white/"] {
-  background-color: rgba(14, 12, 10, 0.22) !important;
-  backdrop-filter: blur(4px);
+  background-color: rgba(20, 17, 14, 0.68) !important;
+  backdrop-filter: blur(10px);
 }
 
 html[data-theme="dark"] header .bg-white,
@@ -641,8 +641,8 @@ html[data-theme="dark"] header [class*="bg-white/"],
 html[data-theme="dark"] .drawer-enter,
 html[data-theme="dark"] .drawer-enter-left,
 html[data-theme="dark"] .modal-enter {
-  background-color: rgba(18, 15, 12, 0.9) !important;
-  backdrop-filter: blur(12px);
+  background-color: rgba(16, 13, 11, 0.92) !important;
+  backdrop-filter: blur(14px);
 }
 
 html[data-theme="dark"] :where(div, section, article, aside, form, blockquote, a).bg-\[\#f7f7f5\],
@@ -653,16 +653,8 @@ html[data-theme="dark"] :where(div, section, article, aside, form, blockquote, a
 html[data-theme="dark"] :where(div, section, article, aside, form, blockquote, a).bg-\[\#f7f5f0\],
 html[data-theme="dark"] :where(div, section, article, aside, form, blockquote, a).bg-\[\#F7F2EA\],
 html[data-theme="dark"] :where(div, section, article, aside, form, blockquote, a)[class*="bg-\[\#F7F2EA\]/"] {
-  background-color: rgba(14, 12, 10, 0.2) !important;
-  backdrop-filter: blur(3px);
-}
-
-html[data-theme="dark"] main h1,
-html[data-theme="dark"] main h2,
-html[data-theme="dark"] main h3,
-html[data-theme="dark"] main p,
-html[data-theme="dark"] main span {
-  text-shadow: 0 1px 10px rgba(0, 0, 0, 0.6);
+  background-color: rgba(18, 15, 12, 0.44) !important;
+  backdrop-filter: blur(6px);
 }
 
 html[data-theme="dark"] .text-\[\#0a0a0a\],
