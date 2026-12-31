@@ -6,20 +6,27 @@ import { inr } from '../lib/api';
 import { resolveProductImages } from '../lib/media';
 import { useTheme } from '../lib/theme';
 
-function BagIcon() {
+function PlusIcon() {
   return (
-    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
-      <path d="M6.5 8.5h11l-.7 11H7.2l-.7-11Z" strokeLinejoin="round" />
-      <path d="M9 8.5V7.2A3 3 0 0 1 12 4.2a3 3 0 0 1 3 3v1.3" strokeLinecap="round" />
+    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+      <path d="M12 5v14M5 12h14" strokeLinecap="round" />
     </svg>
   );
 }
 
 function EyeIcon() {
   return (
-    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" aria-hidden="true">
       <path d="M2.5 12s3.5-6.5 9.5-6.5 9.5 6.5 9.5 6.5-3.5 6.5-9.5 6.5S2.5 12 2.5 12Z" strokeLinejoin="round" />
       <circle cx="12" cy="12" r="2.6" />
+    </svg>
+  );
+}
+
+function ArrowUpRightIcon() {
+  return (
+    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" aria-hidden="true">
+      <path d="M7 17 17 7M9 7h8v8" strokeLinecap="round" strokeLinejoin="round" />
     </svg>
   );
 }
@@ -42,7 +49,7 @@ export default function ProductCard({ product, dark: forceDark = false, compact 
     try {
       await dispatch(addToCart({ productId: product.id, sku: product.defaultSku, qty: 1 })).unwrap();
       dispatch(openCart());
-      dispatch(showToast('Added to cart'));
+      dispatch(showToast('Added to bag'));
     } catch (err) {
       dispatch(showToast(err.message || 'Could not add'));
     }
@@ -54,26 +61,35 @@ export default function ProductCard({ product, dark: forceDark = false, compact 
     dispatch(setQuickView({ ...product, images }));
   }
 
+  const notesText =
+    Array.isArray(product.notes) && product.notes.length
+      ? product.notes.slice(0, 3).join(' · ')
+      : product.shortDescription || product.brand?.name || 'Authentic Sealed Composition';
+
   return (
     <article
-      className={`group flex h-full flex-col overflow-hidden rounded-2xl backdrop-blur-md transition-all duration-500 ease-out hover:-translate-y-2.5 ${
+      className={`luxe-bevel group flex h-full flex-col overflow-hidden rounded-2xl border transition-all duration-300 hover:-translate-y-1 ${
         dark
-          ? 'border border-[#D4AF6A]/28 bg-[#191512]/92 text-[#F5EFE6] shadow-[0_14px_40px_rgba(0,0,0,0.55)] hover:border-[#D4AF6A]/80 hover:shadow-[0_24px_60px_rgba(212,175,106,0.22)]'
-          : 'border border-[#D8CCBA] bg-white/94 text-[#191512] shadow-[0_8px_28px_rgba(25,21,18,0.08)] hover:border-[#D4AF6A] hover:shadow-[0_24px_50px_rgba(212,175,106,0.24)]'
+          ? 'border-[#CDA86E]/20 bg-[#161310] text-[#F2EDE4] hover:border-[#CDA86E]/55'
+          : 'border-[#9E7A48]/20 bg-white text-[#181512] hover:border-[#9E7A48]/55'
       }`}
     >
-      {/* Rounded Luxury Image Showcase */}
-      <div className={`perfume-sheen relative overflow-hidden rounded-xl ${compact ? 'm-1.5' : 'm-2'} ${dark ? 'bg-[#241E19]' : 'bg-[#F2EBE0]'}`}>
-        <Link to={`/products/${product.slug}`} className={`relative block overflow-hidden ${compact ? 'aspect-[4/4.2]' : 'aspect-[4/5]'}`}>
+      {/* Full-Bleed Portrait Image Showcase */}
+      <div
+        className={`relative overflow-hidden ${compact ? 'aspect-[4/4.2]' : 'aspect-[4/5]'} ${
+          dark ? 'bg-[#181512]' : 'bg-[#EFE8DC]'
+        }`}
+      >
+        <Link to={`/products/${product.slug}`} className="relative block h-full w-full overflow-hidden">
           {primary ? (
             <img
               src={primary}
               alt={product.name}
-              className="h-full w-full object-cover transition-transform duration-[1000ms] ease-out group-hover:scale-110"
+              className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]"
               loading="lazy"
             />
           ) : (
-            <div className="flex h-full items-center justify-center text-[10px] uppercase tracking-[0.24em] text-[#666661]">
+            <div className="flex h-full items-center justify-center font-mono text-[10px] uppercase tracking-[0.22em] text-[#5E554B]">
               No image
             </div>
           )}
@@ -82,52 +98,51 @@ export default function ProductCard({ product, dark: forceDark = false, compact 
             <img
               src={secondary}
               alt=""
-              className="absolute inset-0 h-full w-full object-cover opacity-0 transition-all duration-[900ms] ease-out group-hover:scale-105 group-hover:opacity-100"
+              className="absolute inset-0 h-full w-full object-cover opacity-0 transition-all duration-700 ease-out group-hover:scale-[1.04] group-hover:opacity-100"
               loading="lazy"
             />
           )}
 
-          {/* Subtle gradient vignette on hover */}
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/35 via-transparent to-transparent opacity-0 transition-opacity duration-500 group-hover:opacity-100"
-          />
-
-          {/* Modern Rounded Pill Badges */}
-          <div className="pointer-events-none absolute left-2.5 top-2.5 z-10 flex flex-wrap gap-1.5">
+          {/* Subtle Top-Left Badges */}
+          <div className="pointer-events-none absolute left-3 top-3 z-10 flex flex-wrap gap-1.5">
             {product.discountPercent > 0 && (
-              <span className="rounded-full bg-[#8C4716]/95 px-2.5 py-0.5 text-[10px] font-semibold tracking-wide text-[#F5EFE6] backdrop-blur-md">
+              <span
+                className={`rounded-full px-2.5 py-0.5 font-mono text-[10px] font-medium tracking-wide backdrop-blur-md ${
+                  dark ? 'bg-[#CDA86E] text-[#0B0A09]' : 'bg-[#9E7A48] text-[#FAF6EF]'
+                }`}
+              >
                 −{product.discountPercent}%
               </span>
             )}
-            {product.newArrival && (
-              <span className="rounded-full bg-[#F5EFE6]/95 px-2.5 py-0.5 text-[10px] font-semibold tracking-wide text-[#191512] shadow-sm backdrop-blur-md">
-                New
-              </span>
-            )}
             {product.bestseller && (
-              <span className="rounded-full bg-[#D4AF6A] px-2.5 py-0.5 text-[10px] font-semibold tracking-wide text-[#191512] shadow-sm">
+              <span
+                className={`rounded-full border px-2.5 py-0.5 font-mono text-[10px] uppercase tracking-[0.12em] backdrop-blur-md ${
+                  dark
+                    ? 'border-[#CDA86E]/40 bg-[#0B0A09]/80 text-[#CDA86E]'
+                    : 'border-[#9E7A48]/30 bg-[#FAF6EF]/90 text-[#181512]'
+                }`}
+              >
                 Bestseller
               </span>
             )}
             {!product.inStock && (
-              <span className="rounded-full bg-rose-700 px-2.5 py-0.5 text-[10px] font-semibold text-white">
+              <span className="rounded-full bg-rose-800 px-2.5 py-0.5 font-mono text-[10px] text-white">
                 Sold out
               </span>
             )}
           </div>
         </Link>
 
-        {/* Floating Quick View Icon */}
+        {/* Top-Right Floating Quick Inspect */}
         <button
           type="button"
           onClick={openQuickView}
-          aria-label={`Quick view ${product.name}`}
+          aria-label={`Quick inspect ${product.name}`}
           title="Quick View"
-          className={`absolute right-2.5 top-2.5 z-10 flex h-8 w-8 items-center justify-center rounded-full border backdrop-blur-md transition-all duration-300 hover:scale-110 active:scale-95 ${
+          className={`absolute right-3 top-3 z-20 flex h-8 w-8 items-center justify-center rounded-full border backdrop-blur-md transition-all duration-200 sm:opacity-0 sm:group-hover:opacity-100 ${
             dark
-              ? 'border-white/25 bg-[#0a0a0a]/80 text-white hover:border-white hover:bg-white hover:text-[#0a0a0a]'
-              : 'border-[#e3e3de] bg-white/90 text-[#0a0a0a] shadow-sm hover:border-[#0a0a0a] hover:bg-[#0a0a0a] hover:text-white'
+              ? 'border-[#CDA86E]/25 bg-[#0B0A09]/85 text-[#F2EDE4] hover:bg-[#F2EDE4] hover:text-[#0B0A09]'
+              : 'border-[#9E7A48]/25 bg-[#FAF6EF]/85 text-[#181512] hover:bg-[#181512] hover:text-[#FAF6EF]'
           }`}
         >
           <EyeIcon />
@@ -135,74 +150,90 @@ export default function ProductCard({ product, dark: forceDark = false, compact 
       </div>
 
       {/* Card Body */}
-      <div className={`flex flex-1 flex-col ${compact ? 'px-2.5 pb-3 pt-1.5 sm:px-3 sm:pb-3.5' : 'px-3.5 pb-4 pt-2 sm:px-4 sm:pb-5'}`}>
-        <div className="flex items-center justify-between gap-2">
-          <p
-            className={`truncate text-[10px] font-semibold uppercase tracking-[0.18em] ${
-              dark ? 'text-[#D4AF6A]' : 'text-[#8C4716]'
-            }`}
-          >
-            {product.brand?.name || 'AROMA LANE'}
-          </p>
-          {product.ratingCount > 0 && (
-            <span className={`shrink-0 text-[11px] font-semibold ${dark ? 'text-[#F5EFE6]/85' : 'text-[#4A4138]'}`}>
-              ★ {Number(product.ratingAvg).toFixed(1)}
+      <div
+        className={`flex flex-1 flex-col justify-between ${
+          compact ? 'space-y-2.5 p-3 sm:p-4' : 'space-y-3.5 p-4 sm:p-5'
+        }`}
+      >
+        <div className="space-y-1.5">
+          {/* Family & Concentration / Rating */}
+          <div className="flex items-center justify-between gap-2 font-mono text-[10px] uppercase tracking-[0.14em]">
+            <span className={`truncate ${dark ? 'text-[#CDA86E]' : 'text-[#9E7A48]'}`}>
+              {product.scentFamily || product.brand?.name || 'Atelier'}
             </span>
-          )}
-        </div>
-
-        <Link
-          to={`/products/${product.slug}`}
-          className={`mt-1 line-clamp-1 font-display font-medium leading-snug transition-colors duration-300 ${
-            compact ? 'text-base sm:text-lg' : 'text-lg sm:text-[1.35rem]'
-          } ${
-            dark
-              ? 'text-white group-hover:text-white/80'
-              : 'text-[#0a0a0a] group-hover:text-[#555550]'
-          }`}
-        >
-          {product.name}
-        </Link>
-
-        <div className="mt-1.5 flex items-baseline justify-between gap-2">
-          <div className="flex items-baseline gap-1.5">
-            <span className={`font-bold tabular-nums ${compact ? 'text-xs sm:text-sm' : 'text-sm sm:text-base'} ${dark ? 'text-white' : 'text-[#0a0a0a]'}`}>
-              {inr(product.fromPrice)}
+            <span className={`shrink-0 ${dark ? 'text-[#B8AFA2]' : 'text-[#5E554B]'}`}>
+              {product.concentration || (product.ratingCount > 0 ? `★ ${Number(product.ratingAvg).toFixed(1)}` : 'Extrait')}
             </span>
-            {product.fromMrp > product.fromPrice && (
-              <span className={`text-xs tabular-nums line-through ${dark ? 'text-white/40' : 'text-[#9b958e]'}`}>
-                {inr(product.fromMrp)}
-              </span>
-            )}
           </div>
-          {product.concentration && (
-            <span
-              className={`rounded-full border px-2 py-0.5 text-[9px] font-medium ${
-                dark ? 'border-white/15 text-white/60' : 'border-[#e3dfd7] text-[#666661]'
+
+          {/* Title + Price */}
+          <div className="flex items-baseline justify-between gap-2">
+            <Link
+              to={`/products/${product.slug}`}
+              className={`line-clamp-1 font-display font-normal leading-tight transition-colors ${
+                compact ? 'text-lg sm:text-xl' : 'text-xl sm:text-[26px]'
+              } ${
+                dark
+                  ? 'text-[#F2EDE4] hover:text-[#CDA86E]'
+                  : 'text-[#181512] hover:text-[#9E7A48]'
               }`}
             >
-              {product.concentration}
+              {product.name}
+            </Link>
+            <span
+              className={`shrink-0 font-mono font-medium tabular-nums ${
+                compact ? 'text-xs sm:text-sm' : 'text-sm'
+              } ${dark ? 'text-[#F2EDE4]' : 'text-[#181512]'}`}
+            >
+              {inr(product.fromPrice)}
             </span>
-          )}
+          </div>
+
+          {/* Notes Line */}
+          <p
+            className={`truncate font-mono text-[10px] tracking-[0.05em] ${
+              dark ? 'text-[#CDA86E]/85' : 'text-[#9E7A48]/90'
+            }`}
+          >
+            {notesText}
+          </p>
         </div>
 
-        {/* Sleek Full-Width Action Button */}
-        <div className={`mt-auto ${compact ? 'pt-2.5' : 'pt-3.5'}`}>
+        {/* Bottom Action Row */}
+        <div
+          className={`flex items-center gap-2 border-t pt-3 ${
+            dark ? 'border-[#CDA86E]/15' : 'border-[#9E7A48]/15'
+          }`}
+        >
           <button
             type="button"
             onClick={quickAdd}
             disabled={!product.inStock}
-            className={`btn-ink flex w-full items-center justify-center gap-2 rounded-lg px-3 font-semibold uppercase tracking-[0.16em] transition-all duration-300 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-40 ${
-              compact ? 'h-8 text-[10px]' : 'h-10 text-[11px]'
+            className={`flex flex-1 items-center justify-center gap-1.5 rounded-full font-medium uppercase tracking-[0.16em] transition-all duration-300 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-40 ${
+              compact ? 'px-3 py-2 text-[10px]' : 'px-4 py-2.5 text-[11px]'
             } ${
               dark
-                ? 'btn-ink-light border border-[#D4AF6A] bg-[#D4AF6A] text-[#191512] shadow-[0_6px_18px_rgba(212,175,106,0.22)]'
-                : 'btn-ink-light border border-[#191512] bg-[#191512] text-[#F5EFE6] shadow-[0_6px_18px_rgba(25,21,18,0.14)] hover:border-[#D4AF6A] hover:text-[#191512]'
+                ? 'bg-[#F2EDE4] text-[#0B0A09] hover:bg-[#CDA86E] hover:text-[#0B0A09]'
+                : 'bg-[#181512] text-[#FAF6EF] hover:bg-[#9E7A48] hover:text-[#FAF6EF]'
             }`}
           >
-            <BagIcon />
-            <span>{product.inStock ? 'Add to Bag' : 'Sold Out'}</span>
+            <PlusIcon />
+            <span className="truncate">{product.inStock ? 'Add to Bag' : 'Sold Out'}</span>
           </button>
+
+          <Link
+            to={`/products/${product.slug}`}
+            aria-label={`View ${product.name} details`}
+            className={`flex shrink-0 items-center justify-center rounded-full border transition-colors duration-300 ${
+              compact ? 'h-8 w-8' : 'h-10 w-10'
+            } ${
+              dark
+                ? 'border-[#CDA86E]/25 text-[#F2EDE4] hover:border-[#CDA86E] hover:text-[#CDA86E]'
+                : 'border-[#9E7A48]/25 text-[#181512] hover:border-[#9E7A48] hover:text-[#9E7A48]'
+            }`}
+          >
+            <ArrowUpRightIcon />
+          </Link>
         </div>
       </div>
     </article>
