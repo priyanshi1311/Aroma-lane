@@ -47,7 +47,7 @@ export default function ScrollScrubVideoBackdrop({ isDark = false }) {
       {/* Light readability veil so the perfume video stays crisp & clearly visible */}
       <div
         className={`absolute inset-0 transition-colors duration-300 ${
-          isDark ? 'bg-[#12100E]/22' : 'bg-[#FAF6EF]/34'
+          isDark ? 'bg-[#0e0c0a]/28' : 'bg-[#FAF6EF]/34'
         }`}
       />
     </div>
