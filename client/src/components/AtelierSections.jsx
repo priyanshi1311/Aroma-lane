@@ -570,9 +570,9 @@ export function ScentLayeringSection({ pool = [] }) {
             }`}
           >
             {/* Visual Bottle Equation */}
-            <div className="grid grid-cols-[1fr_auto_1fr] items-center gap-2.5 sm:gap-5">
+            <div className="grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-start gap-2.5 sm:gap-5">
               {/* Bottle 1: Base Perfume */}
-              <div className="group space-y-2 text-center">
+              <div className="group min-w-0 space-y-2 text-center">
                 <div
                   className={`relative aspect-[3/4] overflow-hidden rounded-2xl border ${
                     isDark ? 'border-[#CDA86E]/35 bg-[#12100E]' : 'border-[#9E7A48]/30 bg-[#FAF6EF]'
@@ -600,7 +600,7 @@ export function ScentLayeringSection({ pool = [] }) {
               </div>
 
               {/* Subtle Gold Plus Symbol */}
-              <div className="flex flex-col items-center justify-center">
+              <div className="flex flex-col items-center justify-center self-center">
                 <span
                   aria-hidden="true"
                   className={`flex h-10 w-10 items-center justify-center rounded-full border font-display text-2xl sm:h-12 sm:w-12 ${
@@ -614,7 +614,7 @@ export function ScentLayeringSection({ pool = [] }) {
               </div>
 
               {/* Bottle 2: Second Perfume */}
-              <div className="group space-y-2 text-center">
+              <div className="group min-w-0 space-y-2 text-center">
                 <div
                   className={`relative aspect-[3/4] overflow-hidden rounded-2xl border ${
                     isDark ? 'border-[#CDA86E]/35 bg-[#12100E]' : 'border-[#9E7A48]/30 bg-[#FAF6EF]'
