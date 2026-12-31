@@ -44,9 +44,9 @@ export function SearchPage() {
       </p>
 
       {data.products.length > 0 ? (
-        <div className="mt-10 grid grid-cols-2 gap-4 md:grid-cols-4 md:gap-6">
+        <div className="mt-10 grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-4 lg:grid-cols-5">
           {data.products.map((p) => (
-            <ProductCard key={p.id} product={p} />
+            <ProductCard key={p.id} product={p} compact />
           ))}
         </div>
       ) : (
@@ -78,8 +78,8 @@ export function BrandsPage() {
 
   return (
     <div>
-      <section className="relative flex min-h-[calc(100svh-4rem)] items-center overflow-hidden border-b border-[#D4AF6A]/20 bg-[#12100E]/68 py-12 text-[#F5EFE6] backdrop-blur-[2px] lg:py-16">
-        <div className="container-pad grid w-full items-center gap-10 lg:grid-cols-[1.05fr_0.95fr] lg:gap-12">
+      <section className="relative flex items-center overflow-hidden border-b border-[#D4AF6A]/20 bg-[#12100E]/68 py-8 text-[#F5EFE6] backdrop-blur-[2px] sm:py-12 lg:min-h-[calc(100svh-4rem)] lg:py-16">
+        <div className="container-pad grid w-full items-center gap-6 sm:gap-10 lg:grid-cols-[1.05fr_0.95fr] lg:gap-12">
           <div>
             <p className="eyebrow-label text-[#D4AF6A]">
               <BrandDiamond className="h-1.5 w-1.5" />
@@ -105,7 +105,7 @@ export function BrandsPage() {
 
       <div className="container-pad py-14 md:py-20">
         <Seo title="Brands" />
-        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="grid grid-cols-2 gap-3 sm:gap-6 lg:grid-cols-3">
           {brands.map((b, idx) => (
             <Link
               key={b._id}
@@ -150,8 +150,8 @@ export function BrandPage() {
   return (
     <div>
       <Seo title={data.brand.name} description={data.brand.description} />
-      <section className="relative flex min-h-[calc(100svh-4rem)] items-center overflow-hidden border-b border-[#D4AF6A]/20 bg-[#12100E]/68 py-12 text-[#F5EFE6] backdrop-blur-[2px] lg:py-16">
-        <div className="container-pad relative grid w-full items-center gap-10 lg:grid-cols-[1.05fr_0.95fr] lg:gap-12">
+      <section className="relative flex items-center overflow-hidden border-b border-[#D4AF6A]/20 bg-[#12100E]/68 py-8 text-[#F5EFE6] backdrop-blur-[2px] sm:py-12 lg:min-h-[calc(100svh-4rem)] lg:py-16">
+        <div className="container-pad relative grid w-full items-center gap-6 sm:gap-10 lg:grid-cols-[1.05fr_0.95fr] lg:gap-12">
           <div>
             <p className="eyebrow-label text-[#D4AF6A]">
               <Link to="/brands" className="hover:text-white">Houses</Link>
@@ -179,9 +179,9 @@ export function BrandPage() {
           {data.products.length} {data.products.length === 1 ? 'Composition' : 'Compositions'}
         </p>
         {data.products.length > 0 ? (
-          <div className="grid grid-cols-2 gap-4 md:grid-cols-4 md:gap-6">
+          <div className="grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-4 lg:grid-cols-5">
             {data.products.map((p) => (
-              <ProductCard key={p.id} product={p} />
+              <ProductCard key={p.id} product={p} compact />
             ))}
           </div>
         ) : (

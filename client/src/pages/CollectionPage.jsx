@@ -194,14 +194,14 @@ export default function CollectionPage() {
 
       {/* Full-Viewport Category Hero */}
       <section
-        className={`relative flex min-h-[calc(100svh-4rem)] flex-col justify-between overflow-hidden border-b backdrop-blur-[2px] transition-colors duration-500 ${
+        className={`relative flex flex-col justify-between overflow-hidden border-b backdrop-blur-[2px] transition-colors duration-500 lg:min-h-[calc(100svh-4rem)] ${
           isLightHero
             ? 'border-[#E4DACB] bg-[#F7F2EA]/62 text-[#191512]'
             : 'border-[#D4AF6A]/20 bg-[#12100E]/65 text-[#F5EFE6]'
         }`}
       >
-        <div className="container-pad flex flex-1 items-center py-10 lg:py-16">
-          <div className="grid w-full items-center gap-8 lg:grid-cols-[1.15fr_0.85fr] lg:gap-12">
+        <div className="container-pad flex flex-1 items-center py-6 sm:py-10 lg:py-14">
+          <div className="grid w-full items-center gap-6 sm:gap-8 lg:grid-cols-[1.15fr_0.85fr] lg:gap-12">
           <div className="fade-up">
             <p className={`eyebrow-label ${isLightHero ? 'text-[#555550]' : 'text-white/55'}`}>
               <Link to="/" className={isLightHero ? 'hover:text-[#0a0a0a]' : 'hover:text-white'}>Home</Link>
@@ -378,12 +378,12 @@ export default function CollectionPage() {
             </EmptyState>
           ) : (
             <div
-              className={`grid grid-cols-2 gap-3.5 sm:gap-5 md:grid-cols-3 ${
-                cols === 4 ? 'lg:grid-cols-4' : 'lg:grid-cols-3'
+              className={`grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-4 ${
+                cols === 4 ? 'lg:grid-cols-5' : 'lg:grid-cols-4'
               }`}
             >
               {data.products.map((p) => (
-                <ProductCard key={p.id} product={p} />
+                <ProductCard key={p.id} product={p} compact />
               ))}
             </div>
           )}

@@ -34,7 +34,7 @@ export default function HeroShowcaseMedia({
 
   return (
     <div
-      className="relative mx-auto w-full max-w-[400px] sm:max-w-[460px] lg:max-w-[500px]"
+      className="relative mx-auto mb-6 w-full max-w-[290px] sm:mb-0 sm:max-w-[430px] lg:max-w-[500px]"
       style={{ perspective: '1200px' }}
       onPointerMove={handlePointerMove}
       onPointerLeave={() => {
@@ -119,7 +119,7 @@ export default function HeroShowcaseMedia({
       {/* Enlarged 3D Floating Macro Detail Card */}
       <DetailTag
         {...detailProps}
-        className={`group absolute -bottom-8 -left-4 z-20 hidden h-40 w-40 overflow-hidden rounded-2xl border-2 p-1.5 backdrop-blur-md transition-all duration-500 hover:-translate-y-2 hover:scale-105 sm:block sm:h-48 sm:w-48 md:-left-14 md:h-52 md:w-52 ${
+        className={`group absolute -bottom-5 -left-3 z-20 block h-24 w-24 overflow-hidden rounded-2xl border-2 p-1 backdrop-blur-md transition-all duration-500 hover:-translate-y-2 hover:scale-105 sm:-bottom-8 sm:-left-8 sm:h-44 sm:w-44 sm:p-1.5 md:-left-14 md:h-52 md:w-52 ${
           isDark
             ? 'border-[#D4AF6A]/75 bg-[#12100E]/90 shadow-[0_32px_70px_rgba(0,0,0,0.85)] ring-1 ring-inset ring-white/20'
             : 'border-[#D4AF6A]/85 bg-white/95 shadow-[0_28px_60px_rgba(25,21,18,0.28)] ring-1 ring-inset ring-white/60'

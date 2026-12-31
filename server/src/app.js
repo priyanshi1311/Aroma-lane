@@ -22,7 +22,7 @@ app.use(helmet({ crossOriginResourcePolicy: { policy: 'cross-origin' } }));
 app.use(
   cors({
     origin(origin, callback) {
-      if (
+      if (        
         !origin ||
         env.clientUrls.includes(origin) ||
         /^https:\/\/[a-z0-9-]+\.vercel\.app$/i.test(origin) ||

@@ -17,14 +17,14 @@ const img = (seed, w = 800, h = 1000) =>
   `https://images.unsplash.com/photo-${seed}?auto=format&fit=crop&w=${w}&h=${h}&q=80`;
 
 const perfumeImages = [
-  '/images/al-noir-bottle.jpg',
-  '/images/al-petal-bottle.jpg',
-  '/images/al-discovery-box.jpg',
+  img('1541643600914-78b084683601'),
+  img('1594035910387-fea47794261f'),
+  img('1587017539504-67cfbddac569'),
   img('1592945403244-b3fbafd7f539'),
   img('1615634260167-c8cdede054de'),
   img('1595425970377-c9703cf48b6d'),
   img('1547887537-6158d64c35b3'),
-  '/images/al-discovery-box.jpg',
+  img('1571875257727-256c39da42af'),
 ];
 
 function variants(prefix, prices) {
@@ -401,63 +401,21 @@ export async function seedAll() {
   await Banner.insertMany([
     {
       placement: 'hero',
-      eyebrow: 'Signature Edition',
       title: 'Find your lane',
       subtitle: 'Premium perfumes, honest decants, and gift sets — made for discovery.',
       ctaLabel: 'Shop bestsellers',
       href: '/collections/bestsellers',
-      image: '/images/al-noir-bottle.jpg',
+      image: perfumeImages[0],
       sort: 1,
     },
     {
       placement: 'hero',
-      eyebrow: 'Oud & Saffron',
       title: 'Middle Eastern warmth',
       subtitle: 'Oud, saffron, and amber compositions for evening air.',
       ctaLabel: 'Explore collection',
       href: '/collections/middle-eastern',
       image: perfumeImages[3],
       sort: 2,
-    },
-    {
-      placement: 'hero',
-      eyebrow: 'Floral Atelier',
-      title: 'Botanical Bloom — For Her',
-      subtitle: 'Luminous rose, jasmine, and soft sandalwood crafted for effortless elegance.',
-      ctaLabel: 'Shop For Her',
-      href: '/collections/for-her',
-      image: '/images/al-petal-bottle.jpg',
-      sort: 3,
-    },
-    {
-      placement: 'hero',
-      eyebrow: 'Signature Gifting',
-      title: 'Curated Discovery Sets',
-      subtitle: 'Travel-ready decants and keepsake gift boxes designed to celebrate every milestone.',
-      ctaLabel: 'Explore Gift Sets',
-      href: '/collections/gift-sets',
-      image: '/images/al-discovery-box.jpg',
-      sort: 4,
-    },
-    {
-      placement: 'hero',
-      eyebrow: 'For Him',
-      title: 'Velvet Oud & Cedar',
-      subtitle: 'Deep cedarwood, smoky vetiver, and crisp bergamot trails built for lasting presence.',
-      ctaLabel: 'Shop For Him',
-      href: '/collections/for-him',
-      image: perfumeImages[1],
-      sort: 5,
-    },
-    {
-      placement: 'hero',
-      eyebrow: 'Unisex Atelier',
-      title: 'Amber & Spices',
-      subtitle: 'Warm saffron, roasted tonka, and golden resin composed to linger from dusk till dawn.',
-      ctaLabel: 'Shop Unisex',
-      href: '/collections/unisex',
-      image: perfumeImages[3],
-      sort: 6,
     },
     {
       placement: 'promo',

@@ -597,9 +597,9 @@ export default function ProductPage() {
       {product.related?.length > 0 && (
         <section className="container-pad py-16 lg:py-24">
           <h2 className="mb-8 font-display text-4xl text-[#0a0a0a]">You may also appreciate</h2>
-          <div className="grid grid-cols-2 gap-4 md:grid-cols-4 md:gap-6">
+          <div className="grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-4 lg:grid-cols-5">
             {product.related.map((p) => (
-              <ProductCard key={p.id || p._id} product={p} />
+              <ProductCard key={p.id || p._id} product={p} compact />
             ))}
           </div>
         </section>
@@ -609,9 +609,9 @@ export default function ProductPage() {
         <section className="border-t border-[#e3e3de] bg-[#f7f7f5] pb-24 lg:pb-0">
           <div className="container-pad py-16 lg:py-20">
             <h2 className="mb-8 font-display text-4xl text-[#0a0a0a]">Recently viewed</h2>
-            <div className="grid grid-cols-2 gap-4 md:grid-cols-4 md:gap-6">
+            <div className="grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-4 lg:grid-cols-5">
               {recent.map((p) => (
-                <ProductCard key={p.id} product={p} />
+                <ProductCard key={p.id} product={p} compact />
               ))}
             </div>
           </div>

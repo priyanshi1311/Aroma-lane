@@ -84,9 +84,9 @@ export default function AccountPage() {
       {tab === 'wishlist' && (
         <div className="fade-up mt-8">
           {wishlist.length ? (
-            <div className="grid grid-cols-2 gap-4 md:grid-cols-4 md:gap-6">
+            <div className="grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-4 lg:grid-cols-5">
               {wishlist.map((p) => (
-                <ProductCard key={p.id} product={p} />
+                <ProductCard key={p.id} product={p} compact />
               ))}
             </div>
           ) : (
@@ -148,9 +148,9 @@ export function WishlistPage() {
       </p>
       <h1 className="mt-3 font-display text-5xl font-normal text-[#0a0a0a]">Wishlist</h1>
       {products.length ? (
-        <div className="mt-10 grid grid-cols-2 gap-4 md:grid-cols-4 md:gap-6">
+        <div className="mt-10 grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-4 lg:grid-cols-5">
           {products.map((p) => (
-            <ProductCard key={p.id} product={p} />
+            <ProductCard key={p.id} product={p} compact />
           ))}
         </div>
       ) : (

@@ -24,7 +24,7 @@ function EyeIcon() {
   );
 }
 
-export default function ProductCard({ product, dark: forceDark = false }) {
+export default function ProductCard({ product, dark: forceDark = false, compact = false }) {
   const { theme } = useTheme();
   const dark = forceDark || theme === 'dark';
   const dispatch = useDispatch();
@@ -63,8 +63,8 @@ export default function ProductCard({ product, dark: forceDark = false }) {
       }`}
     >
       {/* Rounded Luxury Image Showcase */}
-      <div className={`perfume-sheen relative m-2 overflow-hidden rounded-xl ${dark ? 'bg-[#241E19]' : 'bg-[#F2EBE0]'}`}>
-        <Link to={`/products/${product.slug}`} className="relative block aspect-[4/5] overflow-hidden">
+      <div className={`perfume-sheen relative overflow-hidden rounded-xl ${compact ? 'm-1.5' : 'm-2'} ${dark ? 'bg-[#241E19]' : 'bg-[#F2EBE0]'}`}>
+        <Link to={`/products/${product.slug}`} className={`relative block overflow-hidden ${compact ? 'aspect-[4/4.2]' : 'aspect-[4/5]'}`}>
           {primary ? (
             <img
               src={primary}
@@ -135,7 +135,7 @@ export default function ProductCard({ product, dark: forceDark = false }) {
       </div>
 
       {/* Card Body */}
-      <div className="flex flex-1 flex-col px-3.5 pb-4 pt-2 sm:px-4 sm:pb-5">
+      <div className={`flex flex-1 flex-col ${compact ? 'px-2.5 pb-3 pt-1.5 sm:px-3 sm:pb-3.5' : 'px-3.5 pb-4 pt-2 sm:px-4 sm:pb-5'}`}>
         <div className="flex items-center justify-between gap-2">
           <p
             className={`truncate text-[10px] font-semibold uppercase tracking-[0.18em] ${
@@ -153,7 +153,9 @@ export default function ProductCard({ product, dark: forceDark = false }) {
 
         <Link
           to={`/products/${product.slug}`}
-          className={`mt-1 line-clamp-1 font-display text-lg font-medium leading-snug transition-colors duration-300 sm:text-[1.35rem] ${
+          className={`mt-1 line-clamp-1 font-display font-medium leading-snug transition-colors duration-300 ${
+            compact ? 'text-base sm:text-lg' : 'text-lg sm:text-[1.35rem]'
+          } ${
             dark
               ? 'text-white group-hover:text-white/80'
               : 'text-[#0a0a0a] group-hover:text-[#555550]'
@@ -162,9 +164,9 @@ export default function ProductCard({ product, dark: forceDark = false }) {
           {product.name}
         </Link>
 
-        <div className="mt-2 flex items-baseline justify-between gap-2">
-          <div className="flex items-baseline gap-2">
-            <span className={`text-sm font-bold tabular-nums sm:text-base ${dark ? 'text-white' : 'text-[#0a0a0a]'}`}>
+        <div className="mt-1.5 flex items-baseline justify-between gap-2">
+          <div className="flex items-baseline gap-1.5">
+            <span className={`font-bold tabular-nums ${compact ? 'text-xs sm:text-sm' : 'text-sm sm:text-base'} ${dark ? 'text-white' : 'text-[#0a0a0a]'}`}>
               {inr(product.fromPrice)}
             </span>
             {product.fromMrp > product.fromPrice && (
@@ -185,12 +187,14 @@ export default function ProductCard({ product, dark: forceDark = false }) {
         </div>
 
         {/* Sleek Full-Width Action Button */}
-        <div className="mt-auto pt-3.5">
+        <div className={`mt-auto ${compact ? 'pt-2.5' : 'pt-3.5'}`}>
           <button
             type="button"
             onClick={quickAdd}
             disabled={!product.inStock}
-            className={`btn-ink flex h-10 w-full items-center justify-center gap-2 rounded-lg px-4 text-[11px] font-semibold uppercase tracking-[0.18em] transition-all duration-300 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-40 ${
+            className={`btn-ink flex w-full items-center justify-center gap-2 rounded-lg px-3 font-semibold uppercase tracking-[0.16em] transition-all duration-300 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-40 ${
+              compact ? 'h-8 text-[10px]' : 'h-10 text-[11px]'
+            } ${
               dark
                 ? 'btn-ink-light border border-[#D4AF6A] bg-[#D4AF6A] text-[#191512] shadow-[0_6px_18px_rgba(212,175,106,0.22)]'
                 : 'btn-ink-light border border-[#191512] bg-[#191512] text-[#F5EFE6] shadow-[0_6px_18px_rgba(25,21,18,0.14)] hover:border-[#D4AF6A] hover:text-[#191512]'

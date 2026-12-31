@@ -18,8 +18,15 @@ import useLuxuryHomeMotion from '../hooks/useLuxuryHomeMotion';
 
 export default function HomePage() {
   const rootRef = useRef(null);
+  const quotesRef = useRef(null);
   const [data, setData] = useState(null);
   const [attempt, setAttempt] = useState(0);
+
+  const scrollQuotes = (dir) => {
+    if (!quotesRef.current) return;
+    const step = Math.max(280, quotesRef.current.clientWidth * 0.72);
+    quotesRef.current.scrollBy({ left: dir * step, behavior: 'smooth' });
+  };
 
   useLuxuryHomeMotion(rootRef, Boolean(data && !data.error));
 
@@ -173,7 +180,7 @@ export default function HomePage() {
               </Link>
             }
           />
-          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 md:gap-5" data-lux="stagger">
+          <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-3 md:gap-5" data-lux="stagger">
             {gifts.map((p, idx) => (
               <Link
                 key={p.id}
@@ -542,32 +549,55 @@ export default function HomePage() {
       )}
 
       {(data.testimonials || []).length > 0 && (
-        <section className="border-t border-[#D4AF6A]/20 bg-[#12100E]/52 py-20 text-[#F5EFE6] backdrop-blur-[1.5px] md:py-28" data-lux="section">
+        <section className="border-t border-[#D4AF6A]/20 bg-[#12100E]/68 py-16 text-[#F5EFE6] backdrop-blur-sm md:py-24" data-lux="section">
           <div className="container-pad">
             <SectionHeading
               index="09"
               theme="dark"
-              align="center"
               eyebrow={copy.quotes?.eyebrow || 'Worn & Loved'}
               title={copy.quotes?.title || 'Notes from customers'}
               subtitle={copy.quotes?.subtitle}
+              action={
+                <div className="flex items-center gap-2">
+                  <button
+                    type="button"
+                    onClick={() => scrollQuotes(-1)}
+                    aria-label="Previous testimonials"
+                    className="flex h-10 w-10 items-center justify-center rounded-full border border-[#D4AF6A]/45 bg-[#191512]/80 text-sm text-[#F5EFE6] transition hover:bg-[#D4AF6A] hover:text-[#12100E]"
+                  >
+                    ←
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => scrollQuotes(1)}
+                    aria-label="Next testimonials"
+                    className="flex h-10 w-10 items-center justify-center rounded-full border border-[#D4AF6A]/45 bg-[#191512]/80 text-sm text-[#F5EFE6] transition hover:bg-[#D4AF6A] hover:text-[#12100E]"
+                  >
+                    →
+                  </button>
+                </div>
+              }
             />
-            <div className="grid gap-5 md:grid-cols-3" data-lux="quotes" style={{ perspective: '900px' }}>
+            <div
+              ref={quotesRef}
+              className="flex snap-x snap-mandatory gap-4 overflow-x-auto scroll-smooth pb-3 no-scrollbar md:gap-5"
+              data-lux="quotes"
+            >
               {data.testimonials.map((t, i) => (
                 <blockquote
                   key={i}
-                  className="flex flex-col justify-between rounded-2xl border border-white/15 bg-white/[0.025] p-8 transition-all duration-300 hover:border-white/50"
+                  className="flex min-w-[84%] snap-start flex-col justify-between rounded-2xl border border-[#D4AF6A]/30 bg-[#191512]/85 p-7 backdrop-blur-md shadow-[0_16px_40px_rgba(0,0,0,0.45)] transition-all duration-300 hover:border-[#D4AF6A]/75 sm:min-w-[48%] lg:min-w-[32%]"
                 >
                   <div>
-                    <p className="text-xs tracking-[0.3em] text-white/80">
+                    <p className="text-xs tracking-[0.3em] text-[#D4AF6A]">
                       {'★'.repeat(t.rating || 5)}
                     </p>
-                    <p className="mt-5 font-display text-2xl font-normal italic leading-snug text-white md:text-[1.75rem]">
+                    <p className="mt-4 font-display text-xl font-normal italic leading-snug text-[#F5EFE6] sm:text-2xl">
                       “{t.quote}”
                     </p>
                   </div>
-                  <footer className="mt-8 flex items-center gap-3 border-t border-white/10 pt-5 text-[10px] uppercase tracking-[0.26em] text-white/50">
-                    <BrandDiamond className="h-1.5 w-1.5 text-white/60" />
+                  <footer className="mt-6 flex items-center gap-3 border-t border-[#D4AF6A]/20 pt-4 text-[10px] uppercase tracking-[0.26em] text-[#D4AF6A]/85">
+                    <BrandDiamond className="h-1.5 w-1.5 text-[#D4AF6A]" />
                     <span>{t.name}</span>
                   </footer>
                 </blockquote>

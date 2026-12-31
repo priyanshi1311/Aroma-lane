@@ -110,7 +110,7 @@ export default function HeroSlider({ slides = [], homeData = {} }) {
         }`}
       />
 
-      <div className="container-pad relative grid min-h-[calc(100svh-4.5rem)] items-center gap-8 py-8 lg:grid-cols-[1.1fr_0.9fr] lg:gap-12 lg:py-12">
+      <div className="container-pad relative grid items-center gap-6 py-6 sm:gap-8 sm:py-8 lg:min-h-[calc(100svh-4.5rem)] lg:grid-cols-[1.1fr_0.9fr] lg:gap-12 lg:py-12">
         <div key={`copy-${safeActive}`} className="relative z-10 flex flex-col justify-center">
           <p className={`eyebrow-label hero-reveal ${isDark ? 'text-[#D4AF6A]' : 'text-[#8C4716]'}`}>
             <span className="font-mono tracking-widest">
@@ -121,7 +121,7 @@ export default function HeroSlider({ slides = [], homeData = {} }) {
           </p>
 
           <h1
-            className="hero-reveal mt-4 font-display text-[clamp(2.5rem,6.4vw,5.5rem)] font-normal leading-[0.98] tracking-[-0.01em] sm:mt-6"
+            className="hero-reveal mt-3 font-display text-[2.1rem] font-normal leading-[1.02] tracking-[-0.01em] sm:mt-5 sm:text-5xl lg:text-[clamp(2.8rem,5.6vw,5.25rem)]"
             style={{ animationDelay: '90ms' }}
           >
             {current.heading}
@@ -129,7 +129,7 @@ export default function HeroSlider({ slides = [], homeData = {} }) {
 
           {current.description && (
             <p
-              className={`hero-reveal mt-5 max-w-md text-sm leading-relaxed md:text-[15px] ${
+              className={`hero-reveal mt-3 max-w-md text-xs leading-relaxed sm:mt-5 sm:text-sm md:text-[15px] ${
                 isDark ? 'text-white/65' : 'text-[#555550]'
               }`}
               style={{ animationDelay: '180ms' }}
@@ -139,7 +139,7 @@ export default function HeroSlider({ slides = [], homeData = {} }) {
           )}
 
           <div
-            className="hero-reveal mt-8 flex flex-wrap items-center gap-4"
+            className="hero-reveal mt-5 flex flex-wrap items-center gap-3 sm:mt-8 sm:gap-4"
             style={{ animationDelay: '260ms' }}
           >
             <Link to={current.href}>
@@ -214,7 +214,7 @@ export default function HeroSlider({ slides = [], homeData = {} }) {
 
         {/* Enlarged 3D Tilt + Golden Aura + Specular Spotlight Showcase */}
         <div
-          className="relative mx-auto w-full max-w-[400px] sm:max-w-[460px] lg:max-w-[500px]"
+          className="relative mx-auto mb-6 w-full max-w-[290px] sm:mb-0 sm:max-w-[430px] lg:max-w-[500px]"
           style={{ perspective: '1200px' }}
           onPointerMove={handlePointerMove}
           onPointerLeave={() => {
@@ -299,7 +299,7 @@ export default function HeroSlider({ slides = [], homeData = {} }) {
           <Link
             to={current.href}
             aria-label={`Zoomed 3D view of ${current.heading}`}
-            className={`group absolute -bottom-8 -left-4 z-20 hidden h-40 w-40 overflow-hidden rounded-2xl border-2 p-1.5 backdrop-blur-md transition-all duration-500 hover:-translate-y-2 hover:scale-105 sm:block sm:h-48 sm:w-48 md:-left-14 md:h-52 md:w-52 ${
+            className={`group absolute -bottom-5 -left-3 z-20 block h-24 w-24 overflow-hidden rounded-2xl border-2 p-1 backdrop-blur-md transition-all duration-500 hover:-translate-y-2 hover:scale-105 sm:-bottom-8 sm:-left-8 sm:h-44 sm:w-44 sm:p-1.5 md:-left-14 md:h-52 md:w-52 ${
               isDark
                 ? 'border-[#D4AF6A]/75 bg-[#12100E]/90 shadow-[0_32px_70px_rgba(0,0,0,0.85)] ring-1 ring-inset ring-white/20'
                 : 'border-[#D4AF6A]/85 bg-white/95 shadow-[0_28px_60px_rgba(25,21,18,0.28)] ring-1 ring-inset ring-white/60'
