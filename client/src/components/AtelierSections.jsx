@@ -87,27 +87,27 @@ export function DiscoveryFlightSection({ pool = [], giftHref = '/collections/gif
       <div className="container-pad relative z-10 grid items-start gap-10 lg:grid-cols-12 lg:gap-12">
         {/* Left Sticky Coffret Builder */}
         <div className="lg:col-span-5 lg:sticky lg:top-24">
-          <p className="eyebrow-label text-[#8C4716]">
+          <p className={`eyebrow-label ${isDark ? 'text-[#E5C380]' : 'text-[#8C4716]'}`}>
             <BrandDiamond className="h-1.5 w-1.5" />
             <span>Bespoke Coffret · 3 Compositions</span>
           </p>
           <h2 className="mt-3 font-display text-4xl font-normal leading-[1.06] text-[#0a0a0a] sm:text-5xl">
-            Compose Your <em className="italic text-[#D4AF6A]">Discovery</em> Flight
+            Compose Your <em className={`italic ${isDark ? 'text-[#E5C380]' : 'text-[#9E6B24]'}`}>Discovery</em> Flight
           </h2>
-          <p className="mt-3 max-w-md text-sm leading-relaxed text-[#666661]">
+          <p className={`mt-3 max-w-md text-sm leading-relaxed ${isDark ? 'text-[#E6DFD3]' : 'text-[#3D3731]'}`}>
             Curate three signatures into your personal discovery coffret and experience each trail before committing to a full flacon.
           </p>
 
           <div className="luxe-bevel mt-7 rounded-3xl border border-[#D4AF6A]/35 bg-white p-6 shadow-sm">
             <div className="flex items-center justify-between">
-              <span className="font-mono text-[10px] font-semibold uppercase tracking-[0.22em] text-[#666661]">
+              <span className={`font-mono text-[10px] font-semibold uppercase tracking-[0.22em] ${isDark ? 'text-[#D6CFC2]' : 'text-[#4B453E]'}`}>
                 Your Coffret ({pickedProducts.length}/3)
               </span>
               {pickedProducts.length > 0 && (
                 <button
                   type="button"
                   onClick={() => setSelected([])}
-                  className="text-[11px] font-medium uppercase tracking-[0.16em] text-[#8C4716] hover:underline"
+                  className={`text-[11px] font-medium uppercase tracking-[0.16em] hover:underline ${isDark ? 'text-[#E5C380]' : 'text-[#8C4716]'}`}
                 >
                   Clear
                 </button>
@@ -122,9 +122,13 @@ export function DiscoveryFlightSection({ pool = [], giftHref = '/collections/gif
                   return (
                     <div
                       key={slotIdx}
-                      className="flex aspect-[3/4] flex-col items-center justify-center rounded-2xl border border-dashed border-[#D4AF6A]/45 bg-[#f7f7f5]/70 p-2 text-center"
+                      className={`flex aspect-[3/4] flex-col items-center justify-center rounded-2xl border border-dashed p-2 text-center ${
+                        isDark
+                          ? 'border-[#CDA86E]/45 bg-[#1B1713]'
+                          : 'border-[#9E7A48]/50 bg-[#F5F1EA]'
+                      }`}
                     >
-                      <span className="font-mono text-[10px] tracking-[0.18em] text-[#8C4716]/75">
+                      <span className={`font-mono text-[10px] tracking-[0.18em] ${isDark ? 'text-[#E5C380]' : 'text-[#6E4918]'}`}>
                         VIAL 0{slotIdx + 1}
                       </span>
                     </div>
@@ -166,7 +170,7 @@ export function DiscoveryFlightSection({ pool = [], giftHref = '/collections/gif
               type="button"
               disabled={pickedProducts.length < 3 || adding}
               onClick={addFlight}
-              className="btn-ink btn-ink-light mt-5 flex h-12 w-full items-center justify-center rounded-full bg-[#D4AF6A] px-6 text-xs font-semibold uppercase tracking-[0.2em] text-[#12100E] transition-all hover:bg-[#191512] hover:text-[#F5EFE6] disabled:cursor-not-allowed disabled:opacity-40"
+              className="btn-ink btn-ink-light mt-5 flex h-12 w-full items-center justify-center rounded-full bg-[#D4AF6A] px-6 text-xs font-semibold uppercase tracking-[0.2em] text-[#12100E] transition-all hover:bg-[#191512] hover:text-[#F5EFE6] disabled:cursor-not-allowed disabled:bg-[#E5CFA3] disabled:text-[#2B241E] disabled:opacity-80"
             >
               {adding
                 ? 'Adding Flight…'
@@ -177,7 +181,11 @@ export function DiscoveryFlightSection({ pool = [], giftHref = '/collections/gif
 
             <Link
               to={giftHref}
-              className="mt-3.5 flex items-center justify-center gap-1.5 font-mono text-[10px] uppercase tracking-[0.2em] text-[#8C4716] transition hover:text-[#191512]"
+              className={`mt-3.5 flex items-center justify-center gap-1.5 font-mono text-[10px] uppercase tracking-[0.2em] transition ${
+                isDark
+                  ? 'text-[#E5C380] hover:text-white'
+                  : 'text-[#8C4716] hover:text-[#191512]'
+              }`}
             >
               <span>Explore All Gift Boxed Edits</span>
               <span>→</span>
@@ -197,7 +205,9 @@ export function DiscoveryFlightSection({ pool = [], giftHref = '/collections/gif
                 onClick={() => toggleScent(p.id)}
                 className={`group flex items-center gap-3 rounded-2xl border p-3 text-left transition-all duration-300 sm:gap-4 sm:p-4 ${
                   active
-                    ? 'border-[#CDA86E] bg-[#CDA86E]/20 text-[#F2EDE4] shadow-lg'
+                    ? isDark
+                      ? 'border-[#CDA86E] bg-[#CDA86E]/25 text-[#FFFFFF] shadow-lg'
+                      : 'border-[#181512] bg-[#181512] text-[#FAF6EF] shadow-lg'
                     : isDark
                       ? 'border-[#CDA86E]/25 bg-[#161310] text-[#F2EDE4] hover:-translate-y-0.5 hover:border-[#CDA86E]'
                       : 'border-[#9E7A48]/25 bg-white text-[#181512] hover:-translate-y-0.5 hover:border-[#9E7A48]'
@@ -214,13 +224,31 @@ export function DiscoveryFlightSection({ pool = [], giftHref = '/collections/gif
                   )}
                 </div>
                 <div className="min-w-0 flex-1">
-                  <p className={`font-mono text-[9px] uppercase tracking-[0.18em] ${active ? 'text-[#D4AF6A]' : 'text-[#8C4716]'}`}>
+                  <p
+                    className={`font-mono text-[9px] uppercase tracking-[0.18em] ${
+                      active
+                        ? 'text-[#E5C380]'
+                        : isDark
+                          ? 'text-[#D4AF6A]'
+                          : 'text-[#8C4716]'
+                    }`}
+                  >
                     N° 0{i + 1} · {p.scentFamily || p.concentration || 'Extrait'}
                   </p>
                   <p className="mt-0.5 truncate font-display text-base font-medium sm:text-xl">
                     {p.name}
                   </p>
-                  <p className={`mt-0.5 truncate text-[11px] ${active || isDark ? 'text-[#B8AFA2]' : 'text-[#5E554B]'}`}>
+                  <p
+                    className={`mt-0.5 truncate text-[11px] ${
+                      active
+                        ? isDark
+                          ? 'text-[#E6DFD3]'
+                          : 'text-[#FAF6EF]/80'
+                        : isDark
+                          ? 'text-[#C8BFB2]'
+                          : 'text-[#5E554B]'
+                    }`}
+                  >
                     {p.brand?.name || 'AROMA LANE'} · {inr(p.fromPrice)}
                   </p>
                 </div>

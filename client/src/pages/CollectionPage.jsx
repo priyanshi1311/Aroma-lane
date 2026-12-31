@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useParams, useSearchParams } from 'react-router-dom';
 import api from '../lib/api';
 import { resolveCollectionImage } from '../lib/media';
@@ -101,10 +101,29 @@ export default function CollectionPage() {
   const [data, setData] = useState(null);
   const [brands, setBrands] = useState([]);
   const [filtersOpen, setFiltersOpen] = useState(false);
+  const filterPanelRef = useRef(null);
   const [cols, setCols] = useState(4);
   const [loading, setLoading] = useState(true);
   const [minDraft, setMinDraft] = useState(params.get('minPrice') || '');
   const [maxDraft, setMaxDraft] = useState(params.get('maxPrice') || '');
+
+  useEffect(() => {
+    if (!filtersOpen) return undefined;
+    const onPointerDown = (e) => {
+      if (filterPanelRef.current && !filterPanelRef.current.contains(e.target)) {
+        setFiltersOpen(false);
+      }
+    };
+    const onKeyDown = (e) => {
+      if (e.key === 'Escape') setFiltersOpen(false);
+    };
+    document.addEventListener('mousedown', onPointerDown);
+    document.addEventListener('keydown', onKeyDown);
+    return () => {
+      document.removeEventListener('mousedown', onPointerDown);
+      document.removeEventListener('keydown', onKeyDown);
+    };
+  }, [filtersOpen]);
 
   useEffect(() => {
     setMinDraft(params.get('minPrice') || '');
@@ -196,30 +215,30 @@ export default function CollectionPage() {
       <section
         className={`relative flex flex-col justify-between overflow-hidden border-b backdrop-blur-[2px] transition-colors duration-500 lg:min-h-[calc(100svh-4rem)] ${
           isLightHero
-            ? 'border-[#E4DACB] bg-[#F7F2EA]/62 text-[#191512]'
-            : 'border-[#D4AF6A]/20 bg-[#12100E]/65 text-[#F5EFE6]'
+            ? 'border-[#E4DACB] bg-[#F7F2EA]/78 text-[#191512]'
+            : 'border-[#D4AF6A]/20 bg-[#12100E]/68 text-[#F5EFE6]'
         }`}
       >
         <div className="container-pad flex flex-1 items-center py-6 sm:py-10 lg:py-14">
           <div className="grid w-full items-center gap-6 sm:gap-8 lg:grid-cols-[1.15fr_0.85fr] lg:gap-12">
           <div className="fade-up">
-            <p className={`eyebrow-label ${isLightHero ? 'text-[#555550]' : 'text-white/55'}`}>
+            <p className={`eyebrow-label ${isLightHero ? 'text-[#3D3731]' : 'text-white/80'}`}>
               <Link to="/" className={isLightHero ? 'hover:text-[#0a0a0a]' : 'hover:text-white'}>Home</Link>
               <span>/</span>
               <span>{data.collection.name}</span>
             </p>
-            <p className={`mt-4 text-[10px] font-medium uppercase tracking-[0.26em] ${isLightHero ? 'text-[#8c7352]' : 'text-[#c8a97e]'}`}>
+            <p className={`mt-4 text-[10px] font-medium uppercase tracking-[0.26em] ${isLightHero ? 'text-[#7A541F]' : 'text-[#E5C380]'}`}>
               {meta.tag}
             </p>
             <h1 className="mt-2 font-display text-5xl font-normal leading-[1.02] md:text-7xl">
               {data.collection.name}
             </h1>
             {data.collection.description && (
-              <p className={`mt-4 max-w-xl text-sm leading-relaxed md:text-base ${isLightHero ? 'text-[#555550]' : 'text-white/65'}`}>
+              <p className={`mt-4 max-w-xl text-sm leading-relaxed md:text-base ${isLightHero ? 'text-[#3D3731]' : 'text-white/85'}`}>
                 {data.collection.description}
               </p>
             )}
-            <div className={`mt-6 flex items-center gap-6 text-[10px] uppercase tracking-[0.24em] ${isLightHero ? 'text-[#555550]' : 'text-white/55'}`}>
+            <div className={`mt-6 flex items-center gap-6 text-[10px] uppercase tracking-[0.24em] ${isLightHero ? 'text-[#3D3731]' : 'text-white/80'}`}>
               <span className="flex items-center gap-2">
                 <BrandDiamond className="h-1.5 w-1.5" />
                 {data.total} {data.total === 1 ? 'Composition' : 'Compositions'}
@@ -282,65 +301,287 @@ export default function CollectionPage() {
       </section>
 
       <div className="container-pad pt-8">
-        {/* Amazon-Style Top Filter & Sort Bar (Full Width, Sidebar Hidden by Default) */}
-        <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[#e7e4dc] bg-[#faf9f6] px-4 py-3 sm:px-5">
-          <div className="flex items-center gap-3">
-            <button
-              type="button"
-              onClick={() => setFiltersOpen(true)}
-              className="inline-flex items-center gap-2 rounded-full bg-[#0a0a0a] px-4 py-2 text-xs font-semibold text-white shadow-sm transition hover:bg-[#c8a97e] hover:text-[#0a0a0a]"
-            >
-              <FilterIcon />
-              <span>Filters</span>
-              {chips.length > 0 && (
-                <span className="inline-flex h-4 min-w-4 items-center justify-center rounded-full bg-[#c8a97e] px-1 text-[10px] font-bold text-[#0a0a0a]">
-                  {chips.length}
-                </span>
-              )}
-            </button>
+        {/* Filter & Sort Bar + Anchored Left Filter Panel */}
+        <div ref={filterPanelRef} className="relative">
+          <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[#e7e4dc] bg-[#faf9f6] px-4 py-3 sm:px-5">
+            <div className="flex items-center gap-3">
+              <button
+                type="button"
+                aria-expanded={filtersOpen}
+                onClick={() => setFiltersOpen((v) => !v)}
+                className="inline-flex items-center gap-2 rounded-full bg-[#0a0a0a] px-4 py-2 text-xs font-semibold text-white shadow-sm transition hover:bg-[#c8a97e] hover:text-[#0a0a0a]"
+              >
+                <FilterIcon />
+                <span>Filters</span>
+                {chips.length > 0 && (
+                  <span className="inline-flex h-4 min-w-4 items-center justify-center rounded-full bg-[#c8a97e] px-1 text-[10px] font-bold text-[#0a0a0a]">
+                    {chips.length}
+                  </span>
+                )}
+              </button>
 
-            <span className="text-xs text-[#666661]">
-              Showing <strong className="text-[#0a0a0a]">{data.products.length}</strong> of{' '}
-              <strong className="text-[#0a0a0a]">{data.total}</strong>
-            </span>
-          </div>
-
-          <div className="flex w-full min-w-0 items-center justify-between gap-3 sm:w-auto sm:justify-end">
-            <div className="hidden items-center gap-1 rounded-full border border-[#dcd8cf] bg-white p-1 lg:flex">
-              {[
-                { n: 3, label: '3 columns' },
-                { n: 4, label: '4 columns' },
-              ].map(({ n, label }) => (
-                <button
-                  key={n}
-                  type="button"
-                  aria-label={label}
-                  onClick={() => setCols(n)}
-                  className={`flex h-7 w-8 items-center justify-center gap-0.5 rounded-full transition ${
-                    cols === n ? 'bg-[#0a0a0a] text-white' : 'text-[#666661] hover:text-[#0a0a0a]'
-                  }`}
-                >
-                  {Array.from({ length: n }).map((_, i) => (
-                    <span key={i} className="block h-3 w-[3px] bg-current" />
-                  ))}
-                </button>
-              ))}
+              <span className="text-xs text-[#666661]">
+                Showing <strong className="text-[#0a0a0a]">{data.products.length}</strong> of{' '}
+                <strong className="text-[#0a0a0a]">{data.total}</strong>
+              </span>
             </div>
 
-            <Select
-              aria-label="Sort products"
-              className="min-w-0 max-w-full rounded-full py-2 text-xs font-medium tracking-wide sm:!w-auto sm:min-w-[185px]"
-              value={params.get('sort') || 'featured'}
-              onChange={(e) => setFilter('sort', e.target.value)}
-            >
-              <option value="featured">Sort: Featured</option>
-              <option value="bestselling">Sort: Best Selling</option>
-              <option value="newest">Sort: Newest</option>
-              <option value="price-asc">Price: Low → High</option>
-              <option value="price-desc">Price: High → Low</option>
-              <option value="rating">Sort: Top Rated</option>
-            </Select>
+            <div className="flex w-full min-w-0 items-center justify-between gap-3 sm:w-auto sm:justify-end">
+              <div className="hidden items-center gap-1 rounded-full border border-[#dcd8cf] bg-white p-1 lg:flex">
+                {[
+                  { n: 3, label: '3 columns' },
+                  { n: 4, label: '4 columns' },
+                ].map(({ n, label }) => (
+                  <button
+                    key={n}
+                    type="button"
+                    aria-label={label}
+                    onClick={() => setCols(n)}
+                    className={`flex h-7 w-8 items-center justify-center gap-0.5 rounded-full transition ${
+                      cols === n ? 'bg-[#0a0a0a] text-white' : 'text-[#666661] hover:text-[#0a0a0a]'
+                    }`}
+                  >
+                    {Array.from({ length: n }).map((_, i) => (
+                      <span key={i} className="block h-3 w-[3px] bg-current" />
+                    ))}
+                  </button>
+                ))}
+              </div>
+
+              <Select
+                aria-label="Sort products"
+                className="min-w-0 max-w-full rounded-full py-2 text-xs font-medium tracking-wide sm:!w-auto sm:min-w-[185px]"
+                value={params.get('sort') || 'featured'}
+                onChange={(e) => setFilter('sort', e.target.value)}
+              >
+                <option value="featured">Sort: Featured</option>
+                <option value="bestselling">Sort: Best Selling</option>
+                <option value="newest">Sort: Newest</option>
+                <option value="price-asc">Price: Low → High</option>
+                <option value="price-desc">Price: High → Low</option>
+                <option value="rating">Sort: Top Rated</option>
+              </Select>
+            </div>
           </div>
+
+          {/* Left-Anchored Filter Panel (Opens from the left side of the Filters button) */}
+          {filtersOpen && (
+            <aside
+              aria-label="Product filters"
+              className={`drawer-enter-left absolute left-0 top-full z-40 mt-2.5 flex max-h-[72vh] w-[min(92vw,360px)] flex-col overflow-hidden rounded-2xl border shadow-2xl ${
+                isLightHero
+                  ? 'border-[#e7e4dc] bg-white text-[#0a0a0a]'
+                  : 'border-[#CDA86E]/30 bg-[#161310] text-[#F2EDE4]'
+              }`}
+            >
+              {/* Panel Header */}
+              <div
+                className={`flex items-center justify-between border-b px-5 py-3.5 ${
+                  isLightHero ? 'border-[#ece9e2]' : 'border-[#CDA86E]/20'
+                }`}
+              >
+                <div className="flex items-center gap-2.5">
+                  <FilterIcon />
+                  <span className="text-sm font-semibold tracking-wide">Filters</span>
+                  {chips.length > 0 && (
+                    <span className="inline-flex h-5 min-w-5 items-center justify-center rounded-full bg-[#c8a97e] px-1.5 text-[10px] font-bold text-[#0a0a0a]">
+                      {chips.length}
+                    </span>
+                  )}
+                </div>
+                <div className="flex items-center gap-3">
+                  {chips.length > 0 && (
+                    <button
+                      type="button"
+                      onClick={() => {
+                        clearAll();
+                        setMinDraft('');
+                        setMaxDraft('');
+                      }}
+                      className={`text-xs font-medium underline underline-offset-4 ${
+                        isLightHero
+                          ? 'text-[#666661] hover:text-[#0a0a0a]'
+                          : 'text-[#C8BFB2] hover:text-white'
+                      }`}
+                    >
+                      Clear all
+                    </button>
+                  )}
+                  <button
+                    type="button"
+                    onClick={() => setFiltersOpen(false)}
+                    aria-label="Close filters"
+                    className={`flex h-8 w-8 items-center justify-center rounded-full border text-xs transition ${
+                      isLightHero
+                        ? 'border-[#e3e3de] text-[#0a0a0a] hover:bg-[#0a0a0a] hover:text-white'
+                        : 'border-[#CDA86E]/35 text-[#F2EDE4] hover:bg-[#CDA86E] hover:text-[#0B0A09]'
+                    }`}
+                  >
+                    ✕
+                  </button>
+                </div>
+              </div>
+
+              {/* Scrollable Filter Body */}
+              <div className="flex-1 overflow-y-auto px-5 py-2">
+                <FilterSection
+                  title="House"
+                  activeValue={params.get('brand')}
+                  onReset={() => setFilter('brand', '')}
+                >
+                  <div className="flex flex-wrap gap-1.5">
+                    {brands.map((b) => {
+                      const active = params.get('brand') === b.slug;
+                      return (
+                        <button
+                          key={b._id}
+                          type="button"
+                          onClick={() => setFilter('brand', active ? '' : b.slug)}
+                          className={`rounded-full border px-3.5 py-1.5 text-xs font-medium transition ${
+                            active
+                              ? isLightHero
+                                ? 'border-[#0a0a0a] bg-[#0a0a0a] text-white'
+                                : 'border-[#CDA86E] bg-[#CDA86E] text-[#0B0A09]'
+                              : isLightHero
+                                ? 'border-[#e3dfd7] bg-[#faf9f6] text-[#444440] hover:border-[#0a0a0a] hover:text-[#0a0a0a]'
+                                : 'border-[#CDA86E]/25 bg-[#1E1A16] text-[#E6DFD3] hover:border-[#CDA86E] hover:text-white'
+                          }`}
+                        >
+                          {b.name}
+                        </button>
+                      );
+                    })}
+                  </div>
+                </FilterSection>
+
+                {FILTERS.map((f) => (
+                  <FilterSection
+                    key={f.key}
+                    title={f.label}
+                    activeValue={params.get(f.key)}
+                    onReset={() => setFilter(f.key, '')}
+                  >
+                    <div className="flex flex-wrap gap-1.5">
+                      {f.options.map((o) => {
+                        const rawValue = typeof o === 'string' ? o : o.value;
+                        const value = f.key === 'gender' ? rawValue.toLowerCase() : rawValue;
+                        const label = typeof o === 'string' ? o : o.label;
+                        const active = params.get(f.key) === value;
+                        return (
+                          <button
+                            key={value}
+                            type="button"
+                            onClick={() => setFilter(f.key, active ? '' : value)}
+                            className={`rounded-full border px-3.5 py-1.5 text-xs font-medium transition ${
+                              active
+                                ? isLightHero
+                                  ? 'border-[#0a0a0a] bg-[#0a0a0a] text-white'
+                                  : 'border-[#CDA86E] bg-[#CDA86E] text-[#0B0A09]'
+                                : isLightHero
+                                  ? 'border-[#e3dfd7] bg-[#faf9f6] text-[#444440] hover:border-[#0a0a0a] hover:text-[#0a0a0a]'
+                                  : 'border-[#CDA86E]/25 bg-[#1E1A16] text-[#E6DFD3] hover:border-[#CDA86E] hover:text-white'
+                            }`}
+                          >
+                            {label}
+                          </button>
+                        );
+                      })}
+                    </div>
+                  </FilterSection>
+                ))}
+
+                <FilterSection
+                  title="Price (₹)"
+                  activeValue={currentMin || currentMax}
+                  onReset={() => setPriceRange('', '')}
+                >
+                  <div className="mb-3 grid grid-cols-2 gap-1.5">
+                    {PRICE_PRESETS.map((preset) => {
+                      const active = currentMin === preset.min && currentMax === preset.max;
+                      return (
+                        <button
+                          key={preset.label}
+                          type="button"
+                          onClick={() =>
+                            active ? setPriceRange('', '') : setPriceRange(preset.min, preset.max)
+                          }
+                          className={`rounded-full border px-3 py-1.5 text-xs font-medium transition ${
+                            active
+                              ? isLightHero
+                                ? 'border-[#0a0a0a] bg-[#0a0a0a] text-white'
+                                : 'border-[#CDA86E] bg-[#CDA86E] text-[#0B0A09]'
+                              : isLightHero
+                                ? 'border-[#e3dfd7] bg-[#faf9f6] text-[#444440] hover:border-[#0a0a0a] hover:text-[#0a0a0a]'
+                                : 'border-[#CDA86E]/25 bg-[#1E1A16] text-[#E6DFD3] hover:border-[#CDA86E] hover:text-white'
+                          }`}
+                        >
+                          {preset.label}
+                        </button>
+                      );
+                    })}
+                  </div>
+                  <form
+                    onSubmit={(e) => {
+                      e.preventDefault();
+                      setPriceRange(minDraft.trim(), maxDraft.trim());
+                    }}
+                    className="space-y-3"
+                  >
+                    <div className="grid grid-cols-[1fr_auto_1fr] items-center gap-2">
+                      <input
+                        type="number"
+                        min="0"
+                        placeholder="Min ₹"
+                        aria-label="Minimum price"
+                        className={`w-full rounded-lg border px-3 py-2 text-xs tabular-nums outline-none ${
+                          isLightHero
+                            ? 'border-[#d6d6d0] bg-[#faf9f6] text-[#0a0a0a] focus:border-[#0a0a0a]'
+                            : 'border-[#CDA86E]/30 bg-[#1E1A16] text-[#F2EDE4] focus:border-[#CDA86E]'
+                        }`}
+                        value={minDraft}
+                        onChange={(e) => setMinDraft(e.target.value)}
+                      />
+                      <span className="text-xs text-[#8f8f89]">—</span>
+                      <input
+                        type="number"
+                        min="0"
+                        placeholder="Max ₹"
+                        aria-label="Maximum price"
+                        className={`w-full rounded-lg border px-3 py-2 text-xs tabular-nums outline-none ${
+                          isLightHero
+                            ? 'border-[#d6d6d0] bg-[#faf9f6] text-[#0a0a0a] focus:border-[#0a0a0a]'
+                            : 'border-[#CDA86E]/30 bg-[#1E1A16] text-[#F2EDE4] focus:border-[#CDA86E]'
+                        }`}
+                        value={maxDraft}
+                        onChange={(e) => setMaxDraft(e.target.value)}
+                      />
+                    </div>
+                    <Button type="submit" variant="outline" className="w-full rounded-full py-2.5 text-xs">
+                      Apply Price
+                    </Button>
+                  </form>
+                </FilterSection>
+              </div>
+
+              {/* Panel Footer */}
+              <div
+                className={`border-t px-5 py-3.5 ${
+                  isLightHero ? 'border-[#ece9e2] bg-[#faf9f6]' : 'border-[#CDA86E]/20 bg-[#12100E]'
+                }`}
+              >
+                <Button
+                  type="button"
+                  className="w-full rounded-full py-3 text-xs"
+                  onClick={() => {
+                    setPriceRange(minDraft.trim(), maxDraft.trim());
+                    setFiltersOpen(false);
+                  }}
+                >
+                  Show {data.total} Results
+                </Button>
+              </div>
+            </aside>
+          )}
         </div>
 
         {/* Active Filter Pills Bar */}
@@ -411,190 +652,6 @@ export default function CollectionPage() {
           )}
         </div>
       </div>
-
-      {/* Amazon-Style Slide-Out Filter Drawer (Opens on Click) */}
-      {filtersOpen && (
-        <div
-          className="backdrop-enter fixed inset-0 z-50 bg-black/55 backdrop-blur-[2px]"
-          onClick={() => setFiltersOpen(false)}
-        >
-          <aside
-            className="drawer-enter-left flex h-full w-full max-w-sm flex-col bg-white shadow-2xl"
-            onClick={(e) => e.stopPropagation()}
-          >
-            {/* Drawer Header */}
-            <div className="flex items-center justify-between border-b border-[#ece9e2] px-6 py-4">
-              <div className="flex items-center gap-2.5">
-                <FilterIcon />
-                <span className="text-sm font-semibold tracking-wide text-[#0a0a0a]">Filters</span>
-                {chips.length > 0 && (
-                  <span className="inline-flex h-5 min-w-5 items-center justify-center rounded-full bg-[#c8a97e] px-1.5 text-[10px] font-bold text-[#0a0a0a]">
-                    {chips.length}
-                  </span>
-                )}
-              </div>
-              <div className="flex items-center gap-3">
-                {chips.length > 0 && (
-                  <button
-                    type="button"
-                    onClick={() => {
-                      clearAll();
-                      setMinDraft('');
-                      setMaxDraft('');
-                    }}
-                    className="text-xs font-medium text-[#666661] underline underline-offset-4 hover:text-[#0a0a0a]"
-                  >
-                    Clear all
-                  </button>
-                )}
-                <button
-                  type="button"
-                  onClick={() => setFiltersOpen(false)}
-                  aria-label="Close filters"
-                  className="flex h-8 w-8 items-center justify-center rounded-full border border-[#e3e3de] text-xs text-[#0a0a0a] transition hover:bg-[#0a0a0a] hover:text-white"
-                >
-                  ✕
-                </button>
-              </div>
-            </div>
-
-            {/* Scrollable Filter Body */}
-            <div className="flex-1 overflow-y-auto px-6 py-2">
-              <FilterSection
-                title="House"
-                activeValue={params.get('brand')}
-                onReset={() => setFilter('brand', '')}
-              >
-                <div className="flex flex-wrap gap-1.5">
-                  {brands.map((b) => {
-                    const active = params.get('brand') === b.slug;
-                    return (
-                      <button
-                        key={b._id}
-                        type="button"
-                        onClick={() => setFilter('brand', active ? '' : b.slug)}
-                        className={`rounded-full border px-3.5 py-1.5 text-xs font-medium transition ${
-                          active
-                            ? 'border-[#0a0a0a] bg-[#0a0a0a] text-white'
-                            : 'border-[#e3dfd7] bg-[#faf9f6] text-[#444440] hover:border-[#0a0a0a] hover:text-[#0a0a0a]'
-                        }`}
-                      >
-                        {b.name}
-                      </button>
-                    );
-                  })}
-                </div>
-              </FilterSection>
-
-              {FILTERS.map((f) => (
-                <FilterSection
-                  key={f.key}
-                  title={f.label}
-                  activeValue={params.get(f.key)}
-                  onReset={() => setFilter(f.key, '')}
-                >
-                  <div className="flex flex-wrap gap-1.5">
-                    {f.options.map((o) => {
-                      const rawValue = typeof o === 'string' ? o : o.value;
-                      const value = f.key === 'gender' ? rawValue.toLowerCase() : rawValue;
-                      const label = typeof o === 'string' ? o : o.label;
-                      const active = params.get(f.key) === value;
-                      return (
-                        <button
-                          key={value}
-                          type="button"
-                          onClick={() => setFilter(f.key, active ? '' : value)}
-                          className={`rounded-full border px-3.5 py-1.5 text-xs font-medium transition ${
-                            active
-                              ? 'border-[#0a0a0a] bg-[#0a0a0a] text-white'
-                              : 'border-[#e3dfd7] bg-[#faf9f6] text-[#444440] hover:border-[#0a0a0a] hover:text-[#0a0a0a]'
-                          }`}
-                        >
-                          {label}
-                        </button>
-                      );
-                    })}
-                  </div>
-                </FilterSection>
-              ))}
-
-              <FilterSection
-                title="Price (₹)"
-                activeValue={currentMin || currentMax}
-                onReset={() => setPriceRange('', '')}
-              >
-                <div className="mb-3 grid grid-cols-2 gap-1.5">
-                  {PRICE_PRESETS.map((preset) => {
-                    const active = currentMin === preset.min && currentMax === preset.max;
-                    return (
-                      <button
-                        key={preset.label}
-                        type="button"
-                        onClick={() =>
-                          active ? setPriceRange('', '') : setPriceRange(preset.min, preset.max)
-                        }
-                        className={`rounded-full border px-3 py-1.5 text-xs font-medium transition ${
-                          active
-                            ? 'border-[#0a0a0a] bg-[#0a0a0a] text-white'
-                            : 'border-[#e3dfd7] bg-[#faf9f6] text-[#444440] hover:border-[#0a0a0a] hover:text-[#0a0a0a]'
-                        }`}
-                      >
-                        {preset.label}
-                      </button>
-                    );
-                  })}
-                </div>
-                <form
-                  onSubmit={(e) => {
-                    e.preventDefault();
-                    setPriceRange(minDraft.trim(), maxDraft.trim());
-                  }}
-                  className="space-y-3"
-                >
-                  <div className="grid grid-cols-[1fr_auto_1fr] items-center gap-2">
-                    <input
-                      type="number"
-                      min="0"
-                      placeholder="Min ₹"
-                      aria-label="Minimum price"
-                      className="w-full rounded-lg border border-[#d6d6d0] bg-[#faf9f6] px-3 py-2 text-xs tabular-nums outline-none focus:border-[#0a0a0a]"
-                      value={minDraft}
-                      onChange={(e) => setMinDraft(e.target.value)}
-                    />
-                    <span className="text-xs text-[#8f8f89]">—</span>
-                    <input
-                      type="number"
-                      min="0"
-                      placeholder="Max ₹"
-                      aria-label="Maximum price"
-                      className="w-full rounded-lg border border-[#d6d6d0] bg-[#faf9f6] px-3 py-2 text-xs tabular-nums outline-none focus:border-[#0a0a0a]"
-                      value={maxDraft}
-                      onChange={(e) => setMaxDraft(e.target.value)}
-                    />
-                  </div>
-                  <Button type="submit" variant="outline" className="w-full rounded-full py-2.5 text-xs">
-                    Apply Price
-                  </Button>
-                </form>
-              </FilterSection>
-            </div>
-
-            {/* Sticky Drawer Footer */}
-            <div className="border-t border-[#ece9e2] bg-[#faf9f6] px-6 py-4">
-              <Button
-                type="button"
-                className="w-full rounded-full py-3 text-xs"
-                onClick={() => {
-                  setPriceRange(minDraft.trim(), maxDraft.trim());
-                  setFiltersOpen(false);
-                }}
-              >
-                Show {data.total} Results
-              </Button>
-            </div>
-          </aside>
-        </div>
-      )}
     </div>
   );
 }
