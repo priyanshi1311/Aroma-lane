@@ -5,6 +5,7 @@ import { addToCart } from '../store/cartSlice';
 import { openCart, showToast } from '../store/uiSlice';
 import { inr } from '../lib/api';
 import { resolveCollectionImage, resolveProductImages } from '../lib/media';
+import { useTheme } from '../lib/theme';
 import { BrandDiamond } from './BrandMark';
 
 const ROMAN = ['I', 'II', 'III', 'IV', 'V', 'VI'];
@@ -26,6 +27,8 @@ function getUniqueProducts(pool = [], limit = 6) {
  * Section 01: Compose Your Discovery Flight (3-Vial Interactive Coffret Builder)
  */
 export function DiscoveryFlightSection({ pool = [], giftHref = '/collections/gift-sets' }) {
+  const { theme } = useTheme();
+  const isDark = theme === 'dark';
   const dispatch = useDispatch();
   const scents = useMemo(() => getUniqueProducts(pool, 6), [pool]);
   const [selected, setSelected] = useState(() => scents.slice(0, 2).map((s) => s.id));
@@ -194,8 +197,10 @@ export function DiscoveryFlightSection({ pool = [], giftHref = '/collections/gif
                 onClick={() => toggleScent(p.id)}
                 className={`group flex items-center gap-3 rounded-2xl border p-3 text-left transition-all duration-300 sm:gap-4 sm:p-4 ${
                   active
-                    ? 'border-[#D4AF6A] bg-[#D4AF6A]/20 text-[#F5EFE6] shadow-lg'
-                    : 'border-[#D4AF6A]/25 bg-white text-[#191512] hover:-translate-y-0.5 hover:border-[#D4AF6A]'
+                    ? 'border-[#CDA86E] bg-[#CDA86E]/20 text-[#F2EDE4] shadow-lg'
+                    : isDark
+                      ? 'border-[#CDA86E]/25 bg-[#161310] text-[#F2EDE4] hover:-translate-y-0.5 hover:border-[#CDA86E]'
+                      : 'border-[#9E7A48]/25 bg-white text-[#181512] hover:-translate-y-0.5 hover:border-[#9E7A48]'
                 }`}
               >
                 <div className="h-16 w-14 shrink-0 overflow-hidden rounded-xl bg-[#12100E] sm:h-20 sm:w-16">
@@ -215,7 +220,7 @@ export function DiscoveryFlightSection({ pool = [], giftHref = '/collections/gif
                   <p className="mt-0.5 truncate font-display text-base font-medium sm:text-xl">
                     {p.name}
                   </p>
-                  <p className={`mt-0.5 truncate text-[11px] ${active ? 'text-[#F5EFE6]/65' : 'text-[#666661]'}`}>
+                  <p className={`mt-0.5 truncate text-[11px] ${active || isDark ? 'text-[#B8AFA2]' : 'text-[#5E554B]'}`}>
                     {p.brand?.name || 'AROMA LANE'} · {inr(p.fromPrice)}
                   </p>
                 </div>
@@ -344,6 +349,8 @@ export function NotesArchiveSection({ items = [] }) {
  * Interactive Scent Layering Studio ("Pair a resin anchor with a luminous lift.")
  */
 export function ScentLayeringSection({ pool = [] }) {
+  const { theme } = useTheme();
+  const isDark = theme === 'dark';
   const dispatch = useDispatch();
   const scents = useMemo(() => getUniqueProducts(pool, 6), [pool]);
   const [baseIdx, setBaseIdx] = useState(0);
@@ -432,8 +439,10 @@ export function ScentLayeringSection({ pool = [] }) {
                   onClick={() => setBaseIdx(i)}
                   className={`rounded-xl border p-3 text-left transition ${
                     baseIdx === i
-                      ? 'border-[#D4AF6A] bg-[#D4AF6A]/25 text-[#F5EFE6] shadow-sm'
-                      : 'border-[#D4AF6A]/25 bg-white text-[#191512] hover:border-[#D4AF6A]'
+                      ? 'border-[#CDA86E] bg-[#CDA86E]/25 text-[#F2EDE4] shadow-sm'
+                      : isDark
+                        ? 'border-[#CDA86E]/25 bg-[#161310] text-[#F2EDE4] hover:border-[#CDA86E]'
+                        : 'border-[#9E7A48]/25 bg-white text-[#181512] hover:border-[#9E7A48]'
                   }`}
                 >
                   <span className={`block font-mono text-[9px] ${baseIdx === i ? 'text-[#D4AF6A]' : 'text-[#8C4716]'}`}>
@@ -457,8 +466,10 @@ export function ScentLayeringSection({ pool = [] }) {
                   onClick={() => setTopIdx(i)}
                   className={`rounded-xl border p-3 text-left transition ${
                     topIdx === i
-                      ? 'border-[#D4AF6A] bg-[#D4AF6A] text-[#12100E] shadow-sm'
-                      : 'border-[#D4AF6A]/25 bg-white text-[#191512] hover:border-[#D4AF6A]'
+                      ? 'border-[#CDA86E] bg-[#CDA86E] text-[#0B0A09] shadow-sm'
+                      : isDark
+                        ? 'border-[#CDA86E]/25 bg-[#161310] text-[#F2EDE4] hover:border-[#CDA86E]'
+                        : 'border-[#9E7A48]/25 bg-white text-[#181512] hover:border-[#9E7A48]'
                   }`}
                 >
                   <span className={`block font-mono text-[9px] ${topIdx === i ? 'text-[#12100E]/75' : 'text-[#8C4716]'}`}>

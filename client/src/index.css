@@ -628,8 +628,8 @@ html[data-theme="dark"] body {
   background-image: none;
 }
 
-html[data-theme="dark"] :where(div, section, article, aside, form, blockquote, header, a).bg-white,
-html[data-theme="dark"] :where(div, section, article, aside, form, blockquote, header, a)[class*="bg-white/"] {
+html[data-theme="dark"] :where(div, section, article, aside, form, blockquote, header, a, button).bg-white,
+html[data-theme="dark"] :where(div, section, article, aside, form, blockquote, header, a, button)[class*="bg-white/"] {
   background-color: #161310 !important;
 }
 
