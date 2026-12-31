@@ -345,8 +345,69 @@ export function NotesArchiveSection({ items = [] }) {
   );
 }
 
+const LAYERING_STEPS = [
+  {
+    num: '01',
+    title: 'Choose Your Base',
+    text: 'Start with a warm, rich fragrance like Oud, Amber or Musk.',
+  },
+  {
+    num: '02',
+    title: 'Add a Second Scent',
+    text: 'Complement it with something fresh, floral or sweet.',
+  },
+  {
+    num: '03',
+    title: 'Make It Yours',
+    text: 'Wear them together to discover your unique scent combination.',
+  },
+];
+
+const EXAMPLE_PAIRINGS = [
+  {
+    label: 'Oud + Rose',
+    summary: 'Rich, romantic and sophisticated.',
+    baseKeys: ['oud', 'noir', 'wood', 'amber', 'desert'],
+    topKeys: ['rose', 'petal', 'floral', 'magnolia', 'silk'],
+  },
+  {
+    label: 'Vanilla + Musk',
+    summary: 'Soft, warm and comforting.',
+    baseKeys: ['vanilla', 'cacao', 'gourmand', 'amber', 'saffron'],
+    topKeys: ['musk', 'silk', 'petal', 'white'],
+  },
+  {
+    label: 'Citrus + Wood',
+    summary: 'Fresh, clean and confident.',
+    baseKeys: ['citrus', 'aquatic', 'tide', 'bergamot', 'coastal'],
+    topKeys: ['wood', 'cedar', 'oud', 'desert', 'noir'],
+  },
+  {
+    label: 'Amber + Floral',
+    summary: 'Warm, elegant and inviting.',
+    baseKeys: ['amber', 'saffron', 'transit', 'oriental'],
+    topKeys: ['floral', 'petal', 'rose', 'magnolia', 'silk'],
+  },
+];
+
+function matchProductIdx(scents, keywords, excludeIdx = -1) {
+  let bestIdx = -1;
+  let bestScore = -1;
+  scents.forEach((p, i) => {
+    if (i === excludeIdx) return;
+    const hay = `${p.name || ''} ${p.scentFamily || ''} ${p.shortDescription || ''} ${(p.notes || []).join(' ')}`.toLowerCase();
+    const score = keywords.reduce((s, kw) => s + (hay.includes(kw) ? 1 : 0), 0);
+    if (score > bestScore) {
+      bestScore = score;
+      bestIdx = i;
+    }
+  });
+  if (bestIdx >= 0) return bestIdx;
+  return scents.findIndex((_, i) => i !== excludeIdx);
+}
+
 /**
- * Interactive Scent Layering Studio ("Pair a resin anchor with a luminous lift.")
+ * Interactive Scent Layering Studio ("Two Scents. One Signature.")
  */
 export function ScentLayeringSection({ pool = [] }) {
   const { theme } = useTheme();
@@ -355,6 +416,7 @@ export function ScentLayeringSection({ pool = [] }) {
   const scents = useMemo(() => getUniqueProducts(pool, 6), [pool]);
   const [baseIdx, setBaseIdx] = useState(0);
   const [topIdx, setTopIdx] = useState(1);
+  const [activePreset, setActivePreset] = useState(0);
   const [adding, setAdding] = useState(false);
 
   if (scents.length < 2) return null;
@@ -366,20 +428,22 @@ export function ScentLayeringSection({ pool = [] }) {
   const rawTotal = Number(base.fromPrice || 0) + Number(top.fromPrice || 0);
   const privilegeTotal = Math.round(rawTotal * 0.9);
 
-  const accords = Array.from(
-    new Set(
-      [
-        base.scentFamily,
-        top.scentFamily,
-        base.concentration,
-        top.concentration,
-        ...(base.notes || []),
-        ...(top.notes || []),
-      ].filter(Boolean)
-    )
-  ).slice(0, 6);
+  const selectedPreset = activePreset !== null ? EXAMPLE_PAIRINGS[activePreset] : null;
+  const combinationSmell = selectedPreset
+    ? selectedPreset.summary
+    : `A balanced blend of ${base.scentFamily || 'warm rich notes'} layered with ${top.scentFamily || 'fresh luminous notes'} for a signature everyday trail.`;
 
-  async function addLayeredDuo() {
+  function applyPreset(presetIdx) {
+    const preset = EXAMPLE_PAIRINGS[presetIdx];
+    if (!preset) return;
+    const b = matchProductIdx(scents, preset.baseKeys);
+    const t = matchProductIdx(scents, preset.topKeys, b);
+    setBaseIdx(b >= 0 ? b : 0);
+    setTopIdx(t >= 0 ? t : (b === 0 ? 1 : 0));
+    setActivePreset(presetIdx);
+  }
+
+  async function addBothToBag() {
     if (adding) return;
     setAdding(true);
     try {
@@ -390,9 +454,9 @@ export function ScentLayeringSection({ pool = [] }) {
         await dispatch(addToCart({ productId: top.id, sku: top.defaultSku, qty: 1 })).unwrap();
       }
       dispatch(openCart());
-      dispatch(showToast('Layered Duo added to bag'));
+      dispatch(showToast('Both fragrances added to bag'));
     } catch (err) {
-      dispatch(showToast(err?.message || 'Could not add duo'));
+      dispatch(showToast(err?.message || 'Could not add pairing'));
     } finally {
       setAdding(false);
     }
@@ -401,157 +465,299 @@ export function ScentLayeringSection({ pool = [] }) {
   return (
     <section
       id="layering"
-      className="relative border-y border-[#D4AF6A]/20 bg-[#f7f7f5]/80 py-14 backdrop-blur-md md:py-24"
+      className={`relative border-y py-14 backdrop-blur-md md:py-24 ${
+        isDark
+          ? 'border-[#CDA86E]/20 bg-[#141210]/78 text-[#F2EDE4]'
+          : 'border-[#9E7A48]/20 bg-[#EFE8DC]/78 text-[#181512]'
+      }`}
       data-lux="section"
     >
-      <span
-        aria-hidden="true"
-        className="pointer-events-none absolute right-6 top-6 select-none font-display text-[7rem] italic leading-none text-[#D4AF6A]/[0.07] md:text-[11rem]"
-      >
-        07
-      </span>
-
-      <div className="container-pad relative z-10 grid items-center gap-10 lg:grid-cols-12 lg:gap-12">
-        {/* Left Interactive Pairing Selectors */}
-        <div className="space-y-6 lg:col-span-6">
+      <div className="container-pad relative z-10 grid items-start gap-10 lg:grid-cols-12 lg:gap-12">
+        {/* Left: Copy + 3 Simple Steps + Example Combinations */}
+        <div className="space-y-7 lg:col-span-5">
           <div>
-            <p className="eyebrow-label text-[#8C4716]">
+            <p className={`eyebrow-label ${isDark ? 'text-[#CDA86E]' : 'text-[#9E7A48]'}`}>
               <BrandDiamond className="h-1.5 w-1.5" />
-              <span>Bespoke Duo · Scent Layering Studio</span>
+              <span>THE ART OF LAYERING</span>
             </p>
-            <h2 className="mt-3 font-display text-4xl font-normal leading-[1.06] text-[#0a0a0a] sm:text-5xl">
-              Pair a resin anchor with a <em className="italic text-[#D4AF6A]">luminous</em> lift.
+            <h2 className="mt-3 font-display text-4xl font-normal leading-[1.06] sm:text-5xl">
+              Two Scents. <em className={`italic ${isDark ? 'text-[#CDA86E]' : 'text-[#9E7A48]'}`}>One Signature.</em>
             </h2>
-            <p className="mt-3 max-w-lg text-sm leading-relaxed text-[#666661]">
-              Layer two compositions to build a signature sillage — deep woods at the pulse points, radiant florals or citrus at the collar.
+            <p className={`mt-3 max-w-md text-sm leading-relaxed ${isDark ? 'text-[#B8AFA2]' : 'text-[#5E554B]'}`}>
+              Combine two fragrances to create a scent that&apos;s uniquely yours.
             </p>
           </div>
 
-          <div>
-            <p className="mb-2.5 font-mono text-[10px] font-semibold uppercase tracking-[0.2em] text-[#666661]">
-              01 · Select Base Anchor (2 Sprays on Pulse Points)
-            </p>
-            <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
-              {scents.map((p, i) => (
-                <button
-                  key={p.id}
-                  type="button"
-                  onClick={() => setBaseIdx(i)}
-                  className={`rounded-xl border p-3 text-left transition ${
-                    baseIdx === i
-                      ? 'border-[#CDA86E] bg-[#CDA86E]/25 text-[#F2EDE4] shadow-sm'
-                      : isDark
-                        ? 'border-[#CDA86E]/25 bg-[#161310] text-[#F2EDE4] hover:border-[#CDA86E]'
-                        : 'border-[#9E7A48]/25 bg-white text-[#181512] hover:border-[#9E7A48]'
+          {/* 3 Simple Steps */}
+          <div className="space-y-3">
+            {LAYERING_STEPS.map((step) => (
+              <div
+                key={step.num}
+                className={`flex items-start gap-4 rounded-2xl border p-4 transition ${
+                  isDark
+                    ? 'border-[#CDA86E]/20 bg-[#161310]/85'
+                    : 'border-[#9E7A48]/20 bg-white/85'
+                }`}
+              >
+                <span
+                  className={`shrink-0 font-mono text-xs font-semibold tracking-[0.16em] ${
+                    isDark ? 'text-[#CDA86E]' : 'text-[#9E7A48]'
                   }`}
                 >
-                  <span className={`block font-mono text-[9px] ${baseIdx === i ? 'text-[#D4AF6A]' : 'text-[#8C4716]'}`}>
-                    N° 0{i + 1}
-                  </span>
-                  <span className="mt-0.5 block truncate font-display text-base">{p.name}</span>
-                </button>
-              ))}
-            </div>
+                  {step.num}
+                </span>
+                <div>
+                  <h3 className="font-display text-lg font-medium leading-snug">{step.title}</h3>
+                  <p className={`mt-0.5 text-xs leading-relaxed ${isDark ? 'text-[#B8AFA2]' : 'text-[#5E554B]'}`}>
+                    {step.text}
+                  </p>
+                </div>
+              </div>
+            ))}
           </div>
 
+          {/* Example Combinations */}
           <div>
-            <p className="mb-2.5 font-mono text-[10px] font-semibold uppercase tracking-[0.2em] text-[#666661]">
-              02 · Select Top Lift (1 Mist Over Collar)
+            <p className={`mb-2.5 font-mono text-[10px] font-semibold uppercase tracking-[0.2em] ${isDark ? 'text-[#CDA86E]' : 'text-[#9E7A48]'}`}>
+              Try a Popular Combination
             </p>
-            <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
-              {scents.map((p, i) => (
-                <button
-                  key={p.id}
-                  type="button"
-                  onClick={() => setTopIdx(i)}
-                  className={`rounded-xl border p-3 text-left transition ${
-                    topIdx === i
-                      ? 'border-[#CDA86E] bg-[#CDA86E] text-[#0B0A09] shadow-sm'
-                      : isDark
-                        ? 'border-[#CDA86E]/25 bg-[#161310] text-[#F2EDE4] hover:border-[#CDA86E]'
-                        : 'border-[#9E7A48]/25 bg-white text-[#181512] hover:border-[#9E7A48]'
-                  }`}
-                >
-                  <span className={`block font-mono text-[9px] ${topIdx === i ? 'text-[#12100E]/75' : 'text-[#8C4716]'}`}>
-                    N° 0{i + 1}
-                  </span>
-                  <span className="mt-0.5 block truncate font-display text-base">{p.name}</span>
-                </button>
-              ))}
+            <div className="grid grid-cols-2 gap-2.5">
+              {EXAMPLE_PAIRINGS.map((preset, i) => {
+                const isSelected = activePreset === i;
+                return (
+                  <button
+                    key={preset.label}
+                    type="button"
+                    onClick={() => applyPreset(i)}
+                    className={`rounded-xl border p-3 text-left transition-all duration-200 ${
+                      isSelected
+                        ? isDark
+                          ? 'border-[#CDA86E] bg-[#CDA86E]/20 text-[#F2EDE4] shadow-sm'
+                          : 'border-[#181512] bg-[#181512] text-[#FAF6EF] shadow-sm'
+                        : isDark
+                          ? 'border-[#CDA86E]/20 bg-[#161310]/85 text-[#F2EDE4] hover:border-[#CDA86E]'
+                          : 'border-[#9E7A48]/20 bg-white/90 text-[#181512] hover:border-[#9E7A48]'
+                    }`}
+                  >
+                    <span className="block font-display text-base font-medium">{preset.label}</span>
+                    <span
+                      className={`mt-0.5 block text-[11px] leading-snug ${
+                        isSelected
+                          ? isDark
+                            ? 'text-[#F2EDE4]/80'
+                            : 'text-[#FAF6EF]/80'
+                          : isDark
+                            ? 'text-[#B8AFA2]'
+                            : 'text-[#5E554B]'
+                      }`}
+                    >
+                      {preset.summary}
+                    </span>
+                  </button>
+                );
+              })}
             </div>
           </div>
         </div>
 
-        {/* Right Live Pairing Summary Card */}
-        <div className="lg:col-span-6">
-          <div className="luxe-bevel space-y-6 rounded-3xl border border-[#D4AF6A]/35 bg-white p-7 shadow-sm sm:p-9">
-            <div className="flex items-center justify-between gap-4">
-              <div className="flex items-center -space-x-5">
-                <div className="h-24 w-20 overflow-hidden rounded-2xl border-2 border-[#D4AF6A] bg-[#12100E] shadow-lg">
-                  {baseImg && <img src={baseImg} alt={base.name} className="h-full w-full object-cover" />}
+        {/* Right: Visual [ Base Bottle ] + [ Second Bottle ] = [ Your Signature Scent ] Stage */}
+        <div className="lg:col-span-7">
+          <div
+            className={`luxe-bevel space-y-6 rounded-3xl border p-5 sm:p-8 ${
+              isDark
+                ? 'border-[#CDA86E]/30 bg-[#161310]/90 text-[#F2EDE4]'
+                : 'border-[#9E7A48]/30 bg-white/95 text-[#181512]'
+            }`}
+          >
+            {/* Visual Bottle Equation */}
+            <div className="grid grid-cols-[1fr_auto_1fr] items-center gap-2.5 sm:gap-5">
+              {/* Bottle 1: Base Perfume */}
+              <div className="group space-y-2 text-center">
+                <div
+                  className={`relative aspect-[3/4] overflow-hidden rounded-2xl border ${
+                    isDark ? 'border-[#CDA86E]/35 bg-[#12100E]' : 'border-[#9E7A48]/30 bg-[#FAF6EF]'
+                  }`}
+                >
+                  {baseImg && (
+                    <img
+                      src={baseImg}
+                      alt={base.name}
+                      className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
+                    />
+                  )}
+                  <span
+                    className={`absolute left-2.5 top-2.5 rounded-full px-2.5 py-0.5 font-mono text-[9px] uppercase tracking-[0.14em] backdrop-blur-md ${
+                      isDark ? 'bg-[#0B0A09]/80 text-[#CDA86E]' : 'bg-[#FAF6EF]/90 text-[#181512]'
+                    }`}
+                  >
+                    01 · Base
+                  </span>
                 </div>
-                <div className="h-24 w-20 overflow-hidden rounded-2xl border-2 border-[#191512] bg-[#12100E] shadow-lg">
-                  {topImg && <img src={topImg} alt={top.name} className="h-full w-full object-cover" />}
-                </div>
-              </div>
-              <div className="text-right">
-                <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-[#8C4716]">
-                  Custom Pairing
+                <p className="truncate font-display text-lg sm:text-xl">{base.name}</p>
+                <p className={`font-mono text-xs ${isDark ? 'text-[#CDA86E]' : 'text-[#9E7A48]'}`}>
+                  {inr(base.fromPrice)}
                 </p>
-                <p className="mt-1 font-mono text-xs text-[#666661]">
-                  N° 0{baseIdx + 1} × N° 0{topIdx + 1}
+              </div>
+
+              {/* Subtle Gold Plus Symbol */}
+              <div className="flex flex-col items-center justify-center">
+                <span
+                  aria-hidden="true"
+                  className={`flex h-10 w-10 items-center justify-center rounded-full border font-display text-2xl sm:h-12 sm:w-12 ${
+                    isDark
+                      ? 'border-[#CDA86E]/45 bg-[#CDA86E]/15 text-[#CDA86E]'
+                      : 'border-[#9E7A48]/45 bg-[#9E7A48]/10 text-[#9E7A48]'
+                  }`}
+                >
+                  +
+                </span>
+              </div>
+
+              {/* Bottle 2: Second Perfume */}
+              <div className="group space-y-2 text-center">
+                <div
+                  className={`relative aspect-[3/4] overflow-hidden rounded-2xl border ${
+                    isDark ? 'border-[#CDA86E]/35 bg-[#12100E]' : 'border-[#9E7A48]/30 bg-[#FAF6EF]'
+                  }`}
+                >
+                  {topImg && (
+                    <img
+                      src={topImg}
+                      alt={top.name}
+                      className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
+                    />
+                  )}
+                  <span
+                    className={`absolute left-2.5 top-2.5 rounded-full px-2.5 py-0.5 font-mono text-[9px] uppercase tracking-[0.14em] backdrop-blur-md ${
+                      isDark ? 'bg-[#0B0A09]/80 text-[#CDA86E]' : 'bg-[#FAF6EF]/90 text-[#181512]'
+                    }`}
+                  >
+                    02 · Second
+                  </span>
+                </div>
+                <p className="truncate font-display text-lg sm:text-xl">{top.name}</p>
+                <p className={`font-mono text-xs ${isDark ? 'text-[#CDA86E]' : 'text-[#9E7A48]'}`}>
+                  {inr(top.fromPrice)}
                 </p>
               </div>
             </div>
 
-            <div>
-              <h3 className="font-display text-3xl text-[#0a0a0a] sm:text-4xl">
-                {base.name} <em className="italic text-[#D4AF6A]">×</em> {top.name}
-              </h3>
-              <p className="mt-2 text-sm text-[#666661]">
-                Ritual: Apply two sprays of <strong className="text-[#0a0a0a]">{base.name}</strong> to warm pulse points, then mist <strong className="text-[#0a0a0a]">{top.name}</strong> lightly over the collar.
-              </p>
+            {/* = Your Signature Scent Result Banner */}
+            <div
+              className={`rounded-2xl border p-4 sm:p-5 ${
+                isDark ? 'border-[#CDA86E]/25 bg-[#0B0A09]/70' : 'border-[#9E7A48]/20 bg-[#FAF6EF]'
+              }`}
+            >
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <span className={`font-mono text-[10px] font-semibold uppercase tracking-[0.2em] ${isDark ? 'text-[#CDA86E]' : 'text-[#9E7A48]'}`}>
+                  = Your Signature Scent
+                </span>
+                <span className={`font-mono text-[10px] uppercase tracking-[0.14em] ${isDark ? 'text-[#B8AFA2]' : 'text-[#5E554B]'}`}>
+                  {base.name} + {top.name}
+                </span>
+              </div>
+              <p className="mt-2 font-display text-xl sm:text-2xl">{combinationSmell}</p>
             </div>
 
-            {accords.length > 0 && (
-              <div className="rounded-2xl border border-[#D4AF6A]/25 bg-[#f7f7f5]/70 p-4">
-                <p className="mb-2.5 font-mono text-[10px] uppercase tracking-[0.2em] text-[#666661]">
-                  Merged Accord Spectrum
+            {/* Swap Base or Second Perfume */}
+            <div className="grid gap-4 sm:grid-cols-2">
+              <div>
+                <p className={`mb-2 font-mono text-[10px] uppercase tracking-[0.18em] ${isDark ? 'text-[#B8AFA2]' : 'text-[#5E554B]'}`}>
+                  Swap Base Perfume
                 </p>
-                <div className="flex flex-wrap gap-2">
-                  {accords.map((note) => (
-                    <span
-                      key={note}
-                      className="rounded-full border border-[#D4AF6A]/35 bg-white px-3 py-1 text-xs font-medium text-[#191512]"
+                <div className="flex flex-wrap gap-1.5">
+                  {scents.map((p, i) => (
+                    <button
+                      key={p.id}
+                      type="button"
+                      onClick={() => {
+                        setBaseIdx(i);
+                        setActivePreset(null);
+                      }}
+                      className={`rounded-full border px-3 py-1 text-[11px] transition ${
+                        baseIdx === i
+                          ? isDark
+                            ? 'border-[#CDA86E] bg-[#CDA86E] font-medium text-[#0B0A09]'
+                            : 'border-[#181512] bg-[#181512] font-medium text-[#FAF6EF]'
+                          : isDark
+                            ? 'border-[#CDA86E]/25 text-[#F2EDE4]/80 hover:border-[#CDA86E]'
+                            : 'border-[#9E7A48]/25 text-[#181512] hover:border-[#9E7A48]'
+                      }`}
                     >
-                      {note}
-                    </span>
+                      {p.name}
+                    </button>
                   ))}
                 </div>
               </div>
-            )}
 
-            <div className="flex flex-wrap items-center justify-between gap-4 border-t border-[#D4AF6A]/20 pt-5">
               <div>
-                <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-[#8C4716]">
+                <p className={`mb-2 font-mono text-[10px] uppercase tracking-[0.18em] ${isDark ? 'text-[#B8AFA2]' : 'text-[#5E554B]'}`}>
+                  Swap Second Perfume
+                </p>
+                <div className="flex flex-wrap gap-1.5">
+                  {scents.map((p, i) => (
+                    <button
+                      key={p.id}
+                      type="button"
+                      onClick={() => {
+                        setTopIdx(i);
+                        setActivePreset(null);
+                      }}
+                      className={`rounded-full border px-3 py-1 text-[11px] transition ${
+                        topIdx === i
+                          ? isDark
+                            ? 'border-[#CDA86E] bg-[#CDA86E] font-medium text-[#0B0A09]'
+                            : 'border-[#181512] bg-[#181512] font-medium text-[#FAF6EF]'
+                          : isDark
+                            ? 'border-[#CDA86E]/25 text-[#F2EDE4]/80 hover:border-[#CDA86E]'
+                            : 'border-[#9E7A48]/25 text-[#181512] hover:border-[#9E7A48]'
+                      }`}
+                    >
+                      {p.name}
+                    </button>
+                  ))}
+                </div>
+              </div>
+            </div>
+
+            {/* Price & CTAs */}
+            <div className="flex flex-wrap items-center justify-between gap-4 border-t border-[#CDA86E]/20 pt-5">
+              <div>
+                <p className={`font-mono text-[10px] uppercase tracking-[0.18em] ${isDark ? 'text-[#CDA86E]' : 'text-[#9E7A48]'}`}>
                   Pairing Privilege (10% Off)
                 </p>
                 <div className="mt-1 flex items-baseline gap-2.5">
-                  <span className="font-display text-3xl font-medium text-[#0a0a0a]">
-                    {inr(privilegeTotal)}
+                  <span className="font-display text-3xl font-medium">{inr(privilegeTotal)}</span>
+                  <span className={`text-sm line-through ${isDark ? 'text-[#B8AFA2]/70' : 'text-[#8f8f89]'}`}>
+                    {inr(rawTotal)}
                   </span>
-                  <span className="text-sm text-[#8f8f89] line-through">{inr(rawTotal)}</span>
                 </div>
               </div>
 
-              <button
-                type="button"
-                disabled={adding}
-                onClick={addLayeredDuo}
-                className="btn-ink btn-ink-light rounded-full bg-[#191512] px-7 py-3.5 text-xs font-semibold uppercase tracking-[0.18em] text-[#F5EFE6] transition hover:bg-[#D4AF6A] hover:text-[#12100E] disabled:opacity-40"
-              >
-                {adding ? 'Adding Duo…' : '+ Add Layered Duo'}
-              </button>
+              <div className="flex flex-wrap items-center gap-3">
+                <Link
+                  to="/collections/bestsellers"
+                  className={`rounded-full border px-5 py-3 text-[11px] font-semibold uppercase tracking-[0.16em] transition ${
+                    isDark
+                      ? 'border-[#CDA86E]/40 text-[#F2EDE4] hover:border-[#CDA86E] hover:text-[#CDA86E]'
+                      : 'border-[#9E7A48]/40 text-[#181512] hover:border-[#181512]'
+                  }`}
+                >
+                  Explore Pairings
+                </Link>
+                <button
+                  type="button"
+                  disabled={adding}
+                  onClick={addBothToBag}
+                  className={`rounded-full px-6 py-3 text-[11px] font-semibold uppercase tracking-[0.16em] transition active:scale-[0.98] disabled:opacity-40 ${
+                    isDark
+                      ? 'bg-[#CDA86E] text-[#0B0A09] hover:bg-[#F2EDE4]'
+                      : 'bg-[#181512] text-[#FAF6EF] hover:bg-[#9E7A48]'
+                  }`}
+                >
+                  {adding ? 'Adding Both…' : 'Add Both to Bag'}
+                </button>
+              </div>
             </div>
           </div>
         </div>
