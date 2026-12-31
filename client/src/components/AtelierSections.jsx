@@ -1,4 +1,5 @@
 import { useMemo, useRef, useState } from 'react';
+import { Link } from 'react-router-dom';
 import { useDispatch } from 'react-redux';
 import { addToCart } from '../store/cartSlice';
 import { openCart, showToast } from '../store/uiSlice';
@@ -24,7 +25,7 @@ function getUniqueProducts(pool = [], limit = 6) {
 /**
  * Section 01: Compose Your Discovery Flight (3-Vial Interactive Coffret Builder)
  */
-export function DiscoveryFlightSection({ pool = [] }) {
+export function DiscoveryFlightSection({ pool = [], giftHref = '/collections/gift-sets' }) {
   const dispatch = useDispatch();
   const scents = useMemo(() => getUniqueProducts(pool, 6), [pool]);
   const [selected, setSelected] = useState(() => scents.slice(0, 2).map((s) => s.id));
@@ -170,6 +171,14 @@ export function DiscoveryFlightSection({ pool = [] }) {
                   ? `Pick ${3 - pickedProducts.length} More Scent${3 - pickedProducts.length > 1 ? 's' : ''}`
                   : `Add 3-Vial Flight · ${inr(totalPrice)}`}
             </button>
+
+            <Link
+              to={giftHref}
+              className="mt-3.5 flex items-center justify-center gap-1.5 font-mono text-[10px] uppercase tracking-[0.2em] text-[#8C4716] transition hover:text-[#191512]"
+            >
+              <span>Explore All Gift Boxed Edits</span>
+              <span>→</span>
+            </Link>
           </div>
         </div>
 

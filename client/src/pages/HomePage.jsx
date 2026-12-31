@@ -169,16 +169,6 @@ export default function HomePage() {
         </div>
       </section>
 
-      <DiscoveryFlightSection
-        pool={[
-          ...(data.bestsellers || []),
-          ...(data.featured || []),
-          ...(data.newArrivals || []),
-          ...(data.forHim || []),
-          ...(data.forHer || []),
-        ]}
-      />
-
       {gifts.length > 0 && (
         <section className="container-pad py-12 md:py-24" data-lux="section">
           <SectionHeading
@@ -314,40 +304,16 @@ export default function HomePage() {
         </section>
       )}
 
-      {promo && (
-        <section
-          className="relative min-h-[44vh] overflow-hidden bg-[#0a0a0a] md:min-h-[58vh]"
-          data-lux="promo"
-        >
-          <img
-            src={resolveBannerImage(promo)}
-            alt={promo.title || ''}
-            data-lux="promo-media"
-            className="absolute inset-0 h-full w-full scale-110 object-cover will-change-transform"
-            loading="lazy"
-          />
-          <div className="absolute inset-0 bg-gradient-to-r from-black/85 via-black/60 to-black/25" />
-          <div className="container-pad relative flex min-h-[44vh] items-center py-14 md:min-h-[58vh] md:py-20">
-            <div className="max-w-xl text-white" data-lux="promo-copy">
-              <p className="eyebrow-label text-white/65">
-                <BrandDiamond className="h-1.5 w-1.5" />
-                <span>{promo.eyebrow || 'Limited Edit'}</span>
-              </p>
-              <h2 className="mt-4 font-display text-4xl font-normal leading-[1.04] sm:text-5xl md:text-7xl">
-                {promo.title}
-              </h2>
-              <p className="mt-4 max-w-md text-sm leading-relaxed text-white/75 md:text-base">
-                {promo.subtitle}
-              </p>
-              <Link to={promo.href || '/collections/gift-sets'} className="mt-7 inline-block md:mt-9">
-                <Button variant="secondary" className="px-7 py-3 md:px-9 md:py-3.5">
-                  {promo.ctaLabel || 'Discover'} →
-                </Button>
-              </Link>
-            </div>
-          </div>
-        </section>
-      )}
+      <DiscoveryFlightSection
+        giftHref={promo?.href || '/collections/gift-sets'}
+        pool={[
+          ...(data.bestsellers || []),
+          ...(data.featured || []),
+          ...(data.newArrivals || []),
+          ...(data.forHim || []),
+          ...(data.forHer || []),
+        ]}
+      />
 
       <NotesArchiveSection items={[...notes, ...(data.featuredCollections || [])]} />
 
