@@ -194,7 +194,7 @@ export function DiscoveryFlightSection({ pool = [], giftHref = '/collections/gif
                 onClick={() => toggleScent(p.id)}
                 className={`group flex items-center gap-3 rounded-2xl border p-3 text-left transition-all duration-300 sm:gap-4 sm:p-4 ${
                   active
-                    ? 'border-[#D4AF6A] bg-[#191512] text-[#F5EFE6] shadow-lg'
+                    ? 'border-[#D4AF6A] bg-[#D4AF6A]/20 text-[#F5EFE6] shadow-lg'
                     : 'border-[#D4AF6A]/25 bg-white text-[#191512] hover:-translate-y-0.5 hover:border-[#D4AF6A]'
                 }`}
               >
@@ -432,7 +432,7 @@ export function ScentLayeringSection({ pool = [] }) {
                   onClick={() => setBaseIdx(i)}
                   className={`rounded-xl border p-3 text-left transition ${
                     baseIdx === i
-                      ? 'border-[#191512] bg-[#191512] text-[#F5EFE6] shadow-sm'
+                      ? 'border-[#D4AF6A] bg-[#D4AF6A]/25 text-[#F5EFE6] shadow-sm'
                       : 'border-[#D4AF6A]/25 bg-white text-[#191512] hover:border-[#D4AF6A]'
                   }`}
                 >
