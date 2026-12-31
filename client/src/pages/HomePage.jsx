@@ -14,6 +14,11 @@ import ScrollAtmosphere from '../components/ScrollAtmosphere';
 import Seo from '../components/Seo';
 import { BrandDiamond } from '../components/BrandMark';
 import { Button, SectionHeading, Spinner } from '../components/ui';
+import {
+  DiscoveryFlightSection,
+  NotesArchiveSection,
+  ScentLayeringSection,
+} from '../components/AtelierSections';
 import useLuxuryHomeMotion from '../hooks/useLuxuryHomeMotion';
 
 export default function HomePage() {
@@ -163,6 +168,16 @@ export default function HomePage() {
           ))}
         </div>
       </section>
+
+      <DiscoveryFlightSection
+        pool={[
+          ...(data.bestsellers || []),
+          ...(data.featured || []),
+          ...(data.newArrivals || []),
+          ...(data.forHim || []),
+          ...(data.forHer || []),
+        ]}
+      />
 
       {gifts.length > 0 && (
         <section className="container-pad py-12 md:py-24" data-lux="section">
@@ -333,6 +348,17 @@ export default function HomePage() {
           </div>
         </section>
       )}
+
+      <NotesArchiveSection items={[...notes, ...(data.featuredCollections || [])]} />
+
+      <ScentLayeringSection
+        pool={[
+          ...(data.bestsellers || []),
+          ...(data.featured || []),
+          ...(data.forHim || []),
+          ...(data.forHer || []),
+        ]}
+      />
 
       {notes.length > 0 && (
         <section className="container-pad py-14 md:py-24" data-lux="section">
