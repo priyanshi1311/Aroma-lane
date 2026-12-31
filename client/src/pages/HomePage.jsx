@@ -221,7 +221,7 @@ export default function HomePage() {
       )}
 
       <section
-        className="relative overflow-hidden bg-[#0B0A09] py-14 text-[#F2EDE4] md:py-24"
+        className="relative overflow-hidden bg-[#0B0A09]/55 py-14 text-[#F2EDE4] backdrop-blur-[1.5px] md:py-24"
         data-lux="section"
       >
         <ScrollAtmosphere className="opacity-70" />
@@ -534,7 +534,7 @@ export default function HomePage() {
       )}
 
       {(data.testimonials || []).length > 0 && (
-        <section className="border-t border-[#CDA86E]/20 bg-[#0B0A09] py-16 text-[#F2EDE4] md:py-24" data-lux="section">
+        <section className="border-t border-[#CDA86E]/20 bg-[#0B0A09]/55 py-16 text-[#F2EDE4] backdrop-blur-[1.5px] md:py-24" data-lux="section">
           <div className="container-pad">
             <SectionHeading
               index="09"
