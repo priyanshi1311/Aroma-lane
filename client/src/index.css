@@ -609,40 +609,28 @@ a:focus-visible {
 }
 
 /* ═══════════════════════════════════════════════════════════════════════
-   STOREFRONT EVENING / SOFT SLATE THEME (toggled from Header via data-theme="dark")
-   Admin panel is untouched because StoreLayout unmounts data-theme on exit.
+   STOREFRONT DARK MODE (toggled from Header via data-theme="dark")
+   Clean Obsidian & Brushed Bronze palette matching luxury atelier design.
    ═══════════════════════════════════════════════════════════════════════ */
 html[data-theme="dark"] {
-  --color-background: #12100e;
-  --color-surface: #1b1714;
-  --color-surface-alt: #241e19;
-  --color-text: #f5efe6;
-  --color-muted: #c2b6a6;
-  --color-border: rgba(212, 175, 106, 0.2);
+  --color-background: #0b0a09;
+  --color-surface: #141210;
+  --color-surface-alt: #1a1714;
+  --color-text: #f2ede4;
+  --color-muted: #b8afa2;
+  --color-border: rgba(205, 168, 110, 0.22);
   color-scheme: dark;
 }
 
 html[data-theme="dark"] body {
-  background-color: #12100e;
-  color: #f5efe6;
-  background-image:
-    linear-gradient(to right, rgba(212, 175, 106, 0.03) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(212, 175, 106, 0.03) 1px, transparent 1px);
+  background-color: #0b0a09;
+  color: #f2ede4;
+  background-image: none;
 }
 
-html[data-theme="dark"] :where(div, section, article, aside, form, blockquote, a).bg-white,
-html[data-theme="dark"] :where(div, section, article, aside, form, blockquote, a)[class*="bg-white/"] {
-  background-color: rgba(20, 17, 14, 0.68) !important;
-  backdrop-filter: blur(10px);
-}
-
-html[data-theme="dark"] header .bg-white,
-html[data-theme="dark"] header [class*="bg-white/"],
-html[data-theme="dark"] .drawer-enter,
-html[data-theme="dark"] .drawer-enter-left,
-html[data-theme="dark"] .modal-enter {
-  background-color: rgba(16, 13, 11, 0.92) !important;
-  backdrop-filter: blur(14px);
+html[data-theme="dark"] :where(div, section, article, aside, form, blockquote, header, a).bg-white,
+html[data-theme="dark"] :where(div, section, article, aside, form, blockquote, header, a)[class*="bg-white/"] {
+  background-color: #161310 !important;
 }
 
 html[data-theme="dark"] :where(div, section, article, aside, form, blockquote, a).bg-\[\#f7f7f5\],
@@ -653,15 +641,14 @@ html[data-theme="dark"] :where(div, section, article, aside, form, blockquote, a
 html[data-theme="dark"] :where(div, section, article, aside, form, blockquote, a).bg-\[\#f7f5f0\],
 html[data-theme="dark"] :where(div, section, article, aside, form, blockquote, a).bg-\[\#F7F2EA\],
 html[data-theme="dark"] :where(div, section, article, aside, form, blockquote, a)[class*="bg-\[\#F7F2EA\]/"] {
-  background-color: rgba(18, 15, 12, 0.44) !important;
-  backdrop-filter: blur(6px);
+  background-color: #141210 !important;
 }
 
 html[data-theme="dark"] .text-\[\#0a0a0a\],
 html[data-theme="dark"] .text-\[\#111110\],
 html[data-theme="dark"] .text-\[\#181512\],
 html[data-theme="dark"] .text-\[\#191512\] {
-  color: #f7f1e8 !important;
+  color: #f2ede4 !important;
 }
 
 html[data-theme="dark"] .text-\[\#3a3a36\],
@@ -673,7 +660,7 @@ html[data-theme="dark"] .text-\[\#666661\],
 html[data-theme="dark"] .text-\[\#6e6357\],
 html[data-theme="dark"] .text-\[\#767670\],
 html[data-theme="dark"] .text-\[\#8f8f89\] {
-  color: #ddd4c6 !important;
+  color: #b8afa2 !important;
 }
 
 html[data-theme="dark"] .border-\[\#e3e3de\],

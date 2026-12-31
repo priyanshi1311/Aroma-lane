@@ -20,55 +20,6 @@ import {
 } from '../components/AtelierSections';
 import useLuxuryHomeMotion from '../hooks/useLuxuryHomeMotion';
 
-function SwipeRow({ children, dark = false }) {
-  const rowRef = useRef(null);
-  const pan = (dir) => {
-    if (!rowRef.current) return;
-    const step = Math.max(280, rowRef.current.clientWidth * 0.72);
-    rowRef.current.scrollBy({ left: dir * step, behavior: 'smooth' });
-  };
-
-  return (
-    <div className="relative">
-      <div className="mb-4 flex items-center justify-end gap-2">
-        <span className={`mr-1 font-mono text-[10px] uppercase tracking-[0.22em] ${dark ? 'text-[#D4AF6A]/75' : 'text-[#666661]'}`}>
-          Swipe →
-        </span>
-        <button
-          type="button"
-          onClick={() => pan(-1)}
-          aria-label="Scroll left"
-          className={`flex h-9 w-9 items-center justify-center rounded-full border text-xs transition ${
-            dark
-              ? 'border-[#D4AF6A]/45 bg-[#191512]/80 text-[#F5EFE6] hover:bg-[#D4AF6A] hover:text-[#12100E]'
-              : 'border-[#D4AF6A]/55 bg-white/90 text-[#191512] hover:bg-[#D4AF6A] hover:text-[#12100E]'
-          }`}
-        >
-          ←
-        </button>
-        <button
-          type="button"
-          onClick={() => pan(1)}
-          aria-label="Scroll right"
-          className={`flex h-9 w-9 items-center justify-center rounded-full border text-xs transition ${
-            dark
-              ? 'border-[#D4AF6A]/45 bg-[#191512]/80 text-[#F5EFE6] hover:bg-[#D4AF6A] hover:text-[#12100E]'
-              : 'border-[#D4AF6A]/55 bg-white/90 text-[#191512] hover:bg-[#D4AF6A] hover:text-[#12100E]'
-          }`}
-        >
-          →
-        </button>
-      </div>
-      <div
-        ref={rowRef}
-        className="flex snap-x snap-mandatory gap-4 overflow-x-auto pb-3 scroll-smooth no-scrollbar sm:gap-5"
-      >
-        {children}
-      </div>
-    </div>
-  );
-}
-
 export default function HomePage() {
   const rootRef = useRef(null);
   const quotesRef = useRef(null);
@@ -233,46 +184,44 @@ export default function HomePage() {
               </Link>
             }
           />
-          <SwipeRow>
+          <div className="grid grid-cols-2 gap-4 md:grid-cols-3 md:gap-6" data-lux="stagger">
             {gifts.map((p, idx) => (
               <Link
                 key={p.id}
                 to={`/products/${p.slug}`}
-                className="group w-[47%] min-w-[175px] shrink-0 snap-start overflow-hidden rounded-2xl border border-[#e3e3de] bg-white/92 backdrop-blur-md transition-all duration-500 hover:-translate-y-2 hover:border-[#D4AF6A] hover:shadow-[0_22px_50px_rgba(212,175,106,0.2)] sm:w-[46%] lg:w-[31.8%]"
+                className="luxe-bevel group overflow-hidden rounded-2xl border border-[#D4AF6A]/20 bg-white transition-all duration-300 hover:-translate-y-1 hover:border-[#D4AF6A]/60"
               >
-                <div className="perfume-sheen h-48 overflow-hidden bg-[#f4f4f2] sm:h-56" data-lux="clip">
+                <div className="aspect-[4/3] overflow-hidden bg-[#EFE8DC]" data-lux="clip">
                   <img
                     src={resolveProductImages(p)[0]?.url}
                     alt={p.name}
-                    data-lux="parallax"
-                    data-speed="10"
-                    className="h-[116%] w-full object-cover will-change-transform transition-transform duration-700 group-hover:scale-108"
+                    className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
                     loading="lazy"
                   />
                 </div>
-                <div className="border-t border-[#e3e3de] bg-white/95 p-4">
-                  <div className="flex items-center justify-between text-[9px] uppercase tracking-[0.22em] text-[#666661]">
+                <div className="border-t border-[#D4AF6A]/15 p-4 sm:p-5">
+                  <div className="flex items-center justify-between font-mono text-[10px] uppercase tracking-[0.2em] text-[#9E7A48]">
                     <span>{p.brand?.name}</span>
-                    <span className="font-mono">0{idx + 1}</span>
+                    <span>0{idx + 1}</span>
                   </div>
-                  <p className="mt-1.5 font-display text-xl text-[#0a0a0a] sm:text-2xl">{p.name}</p>
+                  <p className="mt-1.5 font-display text-xl text-[#181512] sm:text-2xl">{p.name}</p>
                   <div className="mt-3 flex items-center justify-between">
-                    <span className="text-sm font-medium tabular-nums text-[#0a0a0a]">
+                    <span className="font-mono text-sm font-medium tabular-nums text-[#181512]">
                       {inr(p.fromPrice)}
                     </span>
-                    <span className="ink-link text-[10px] font-medium uppercase tracking-[0.22em] text-[#0a0a0a]">
+                    <span className="ink-link text-[10px] font-medium uppercase tracking-[0.2em] text-[#9E7A48]">
                       Shop Set →
                     </span>
                   </div>
                 </div>
               </Link>
             ))}
-          </SwipeRow>
+          </div>
         </section>
       )}
 
       <section
-        className="relative overflow-hidden bg-[#12100E]/42 py-14 text-[#F5EFE6] backdrop-blur-[2px] md:py-24"
+        className="relative overflow-hidden bg-[#0B0A09] py-14 text-[#F2EDE4] md:py-24"
         data-lux="section"
       >
         <ScrollAtmosphere className="opacity-70" />
@@ -292,13 +241,11 @@ export default function HomePage() {
               </Link>
             }
           />
-          <SwipeRow dark>
+          <div className="grid grid-cols-2 gap-3.5 sm:gap-5 md:grid-cols-4 md:gap-6" data-lux="stagger">
             {(data.bestsellers || []).map((p) => (
-              <div key={p.id} className="w-[47%] min-w-[175px] shrink-0 snap-start md:w-[23.5%]">
-                <ProductCard product={p} dark />
-              </div>
+              <ProductCard key={p.id} product={p} dark />
             ))}
-          </SwipeRow>
+          </div>
         </div>
       </section>
 
@@ -312,12 +259,12 @@ export default function HomePage() {
               title={copy.edit?.title || 'Shop by mood'}
               subtitle={copy.edit?.subtitle}
             />
-            <SwipeRow>
+            <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 md:grid-cols-3 md:gap-6">
               {styleTiles.map((c, i) => (
               <Link
                 key={c._id}
                 to={`/collections/${c.slug}`}
-                className="perfume-sheen group relative min-h-[260px] w-[76%] min-w-[240px] shrink-0 snap-start overflow-hidden rounded-2xl border border-[#D4AF6A]/25 bg-[#12100E] shadow-lg transition-all duration-500 hover:-translate-y-2 hover:border-[#D4AF6A]/70 sm:min-h-[340px] sm:w-[46%] md:min-h-[400px] md:w-[31.8%]"
+                className="perfume-sheen group relative min-h-[280px] overflow-hidden rounded-2xl border border-[#D4AF6A]/25 bg-[#12100E] shadow-lg transition-all duration-500 hover:-translate-y-1.5 hover:border-[#D4AF6A]/70 sm:min-h-[340px] md:min-h-[400px]"
                 data-lux="clip"
               >
                   {c.image && (
@@ -347,7 +294,7 @@ export default function HomePage() {
                   </div>
                 </Link>
               ))}
-            </SwipeRow>
+            </div>
           </div>
         </section>
       )}
@@ -381,12 +328,12 @@ export default function HomePage() {
             title={copy.notes?.title || 'Shop by scent family'}
             subtitle={copy.notes?.subtitle}
           />
-          <SwipeRow>
+          <div className="grid grid-cols-2 gap-4 md:grid-cols-4 md:gap-5" data-lux="stagger">
             {notes.map((c, idx) => (
               <Link
                 key={c._id}
                 to={`/collections/${c.slug}`}
-                className="perfume-sheen group relative aspect-[5/4] w-[47%] min-w-[180px] shrink-0 snap-start overflow-hidden rounded-2xl border border-[#D4AF6A]/25 bg-[#12100E] shadow-md transition-all duration-500 hover:-translate-y-1.5 hover:border-[#D4AF6A]/75 md:w-[31.8%]"
+                className="perfume-sheen group relative aspect-[5/4] overflow-hidden rounded-2xl border border-[#D4AF6A]/25 bg-[#12100E] shadow-md transition-all duration-500 hover:-translate-y-1.5 hover:border-[#D4AF6A]/75"
                 data-lux="clip"
               >
                 {c.image && (
@@ -411,7 +358,7 @@ export default function HomePage() {
                 </div>
               </Link>
             ))}
-          </SwipeRow>
+          </div>
         </section>
       )}
 
@@ -486,13 +433,11 @@ export default function HomePage() {
             </Link>
           }
         />
-        <SwipeRow>
+        <div className="grid grid-cols-2 gap-3.5 sm:gap-5 md:grid-cols-4 md:gap-6" data-lux="stagger">
           {(data.newArrivals || []).map((p) => (
-            <div key={p.id} className="w-[47%] min-w-[175px] shrink-0 snap-start md:w-[23.5%]">
-              <ProductCard product={p} />
-            </div>
+            <ProductCard key={p.id} product={p} />
           ))}
-        </SwipeRow>
+        </div>
       </section>
 
       <section className="border-t border-[#e3e3de] bg-[#f7f7f5]/50 py-14 backdrop-blur-[2px] md:py-24" data-lux="section">
@@ -512,13 +457,11 @@ export default function HomePage() {
                   </Link>
                 }
               />
-              <SwipeRow>
+              <div className="grid grid-cols-2 gap-3.5 sm:gap-5 md:grid-cols-4 md:gap-6" data-lux="stagger">
                 {data.forHer.map((p) => (
-                  <div key={p.id} className="w-[47%] min-w-[175px] shrink-0 snap-start md:w-[23.5%]">
-                    <ProductCard product={p} />
-                  </div>
+                  <ProductCard key={p.id} product={p} />
                 ))}
-              </SwipeRow>
+              </div>
             </div>
           )}
 
@@ -537,13 +480,11 @@ export default function HomePage() {
                   </Link>
                 }
               />
-              <SwipeRow>
+              <div className="grid grid-cols-2 gap-3.5 sm:gap-5 md:grid-cols-4 md:gap-6" data-lux="stagger">
                 {data.forHim.map((p) => (
-                  <div key={p.id} className="w-[47%] min-w-[175px] shrink-0 snap-start md:w-[23.5%]">
-                    <ProductCard product={p} />
-                  </div>
+                  <ProductCard key={p.id} product={p} />
                 ))}
-              </SwipeRow>
+              </div>
             </div>
           )}
         </div>
@@ -566,12 +507,12 @@ export default function HomePage() {
               </Link>
             }
           />
-          <SwipeRow>
+          <div className="grid grid-cols-2 gap-4 md:grid-cols-5" data-lux="stagger">
             {data.brands.map((b) => (
               <Link
                 key={b._id}
                 to={`/brands/${b.slug}`}
-                className="group w-[47%] min-w-[165px] shrink-0 snap-start overflow-hidden rounded-2xl border border-[#e3e3de] bg-white/92 backdrop-blur-md transition-all duration-500 hover:-translate-y-1.5 hover:border-[#D4AF6A] hover:shadow-[0_18px_40px_rgba(212,175,106,0.18)] md:w-[19%]"
+                className="luxe-bevel group overflow-hidden rounded-2xl border border-[#D4AF6A]/20 bg-white transition-all duration-300 hover:-translate-y-1 hover:border-[#D4AF6A]/60"
               >
                 <div className="perfume-sheen aspect-[4/3] overflow-hidden bg-[#f4f4f2]" data-lux="clip">
                   {b.logo && (
@@ -588,12 +529,12 @@ export default function HomePage() {
                 </div>
               </Link>
             ))}
-          </SwipeRow>
+          </div>
         </section>
       )}
 
       {(data.testimonials || []).length > 0 && (
-        <section className="border-t border-[#D4AF6A]/20 bg-[#12100E]/46 py-16 text-[#F5EFE6] backdrop-blur-[2px] md:py-24" data-lux="section">
+        <section className="border-t border-[#CDA86E]/20 bg-[#0B0A09] py-16 text-[#F2EDE4] md:py-24" data-lux="section">
           <div className="container-pad">
             <SectionHeading
               index="09"
@@ -630,7 +571,7 @@ export default function HomePage() {
               {data.testimonials.map((t, i) => (
                 <blockquote
                   key={i}
-                  className="luxe-bevel flex min-w-[84%] snap-start flex-col justify-between rounded-2xl border border-[#D4AF6A]/30 bg-[#14110E]/70 p-7 backdrop-blur-md transition-all duration-300 hover:border-[#D4AF6A]/75 sm:min-w-[48%] lg:min-w-[32%]"
+                  className="luxe-bevel flex min-w-[84%] snap-start flex-col justify-between rounded-2xl border border-[#CDA86E]/25 bg-[#161310] p-7 transition-all duration-300 hover:border-[#CDA86E]/65 sm:min-w-[48%] lg:min-w-[32%]"
                 >
                   <div>
                     <p className="text-xs tracking-[0.3em] text-[#D4AF6A]">

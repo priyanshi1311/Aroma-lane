@@ -6,7 +6,6 @@ import Footer from '../components/Footer';
 import CartDrawer from '../components/CartDrawer';
 import QuickView from '../components/QuickView';
 import Toast from '../components/Toast';
-import ScrollScrubVideoBackdrop from '../components/ScrollScrubVideoBackdrop';
 import { bootstrapAuth } from '../store/authSlice';
 import { fetchCart } from '../store/cartSlice';
 import { SiteProvider, useSiteContent } from '../lib/siteContent';
@@ -106,10 +105,9 @@ function StoreFrame() {
   return (
     <div
       className={`relative flex min-h-screen flex-col transition-colors duration-300 ${
-        isDark ? 'bg-[#12100E] text-[#F5EFE6]' : 'bg-[#FAF6EF] text-[#191512]'
+        isDark ? 'bg-[#0B0A09] text-[#F2EDE4]' : 'bg-[#FAF6EF] text-[#181512]'
       }`}
     >
-      <ScrollScrubVideoBackdrop isDark={isDark} />
       <BrandIntroCurtain />
       <VelvetRouteTransition pathname={pathname} />
       <Header announcement={site?.announcement || ''} />

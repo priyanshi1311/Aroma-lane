@@ -68,10 +68,10 @@ export default function ProductCard({ product, dark: forceDark = false, compact 
 
   return (
     <article
-      className={`luxe-bevel group flex h-full flex-col overflow-hidden rounded-2xl border backdrop-blur-md transition-all duration-300 hover:-translate-y-1.5 ${
+      className={`luxe-bevel group flex h-full flex-col overflow-hidden rounded-2xl border transition-all duration-300 hover:-translate-y-1 ${
         dark
-          ? 'border-[#CDA86E]/25 bg-[#14110E]/72 text-[#F2EDE4] hover:border-[#CDA86E]/65 hover:bg-[#14110E]/85'
-          : 'border-[#9E7A48]/25 bg-white/80 text-[#181512] hover:border-[#9E7A48]/65 hover:bg-white/95'
+          ? 'border-[#CDA86E]/20 bg-[#161310] text-[#F2EDE4] hover:border-[#CDA86E]/55'
+          : 'border-[#9E7A48]/20 bg-white text-[#181512] hover:border-[#9E7A48]/55'
       }`}
     >
       {/* Full-Bleed Portrait Image Showcase */}
