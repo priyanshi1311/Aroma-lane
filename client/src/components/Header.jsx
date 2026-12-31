@@ -174,7 +174,7 @@ export default function Header({ announcement }) {
               : 'border-[#E4DACB] bg-white/95 backdrop-blur-sm'
           }`}
         >
-          <div className="container-pad hidden h-16 grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-8 md:grid">
+          <div className="container-pad hidden h-16 grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-8 lg:grid">
             <Link to="/" className="group flex items-center gap-3">
               <span className="relative flex h-10 w-10 items-center justify-center overflow-hidden rounded-full border border-[#0a0a0a]/10 transition-transform duration-500 group-hover:scale-105">
                 <img src="/logo.png" alt="AROMA LANE" className="h-full w-full object-contain" />
@@ -284,15 +284,17 @@ export default function Header({ announcement }) {
             </div>
           </div>
 
-          <div className="container-pad flex h-14 items-center justify-between gap-2 md:hidden">
+          <div className="container-pad flex h-14 items-center justify-between gap-2 lg:hidden">
             <button
               type="button"
               aria-label="Open menu"
               onClick={() => dispatch(toggleMobileNav())}
-              className="flex h-9 w-9 flex-col items-start justify-center gap-1.5"
+              className={`flex h-9 w-9 flex-col items-start justify-center gap-1.5 ${
+                isDarkTheme ? 'text-[#F2EDE4]' : 'text-[#181512]'
+              }`}
             >
-              <span className="block h-[1.5px] w-5 bg-[#0a0a0a]" />
-              <span className="block h-[1.5px] w-3.5 bg-[#0a0a0a]" />
+              <span className="block h-[1.5px] w-5 bg-current" />
+              <span className="block h-[1.5px] w-3.5 bg-current" />
             </button>
 
             <Link
@@ -397,11 +399,13 @@ export default function Header({ announcement }) {
 
         {mobileNavOpen && (
           <div
-            className="backdrop-enter fixed inset-0 z-50 bg-black/60 backdrop-blur-[2px] md:hidden"
+            className="backdrop-enter fixed inset-0 z-50 bg-black/70 backdrop-blur-sm lg:hidden"
             onClick={() => dispatch(closeMobileNav())}
           >
             <div
-              className="drawer-enter-left flex h-full w-[85%] max-w-sm flex-col bg-white p-6 shadow-2xl"
+              className={`drawer-enter-left flex h-full w-[85%] max-w-sm flex-col p-6 shadow-2xl ${
+                isDarkTheme ? 'bg-[#12100E] text-[#F2EDE4]' : 'bg-[#FAF6EF] text-[#181512]'
+              }`}
               onClick={(e) => e.stopPropagation()}
             >
               <div className="flex items-center justify-between border-b border-[#e3e3de] pb-5">

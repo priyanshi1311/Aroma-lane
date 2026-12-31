@@ -96,6 +96,7 @@ function FilterSection({ title, activeValue, onReset, defaultOpen = true, childr
 
 export default function CollectionPage() {
   const { slug } = useParams();
+  const { theme } = useTheme();
   const [params, setParams] = useSearchParams();
   const [data, setData] = useState(null);
   const [brands, setBrands] = useState([]);
@@ -181,12 +182,11 @@ export default function CollectionPage() {
     );
   }
 
-  const { theme } = useTheme();
   const heroImage = resolveCollectionImage(data.collection);
   const currentMin = params.get('minPrice') || '';
   const currentMax = params.get('maxPrice') || '';
   const meta = COLLECTION_COPY[slug] || { tag: 'Curated Collection', theme: 'dark' };
-  const isLightHero = theme !== 'dark' && meta.theme === 'light';
+  const isLightHero = theme !== 'dark';
 
   return (
     <div className="bg-transparent pb-24">
@@ -266,11 +266,11 @@ export default function CollectionPage() {
                   className={`shrink-0 rounded-full border px-4 py-1.5 text-xs font-medium tracking-wide transition-all duration-200 ${
                     active
                       ? isLightHero
-                        ? 'border-[#0a0a0a] bg-[#0a0a0a] !text-white shadow-sm'
-                        : 'border-white bg-white !text-[#0a0a0a] shadow-sm'
+                        ? 'border-[#181512] bg-[#181512] !text-[#FAF6EF] shadow-sm'
+                        : 'border-[#CDA86E] bg-[#CDA86E] !text-[#0B0A09] shadow-sm'
                       : isLightHero
-                        ? 'border-[#dcdcd6] bg-white text-[#4b4b46] hover:-translate-y-0.5 hover:border-[#0a0a0a] hover:text-[#0a0a0a]'
-                        : 'border-white/15 bg-white/[0.04] text-white/75 hover:-translate-y-0.5 hover:border-white hover:text-white'
+                        ? 'border-[#dcdcd6] bg-white !text-[#4b4b46] hover:-translate-y-0.5 hover:border-[#181512] hover:!text-[#181512]'
+                        : 'border-[#CDA86E]/25 bg-[#161310]/80 !text-[#F2EDE4]/80 hover:-translate-y-0.5 hover:border-[#CDA86E] hover:!text-white'
                   }`}
                 >
                   {item.label}
@@ -378,8 +378,8 @@ export default function CollectionPage() {
             </EmptyState>
           ) : (
             <div
-              className={`grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-4 ${
-                cols === 4 ? 'lg:grid-cols-5' : 'lg:grid-cols-4'
+              className={`grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 ${
+                cols === 4 ? 'lg:grid-cols-4' : 'lg:grid-cols-3'
               }`}
             >
               {data.products.map((p) => (

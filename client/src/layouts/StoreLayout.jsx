@@ -105,13 +105,12 @@ function StoreFrame() {
 
   return (
     <div
-      className={`relative flex min-h-screen flex-col transition-colors duration-300 ${
-        isDark ? 'bg-[#0B0A09] text-[#F2EDE4]' : 'bg-[#FAF6EF] text-[#181512]'
+      className={`relative flex min-h-screen flex-col bg-transparent transition-colors duration-300 ${
+        isDark ? 'text-[#F2EDE4]' : 'text-[#181512]'
       }`}
     >
       <ScrollScrubVideoBackdrop isDark={isDark} />
       <BrandIntroCurtain />
-      <VelvetRouteTransition pathname={pathname} />
       <Header announcement={site?.announcement || ''} />
       <main key={pathname} className="page-enter relative z-10 flex-1">
         <Outlet />

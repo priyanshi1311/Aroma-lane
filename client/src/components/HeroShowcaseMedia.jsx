@@ -78,7 +78,7 @@ export default function HeroShowcaseMedia({
             key={`img-${animKey}`}
             src={image}
             alt={alt}
-            className={`hero-image-reveal hero-ken h-full w-full object-cover ${
+            className={`hero-ken h-full w-full object-cover ${
               isDark ? 'brightness-[0.9] contrast-[1.06]' : ''
             }`}
             draggable={false}
@@ -107,12 +107,12 @@ export default function HeroShowcaseMedia({
         </div>
 
         <div
-          className={`mt-2.5 flex items-center justify-end gap-4 text-[10px] uppercase tracking-[0.24em] ${
+          className={`mt-2.5 flex items-center justify-end gap-3 pl-24 text-[10px] uppercase tracking-[0.2em] sm:pl-44 ${
             isDark ? 'text-[#D4AF6A]/85' : 'text-[#6E6357]'
           }`}
         >
-          <span>{edition}</span>
-          <span>Authentic & Sealed</span>
+          <span className="truncate">{edition}</span>
+          <span className="hidden sm:inline">Authentic & Sealed</span>
         </div>
       </div>
 
@@ -134,7 +134,7 @@ export default function HeroShowcaseMedia({
             key={`zoom-${animKey}`}
             src={image}
             alt=""
-            className="hero-image-reveal h-full w-full scale-[2.25] object-cover transition-transform duration-700 group-hover:scale-[2.45]"
+            className="h-full w-full scale-[2.25] object-cover transition-transform duration-700 group-hover:scale-[2.45]"
             draggable={false}
           />
           <div

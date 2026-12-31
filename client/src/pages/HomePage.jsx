@@ -221,7 +221,7 @@ export default function HomePage() {
       )}
 
       <section
-        className="relative overflow-hidden bg-[#0B0A09]/55 py-14 text-[#F2EDE4] backdrop-blur-[1.5px] md:py-24"
+        className="relative overflow-hidden bg-[#0B0A09]/36 py-14 text-[#F2EDE4] backdrop-blur-[1px] md:py-24"
         data-lux="section"
       >
         <ScrollAtmosphere className="opacity-70" />
@@ -534,7 +534,7 @@ export default function HomePage() {
       )}
 
       {(data.testimonials || []).length > 0 && (
-        <section className="border-t border-[#CDA86E]/20 bg-[#0B0A09]/55 py-16 text-[#F2EDE4] backdrop-blur-[1.5px] md:py-24" data-lux="section">
+        <section className="border-t border-[#CDA86E]/20 bg-[#0B0A09]/36 py-16 text-[#F2EDE4] backdrop-blur-[1px] md:py-24" data-lux="section">
           <div className="container-pad">
             <SectionHeading
               index="09"
@@ -571,7 +571,7 @@ export default function HomePage() {
               {data.testimonials.map((t, i) => (
                 <blockquote
                   key={i}
-                  className="luxe-bevel flex min-w-[84%] snap-start flex-col justify-between rounded-2xl border border-[#CDA86E]/25 bg-[#161310] p-7 transition-all duration-300 hover:border-[#CDA86E]/65 sm:min-w-[48%] lg:min-w-[32%]"
+                  className="luxe-bevel flex min-w-[84%] snap-start flex-col justify-between rounded-2xl border border-[#CDA86E]/25 bg-[#161310]/48 p-7 backdrop-blur-md transition-all duration-300 hover:border-[#CDA86E]/65 sm:min-w-[48%] lg:min-w-[32%]"
                 >
                   <div>
                     <p className="text-xs tracking-[0.3em] text-[#D4AF6A]">

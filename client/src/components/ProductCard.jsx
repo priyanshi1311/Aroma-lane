@@ -64,14 +64,14 @@ export default function ProductCard({ product, dark: forceDark = false, compact 
   const notesText =
     Array.isArray(product.notes) && product.notes.length
       ? product.notes.slice(0, 3).join(' · ')
-      : product.shortDescription || product.brand?.name || 'Authentic Sealed Composition';
+      : product.shortDescription || product.concentration || 'Authentic Sealed Composition';
 
   return (
     <article
-      className={`luxe-bevel group flex h-full flex-col overflow-hidden rounded-2xl border transition-all duration-300 hover:-translate-y-1 ${
+      className={`luxe-bevel group flex h-full flex-col overflow-hidden rounded-2xl border backdrop-blur-md transition-all duration-300 hover:-translate-y-1 ${
         dark
-          ? 'border-[#CDA86E]/20 bg-[#161310] text-[#F2EDE4] hover:border-[#CDA86E]/55'
-          : 'border-[#9E7A48]/20 bg-white text-[#181512] hover:border-[#9E7A48]/55'
+          ? 'border-[#CDA86E]/25 bg-[#14110E]/74 text-[#F2EDE4] hover:border-[#CDA86E]/65 hover:bg-[#14110E]/86'
+          : 'border-[#9E7A48]/25 bg-white/84 text-[#181512] hover:border-[#9E7A48]/65 hover:bg-white/95'
       }`}
     >
       {/* Full-Bleed Portrait Image Showcase */}
@@ -101,8 +101,8 @@ export default function ProductCard({ product, dark: forceDark = false, compact 
             />
           )}
 
-          {/* Subtle Top-Left Badges */}
-          <div className="pointer-events-none absolute left-3 top-3 z-10 flex flex-wrap gap-1.5">
+          {/* Subtle Top-Left Badges (padded right so never overlaps Quick View icon) */}
+          <div className="pointer-events-none absolute left-2.5 right-12 top-2.5 z-10 flex flex-wrap gap-1.5">
             {product.discountPercent > 0 && (
               <span
                 className={`rounded-full px-2.5 py-0.5 font-mono text-[10px] font-medium tracking-wide backdrop-blur-md ${
@@ -168,8 +168,8 @@ export default function ProductCard({ product, dark: forceDark = false, compact 
           <div className="flex items-baseline justify-between gap-2">
             <Link
               to={`/products/${product.slug}`}
-              className={`line-clamp-1 font-display font-normal leading-tight transition-colors ${
-                compact ? 'text-lg sm:text-xl' : 'text-xl sm:text-[26px]'
+              className={`line-clamp-2 font-display font-normal leading-tight transition-colors ${
+                compact ? 'text-[15px] sm:text-lg' : 'text-lg sm:text-[24px]'
               } ${
                 dark
                   ? 'text-[#F2EDE4] hover:text-[#CDA86E]'

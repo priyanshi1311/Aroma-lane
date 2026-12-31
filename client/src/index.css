@@ -628,9 +628,19 @@ html[data-theme="dark"] body {
   background-image: none;
 }
 
-html[data-theme="dark"] :where(div, section, article, aside, form, blockquote, header, a, button).bg-white,
-html[data-theme="dark"] :where(div, section, article, aside, form, blockquote, header, a, button)[class*="bg-white/"] {
-  background-color: #161310 !important;
+html[data-theme="dark"] :where(div, section, article, aside, form, blockquote, a, button).bg-white,
+html[data-theme="dark"] :where(div, section, article, aside, form, blockquote, a, button)[class*="bg-white/"] {
+  background-color: rgba(18, 15, 12, 0.72) !important;
+  backdrop-filter: blur(10px);
+}
+
+html[data-theme="dark"] header .bg-white,
+html[data-theme="dark"] header [class*="bg-white/"],
+html[data-theme="dark"] .drawer-enter,
+html[data-theme="dark"] .drawer-enter-left,
+html[data-theme="dark"] .modal-enter {
+  background-color: rgba(14, 12, 10, 0.9) !important;
+  backdrop-filter: blur(14px);
 }
 
 html[data-theme="dark"] :where(div, section, article, aside, form, blockquote, a).bg-\[\#f7f7f5\],
@@ -641,13 +651,14 @@ html[data-theme="dark"] :where(div, section, article, aside, form, blockquote, a
 html[data-theme="dark"] :where(div, section, article, aside, form, blockquote, a).bg-\[\#f7f5f0\],
 html[data-theme="dark"] :where(div, section, article, aside, form, blockquote, a).bg-\[\#F7F2EA\],
 html[data-theme="dark"] :where(div, section, article, aside, form, blockquote, a)[class*="bg-\[\#F7F2EA\]/"] {
-  background-color: #141210 !important;
+  background-color: rgba(14, 12, 10, 0.34) !important;
+  backdrop-filter: blur(4px);
 }
 
-html[data-theme="dark"] .text-\[\#0a0a0a\],
-html[data-theme="dark"] .text-\[\#111110\],
-html[data-theme="dark"] .text-\[\#181512\],
-html[data-theme="dark"] .text-\[\#191512\] {
+html[data-theme="dark"] :where(h1, h2, h3, h4, p, span, a, label, div):not(button):not([class*="bg-[#D4AF6A]"]):not([class*="bg-[#CDA86E]"]).text-\[\#0a0a0a\],
+html[data-theme="dark"] :where(h1, h2, h3, h4, p, span, a, label, div):not(button):not([class*="bg-[#D4AF6A]"]):not([class*="bg-[#CDA86E]"]).text-\[\#111110\],
+html[data-theme="dark"] :where(h1, h2, h3, h4, p, span, a, label, div):not(button):not([class*="bg-[#D4AF6A]"]):not([class*="bg-[#CDA86E]"]).text-\[\#181512\],
+html[data-theme="dark"] :where(h1, h2, h3, h4, p, span, a, label, div):not(button):not([class*="bg-[#D4AF6A]"]):not([class*="bg-[#CDA86E]"]).text-\[\#191512\] {
   color: #f2ede4 !important;
 }
 

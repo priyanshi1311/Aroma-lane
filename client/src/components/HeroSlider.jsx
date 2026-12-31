@@ -112,7 +112,7 @@ export default function HeroSlider({ slides = [], homeData = {} }) {
 
       <div className="container-pad relative grid items-center gap-6 py-6 sm:gap-8 sm:py-8 lg:min-h-[calc(100svh-4.5rem)] lg:grid-cols-[1.1fr_0.9fr] lg:gap-12 lg:py-12">
         <div key={`copy-${safeActive}`} className="relative z-10 flex flex-col justify-center">
-          <p className={`eyebrow-label hero-reveal ${isDark ? 'text-[#D4AF6A]' : 'text-[#8C4716]'}`}>
+          <p className={`eyebrow-label ${isDark ? 'text-[#D4AF6A]' : 'text-[#8C4716]'}`}>
             <span className="font-mono tracking-widest">
               {String(safeActive + 1).padStart(2, '0')} / {String(count).padStart(2, '0')}
             </span>
@@ -120,28 +120,21 @@ export default function HeroSlider({ slides = [], homeData = {} }) {
             <span>{current.eyebrow}</span>
           </p>
 
-          <h1
-            className="hero-reveal mt-3 font-display text-[2.1rem] font-normal leading-[1.02] tracking-[-0.01em] sm:mt-5 sm:text-5xl lg:text-[clamp(2.8rem,5.6vw,5.25rem)]"
-            style={{ animationDelay: '90ms' }}
-          >
+          <h1 className="mt-3 font-display text-[2.1rem] font-normal leading-[1.02] tracking-[-0.01em] sm:mt-5 sm:text-5xl lg:text-[clamp(2.8rem,5.6vw,5.25rem)]">
             {current.heading}
           </h1>
 
           {current.description && (
             <p
-              className={`hero-reveal mt-3 max-w-md text-xs leading-relaxed sm:mt-5 sm:text-sm md:text-[15px] ${
-                isDark ? 'text-white/65' : 'text-[#555550]'
+              className={`mt-3 max-w-md text-xs leading-relaxed sm:mt-5 sm:text-sm md:text-[15px] ${
+                isDark ? 'text-[#F2EDE4]/80' : 'text-[#5E554B]'
               }`}
-              style={{ animationDelay: '180ms' }}
             >
               {current.description}
             </p>
           )}
 
-          <div
-            className="hero-reveal mt-5 flex flex-wrap items-center gap-3 sm:mt-8 sm:gap-4"
-            style={{ animationDelay: '260ms' }}
-          >
+          <div className="mt-5 flex flex-wrap items-center gap-3 sm:mt-8 sm:gap-4">
             <Link to={current.href}>
               <Button variant={isDark ? 'secondary' : 'primary'} className="px-8 py-3.5">
                 {current.cta} →
@@ -258,7 +251,7 @@ export default function HeroSlider({ slides = [], homeData = {} }) {
                 key={`img-${safeActive}`}
                 src={current.image}
                 alt={current.heading}
-                className="hero-image-reveal hero-ken h-full w-full object-cover"
+                className="hero-ken h-full w-full object-cover"
                 draggable={false}
               />
               {/* Floating glass pill badge */}
@@ -286,12 +279,12 @@ export default function HeroSlider({ slides = [], homeData = {} }) {
             </div>
 
             <div
-              className={`mt-2.5 flex items-center justify-end gap-4 text-[10px] uppercase tracking-[0.24em] ${
+              className={`mt-2.5 flex items-center justify-end gap-3 pl-24 text-[10px] uppercase tracking-[0.2em] sm:pl-44 ${
                 isDark ? 'text-[#D4AF6A]/85' : 'text-[#6E6357]'
               }`}
             >
               <span>ED. 0{safeActive + 1}</span>
-              <span>Authentic & Sealed</span>
+              <span className="hidden sm:inline">Authentic & Sealed</span>
             </div>
           </div>
 
@@ -314,7 +307,7 @@ export default function HeroSlider({ slides = [], homeData = {} }) {
                 key={`zoom-${safeActive}`}
                 src={current.image}
                 alt=""
-                className="hero-image-reveal h-full w-full scale-[2.25] object-cover transition-transform duration-700 group-hover:scale-[2.45]"
+                className="h-full w-full scale-[2.25] object-cover transition-transform duration-700 group-hover:scale-[2.45]"
                 draggable={false}
               />
               {/* 3D glass bevel sheen */}

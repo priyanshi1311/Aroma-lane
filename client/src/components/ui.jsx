@@ -10,13 +10,13 @@ export function Button({
     'btn-ink inline-flex items-center justify-center gap-2 px-6 py-3 text-[11px] font-medium uppercase tracking-[0.22em] disabled:cursor-not-allowed disabled:opacity-40';
   const styles = {
     primary:
-      'btn-ink-light border border-[#191512] bg-[#191512] text-[#F5EFE6] hover:border-[#D4AF6A] hover:text-[#191512]',
+      'btn-ink-light border border-[#191512] bg-[#191512] !text-[#F5EFE6] hover:border-[#D4AF6A] hover:!text-[#191512]',
     secondary:
-      'btn-ink-dark border border-[#D4AF6A] bg-[#D4AF6A] text-[#191512] hover:border-[#F5EFE6] hover:text-[#F5EFE6]',
+      'btn-ink-dark border border-[#D4AF6A] bg-[#D4AF6A] !text-[#0B0A09] hover:border-[#F5EFE6] hover:!text-[#F5EFE6]',
     outline:
-      'btn-ink-dark border border-[#191512] bg-transparent text-[#191512] hover:text-[#F5EFE6]',
+      'btn-ink-dark border border-[#191512] bg-transparent text-[#191512] hover:!text-[#F5EFE6]',
     'outline-light':
-      'btn-ink-light border border-[#D4AF6A]/65 bg-transparent text-[#F5EFE6] hover:border-[#D4AF6A] hover:text-[#191512]',
+      'btn-ink-light border border-[#D4AF6A]/65 bg-transparent !text-[#F5EFE6] hover:border-[#D4AF6A] hover:!text-[#191512]',
     ghost:
       'border border-transparent bg-transparent text-[#191512] hover:bg-[#191512]/5',
     danger:
