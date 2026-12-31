@@ -14,10 +14,7 @@ import ScrollAtmosphere from '../components/ScrollAtmosphere';
 import Seo from '../components/Seo';
 import { BrandDiamond } from '../components/BrandMark';
 import { Button, SectionHeading, Spinner } from '../components/ui';
-import {
-  DiscoveryFlightSection,
-  ScentLayeringSection,
-} from '../components/AtelierSections';
+import { DiscoveryFlightSection } from '../components/AtelierSections';
 import useLuxuryHomeMotion from '../hooks/useLuxuryHomeMotion';
 
 export default function HomePage() {
@@ -305,15 +302,6 @@ export default function HomePage() {
           ...(data.bestsellers || []),
           ...(data.featured || []),
           ...(data.newArrivals || []),
-          ...(data.forHim || []),
-          ...(data.forHer || []),
-        ]}
-      />
-
-      <ScentLayeringSection
-        pool={[
-          ...(data.bestsellers || []),
-          ...(data.featured || []),
           ...(data.forHim || []),
           ...(data.forHer || []),
         ]}
