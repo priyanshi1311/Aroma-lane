@@ -653,9 +653,12 @@ html[data-theme="dark"] .bg-\[\#F7F2EA\] {
 html[data-theme="dark"] .bg-\[\#f7f7f5\]\/50,
 html[data-theme="dark"] .bg-\[\#f7f7f5\]\/55,
 html[data-theme="dark"] .bg-\[\#f7f7f5\]\/60,
+html[data-theme="dark"] .bg-\[\#f7f7f5\]\/65,
+html[data-theme="dark"] .bg-\[\#f7f7f5\]\/70,
+html[data-theme="dark"] .bg-\[\#f7f7f5\]\/80,
 html[data-theme="dark"] .bg-\[\#F7F2EA\]\/60,
 html[data-theme="dark"] .bg-\[\#F7F2EA\]\/62 {
-  background-color: rgba(18, 16, 14, 0.48) !important;
+  background-color: rgba(18, 16, 14, 0.72) !important;
 }
 
 html[data-theme="dark"] .text-\[\#0a0a0a\],

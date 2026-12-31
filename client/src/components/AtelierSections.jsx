@@ -394,7 +394,7 @@ export function ScentLayeringSection({ pool = [] }) {
   return (
     <section
       id="layering"
-      className="relative border-y border-[#D4AF6A]/20 bg-[#f7f7f5]/65 py-14 backdrop-blur-sm md:py-24"
+      className="relative border-y border-[#D4AF6A]/20 bg-[#f7f7f5]/80 py-14 backdrop-blur-md md:py-24"
       data-lux="section"
     >
       <span
@@ -503,7 +503,7 @@ export function ScentLayeringSection({ pool = [] }) {
             </div>
 
             {accords.length > 0 && (
-              <div className="rounded-2xl border border-[#D4AF6A]/20 bg-[#f7f7f5]/80 p-4">
+              <div className="rounded-2xl border border-[#D4AF6A]/25 bg-[#f7f7f5]/70 p-4">
                 <p className="mb-2.5 font-mono text-[10px] uppercase tracking-[0.2em] text-[#666661]">
                   Merged Accord Spectrum
                 </p>
@@ -511,7 +511,7 @@ export function ScentLayeringSection({ pool = [] }) {
                   {accords.map((note) => (
                     <span
                       key={note}
-                      className="rounded-full border border-[#D4AF6A]/25 bg-white px-3 py-1 text-xs font-medium text-[#191512]"
+                      className="rounded-full border border-[#D4AF6A]/35 bg-white px-3 py-1 text-xs font-medium text-[#191512]"
                     >
                       {note}
                     </span>

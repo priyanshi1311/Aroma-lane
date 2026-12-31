@@ -16,10 +16,58 @@ import { BrandDiamond } from '../components/BrandMark';
 import { Button, SectionHeading, Spinner } from '../components/ui';
 import {
   DiscoveryFlightSection,
-  NotesArchiveSection,
   ScentLayeringSection,
 } from '../components/AtelierSections';
 import useLuxuryHomeMotion from '../hooks/useLuxuryHomeMotion';
+
+function SwipeRow({ children, dark = false }) {
+  const rowRef = useRef(null);
+  const pan = (dir) => {
+    if (!rowRef.current) return;
+    const step = Math.max(280, rowRef.current.clientWidth * 0.72);
+    rowRef.current.scrollBy({ left: dir * step, behavior: 'smooth' });
+  };
+
+  return (
+    <div className="relative">
+      <div className="mb-4 flex items-center justify-end gap-2">
+        <span className={`mr-1 font-mono text-[10px] uppercase tracking-[0.22em] ${dark ? 'text-[#D4AF6A]/75' : 'text-[#666661]'}`}>
+          Swipe →
+        </span>
+        <button
+          type="button"
+          onClick={() => pan(-1)}
+          aria-label="Scroll left"
+          className={`flex h-9 w-9 items-center justify-center rounded-full border text-xs transition ${
+            dark
+              ? 'border-[#D4AF6A]/45 bg-[#191512]/80 text-[#F5EFE6] hover:bg-[#D4AF6A] hover:text-[#12100E]'
+              : 'border-[#D4AF6A]/55 bg-white/90 text-[#191512] hover:bg-[#D4AF6A] hover:text-[#12100E]'
+          }`}
+        >
+          ←
+        </button>
+        <button
+          type="button"
+          onClick={() => pan(1)}
+          aria-label="Scroll right"
+          className={`flex h-9 w-9 items-center justify-center rounded-full border text-xs transition ${
+            dark
+              ? 'border-[#D4AF6A]/45 bg-[#191512]/80 text-[#F5EFE6] hover:bg-[#D4AF6A] hover:text-[#12100E]'
+              : 'border-[#D4AF6A]/55 bg-white/90 text-[#191512] hover:bg-[#D4AF6A] hover:text-[#12100E]'
+          }`}
+        >
+          →
+        </button>
+      </div>
+      <div
+        ref={rowRef}
+        className="flex snap-x snap-mandatory gap-4 overflow-x-auto pb-3 scroll-smooth no-scrollbar sm:gap-5"
+      >
+        {children}
+      </div>
+    </div>
+  );
+}
 
 export default function HomePage() {
   const rootRef = useRef(null);
@@ -185,12 +233,12 @@ export default function HomePage() {
               </Link>
             }
           />
-          <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-3 md:gap-5" data-lux="stagger">
+          <SwipeRow>
             {gifts.map((p, idx) => (
               <Link
                 key={p.id}
                 to={`/products/${p.slug}`}
-                className="group relative overflow-hidden rounded-2xl border border-[#e3e3de] bg-white/92 backdrop-blur-md transition-all duration-500 hover:-translate-y-2 hover:border-[#D4AF6A] hover:shadow-[0_22px_50px_rgba(212,175,106,0.2)]"
+                className="group w-[47%] min-w-[175px] shrink-0 snap-start overflow-hidden rounded-2xl border border-[#e3e3de] bg-white/92 backdrop-blur-md transition-all duration-500 hover:-translate-y-2 hover:border-[#D4AF6A] hover:shadow-[0_22px_50px_rgba(212,175,106,0.2)] sm:w-[46%] lg:w-[31.8%]"
               >
                 <div className="perfume-sheen h-48 overflow-hidden bg-[#f4f4f2] sm:h-56" data-lux="clip">
                   <img
@@ -219,7 +267,7 @@ export default function HomePage() {
                 </div>
               </Link>
             ))}
-          </div>
+          </SwipeRow>
         </section>
       )}
 
@@ -244,11 +292,13 @@ export default function HomePage() {
               </Link>
             }
           />
-          <div className="grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-4 md:gap-6" data-lux="stagger">
+          <SwipeRow dark>
             {(data.bestsellers || []).map((p) => (
-              <ProductCard key={p.id} product={p} dark />
+              <div key={p.id} className="w-[47%] min-w-[175px] shrink-0 snap-start md:w-[23.5%]">
+                <ProductCard product={p} dark />
+              </div>
             ))}
-          </div>
+          </SwipeRow>
         </div>
       </section>
 
@@ -262,14 +312,12 @@ export default function HomePage() {
               title={copy.edit?.title || 'Shop by mood'}
               subtitle={copy.edit?.subtitle}
             />
-            <div className="grid gap-4 sm:gap-6 md:grid-cols-3 md:pb-10" data-lux="stagger">
+            <SwipeRow>
               {styleTiles.map((c, i) => (
               <Link
                 key={c._id}
                 to={`/collections/${c.slug}`}
-                className={`perfume-sheen group relative min-h-[260px] overflow-hidden rounded-2xl border border-[#D4AF6A]/25 bg-[#12100E] shadow-lg transition-all duration-500 hover:-translate-y-2 hover:border-[#D4AF6A]/70 sm:min-h-[340px] md:min-h-[420px] ${
-                  i === 1 ? 'md:translate-y-10' : ''
-                }`}
+                className="perfume-sheen group relative min-h-[260px] w-[76%] min-w-[240px] shrink-0 snap-start overflow-hidden rounded-2xl border border-[#D4AF6A]/25 bg-[#12100E] shadow-lg transition-all duration-500 hover:-translate-y-2 hover:border-[#D4AF6A]/70 sm:min-h-[340px] sm:w-[46%] md:min-h-[400px] md:w-[31.8%]"
                 data-lux="clip"
               >
                   {c.image && (
@@ -299,7 +347,7 @@ export default function HomePage() {
                   </div>
                 </Link>
               ))}
-            </div>
+            </SwipeRow>
           </div>
         </section>
       )}
@@ -314,8 +362,6 @@ export default function HomePage() {
           ...(data.forHer || []),
         ]}
       />
-
-      <NotesArchiveSection items={[...notes, ...(data.featuredCollections || [])]} />
 
       <ScentLayeringSection
         pool={[
@@ -335,12 +381,12 @@ export default function HomePage() {
             title={copy.notes?.title || 'Shop by scent family'}
             subtitle={copy.notes?.subtitle}
           />
-          <div className="grid grid-cols-2 gap-4 md:grid-cols-3 md:gap-5" data-lux="stagger">
+          <SwipeRow>
             {notes.map((c, idx) => (
               <Link
                 key={c._id}
                 to={`/collections/${c.slug}`}
-                className="perfume-sheen group relative aspect-[5/4] overflow-hidden rounded-2xl border border-[#D4AF6A]/25 bg-[#12100E] shadow-md transition-all duration-500 hover:-translate-y-1.5 hover:border-[#D4AF6A]/75"
+                className="perfume-sheen group relative aspect-[5/4] w-[47%] min-w-[180px] shrink-0 snap-start overflow-hidden rounded-2xl border border-[#D4AF6A]/25 bg-[#12100E] shadow-md transition-all duration-500 hover:-translate-y-1.5 hover:border-[#D4AF6A]/75 md:w-[31.8%]"
                 data-lux="clip"
               >
                 {c.image && (
@@ -365,7 +411,7 @@ export default function HomePage() {
                 </div>
               </Link>
             ))}
-          </div>
+          </SwipeRow>
         </section>
       )}
 
@@ -440,11 +486,13 @@ export default function HomePage() {
             </Link>
           }
         />
-        <div className="grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-4 md:gap-6" data-lux="stagger">
+        <SwipeRow>
           {(data.newArrivals || []).map((p) => (
-            <ProductCard key={p.id} product={p} />
+            <div key={p.id} className="w-[47%] min-w-[175px] shrink-0 snap-start md:w-[23.5%]">
+              <ProductCard product={p} />
+            </div>
           ))}
-        </div>
+        </SwipeRow>
       </section>
 
       <section className="border-t border-[#e3e3de] bg-[#f7f7f5]/50 py-14 backdrop-blur-[2px] md:py-24" data-lux="section">
@@ -464,11 +512,13 @@ export default function HomePage() {
                   </Link>
                 }
               />
-              <div className="grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-4 md:gap-6" data-lux="stagger">
+              <SwipeRow>
                 {data.forHer.map((p) => (
-                  <ProductCard key={p.id} product={p} />
+                  <div key={p.id} className="w-[47%] min-w-[175px] shrink-0 snap-start md:w-[23.5%]">
+                    <ProductCard product={p} />
+                  </div>
                 ))}
-              </div>
+              </SwipeRow>
             </div>
           )}
 
@@ -487,11 +537,13 @@ export default function HomePage() {
                   </Link>
                 }
               />
-              <div className="grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-4 md:gap-6" data-lux="stagger">
+              <SwipeRow>
                 {data.forHim.map((p) => (
-                  <ProductCard key={p.id} product={p} />
+                  <div key={p.id} className="w-[47%] min-w-[175px] shrink-0 snap-start md:w-[23.5%]">
+                    <ProductCard product={p} />
+                  </div>
                 ))}
-              </div>
+              </SwipeRow>
             </div>
           )}
         </div>
@@ -514,12 +566,12 @@ export default function HomePage() {
               </Link>
             }
           />
-          <div className="grid grid-cols-2 gap-4 md:grid-cols-5" data-lux="stagger">
+          <SwipeRow>
             {data.brands.map((b) => (
               <Link
                 key={b._id}
                 to={`/brands/${b.slug}`}
-                className="group overflow-hidden rounded-2xl border border-[#e3e3de] bg-white/92 backdrop-blur-md transition-all duration-500 hover:-translate-y-1.5 hover:border-[#D4AF6A] hover:shadow-[0_18px_40px_rgba(212,175,106,0.18)]"
+                className="group w-[47%] min-w-[165px] shrink-0 snap-start overflow-hidden rounded-2xl border border-[#e3e3de] bg-white/92 backdrop-blur-md transition-all duration-500 hover:-translate-y-1.5 hover:border-[#D4AF6A] hover:shadow-[0_18px_40px_rgba(212,175,106,0.18)] md:w-[19%]"
               >
                 <div className="perfume-sheen aspect-[4/3] overflow-hidden bg-[#f4f4f2]" data-lux="clip">
                   {b.logo && (
@@ -536,7 +588,7 @@ export default function HomePage() {
                 </div>
               </Link>
             ))}
-          </div>
+          </SwipeRow>
         </section>
       )}
 
