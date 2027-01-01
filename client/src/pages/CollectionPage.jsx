@@ -213,13 +213,21 @@ export default function CollectionPage() {
 
       {/* Full-Viewport Category Hero */}
       <section
-        className={`relative flex flex-col justify-between overflow-hidden border-b backdrop-blur-[2px] transition-colors duration-500 lg:min-h-[calc(100svh-4rem)] ${
+        className={`relative flex flex-col justify-between overflow-hidden border-b transition-colors duration-200 lg:min-h-[calc(100svh-4rem)] ${
           isLightHero
-            ? 'border-[#E4DACB] bg-[#F7F2EA]/78 text-[#191512]'
-            : 'border-[#D4AF6A]/20 bg-[#12100E]/68 text-[#F5EFE6]'
+            ? 'border-[#E4DACB] bg-[#FAF7F2]/60 text-[#171310]'
+            : 'border-[#E0BC80]/20 bg-[#0E0C0A]/55 text-[#FFF9F0]'
         }`}
       >
-        <div className="container-pad flex flex-1 items-center py-6 sm:py-10 lg:py-14">
+        <div
+          aria-hidden="true"
+          className={`pointer-events-none absolute inset-0 ${
+            isLightHero
+              ? 'bg-gradient-to-r from-[#FAF7F2]/92 via-[#FAF7F2]/68 to-transparent'
+              : 'bg-gradient-to-r from-[#0E0C0A]/88 via-[#0E0C0A]/58 to-transparent'
+          }`}
+        />
+        <div className="container-pad relative z-10 flex flex-1 items-center py-6 sm:py-10 lg:py-14">
           <div className="grid w-full items-center gap-6 sm:gap-8 lg:grid-cols-[1.15fr_0.85fr] lg:gap-12">
           <div className="fade-up">
             <p className={`eyebrow-label ${isLightHero ? 'text-[#3D3731]' : 'text-white/80'}`}>
@@ -230,7 +238,7 @@ export default function CollectionPage() {
             <p className={`mt-4 text-[10px] font-medium uppercase tracking-[0.26em] ${isLightHero ? 'text-[#7A541F]' : 'text-[#E5C380]'}`}>
               {meta.tag}
             </p>
-            <h1 className="mt-2 font-display text-5xl font-normal leading-[1.02] md:text-7xl">
+            <h1 className={`mt-2 font-display text-5xl font-normal leading-[1.02] md:text-7xl ${isLightHero ? 'text-[#171310]' : 'text-[#FFF9F0]'}`}>
               {data.collection.name}
             </h1>
             {data.collection.description && (

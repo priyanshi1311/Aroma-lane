@@ -321,8 +321,10 @@ export default function Header({ announcement }) {
                 <IconSearch />
               </button>
               <button
-                type="button"
-                aria-label="Bag"
+               type="button"
+               aria-label="Bag"
+
+    
                 onClick={() => dispatch(openCart())}
                 className="relative"
               >

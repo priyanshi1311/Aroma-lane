@@ -22,7 +22,7 @@ app.use(helmet({ crossOriginResourcePolicy: { policy: 'cross-origin' } }));
 app.use(
   cors({
     origin(origin, callback) {
-      if (        
+      if (                                 
         !origin ||
         env.clientUrls.includes(origin) ||
         /^https:\/\/[a-z0-9-]+\.vercel\.app$/i.test(origin) ||
@@ -35,7 +35,16 @@ app.use(
     exposedHeaders: ['x-cart-token'],
   })
 );
-app.use(express.json({ limit: '2mb' }));
+app.use(
+  express.json({
+    limit: '2mb',
+    verify(req, _res, buf) {
+      if (req.originalUrl?.includes('/payments/razorpay/webhook')) {
+        req.rawBody = buf.toString('utf8');
+      }
+    },
+  })
+);
 app.use(morgan('dev'));
 app.use(
   rateLimit({

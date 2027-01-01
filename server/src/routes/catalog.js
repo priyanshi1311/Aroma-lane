@@ -171,10 +171,17 @@ router.get('/faqs', asyncHandler(async (_req, res) => {
 }));
 
 router.post('/contact', asyncHandler(async (req, res) => {
-  if (!req.body.name || !req.body.email || !req.body.message) {
+  const { name, email, phone, subject, message } = req.body || {};
+  if (!name || !email || !message) {
     throw new AppError('Name, email and message are required');
   }
-  await Contact.create(req.body);
+  await Contact.create({
+    name: String(name).trim(),
+    email: String(email).trim(),
+    phone: phone ? String(phone).trim() : '',
+    subject: subject ? String(subject).trim() : '',
+    message: String(message).trim(),
+  });
   res.status(201).json({ ok: true });
 }));
 

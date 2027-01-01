@@ -74,7 +74,11 @@ export function DiscoveryFlightSection({ pool = [], giftHref = '/collections/gif
   return (
     <section
       id="flight"
-      className="relative border-b border-[#D4AF6A]/20 bg-[#f7f7f5]/65 py-14 backdrop-blur-sm md:py-24"
+      className={`relative border-b py-14 backdrop-blur-sm md:py-24 ${
+        isDark
+          ? 'border-[#E0BC80]/25 bg-[#0E0C0A]/90 text-[#F5EFE6]'
+          : 'border-[#886126]/20 bg-[#FAF7F2]/92 text-[#211B16]'
+      }`}
       data-lux="section"
     >
       <span
@@ -124,11 +128,11 @@ export function DiscoveryFlightSection({ pool = [], giftHref = '/collections/gif
                       key={slotIdx}
                       className={`flex aspect-[3/4] flex-col items-center justify-center rounded-2xl border border-dashed p-2 text-center ${
                         isDark
-                          ? 'border-[#CDA86E]/45 bg-[#1B1713]'
-                          : 'border-[#9E7A48]/50 bg-[#F5F1EA]'
+                          ? 'border-[#E0BC80]/60 bg-[#1A1612]'
+                          : 'border-[#886126]/55 bg-[#F2EBE0]'
                       }`}
                     >
-                      <span className={`font-mono text-[10px] tracking-[0.18em] ${isDark ? 'text-[#E5C380]' : 'text-[#6E4918]'}`}>
+                      <span className={`font-mono text-[11px] font-medium tracking-[0.16em] ${isDark ? 'text-[#E0BC80]' : 'text-[#886126]'}`}>
                         VIAL 0{slotIdx + 1}
                       </span>
                     </div>
@@ -146,20 +150,20 @@ export function DiscoveryFlightSection({ pool = [], giftHref = '/collections/gif
                         className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
                       />
                     )}
-                    <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#12100E] via-[#12100E]/45 to-transparent" />
+                    <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/88 via-black/40 to-transparent" />
                     <button
                       type="button"
                       onClick={() => toggleScent(p.id)}
                       aria-label={`Remove ${p.name}`}
-                      className="absolute right-1.5 top-1.5 flex h-6 w-6 items-center justify-center rounded-full bg-[#12100E]/80 text-xs text-white transition hover:bg-[#D4AF6A] hover:text-[#12100E]"
+                      className="absolute right-1.5 top-1.5 flex h-6 w-6 items-center justify-center rounded-full bg-[#0E0C0A]/85 text-xs text-[#FFF9F0] transition hover:bg-[#E0BC80] hover:text-[#171310]"
                     >
                       ×
                     </button>
-                    <div className="absolute inset-x-2 bottom-2 text-white">
-                      <p className="font-mono text-[9px] text-[#D4AF6A]">
+                    <div className="absolute inset-x-2 bottom-2 text-[#FFF9F0]">
+                      <p className="font-mono text-[10px] font-semibold text-[#E0BC80]">
                         N° 0{scents.findIndex((s) => s.id === p.id) + 1}
                       </p>
-                      <p className="truncate font-display text-sm leading-tight">{p.name}</p>
+                      <p className="truncate font-display text-sm font-medium leading-tight">{p.name}</p>
                     </div>
                   </div>
                 );
@@ -253,10 +257,12 @@ export function DiscoveryFlightSection({ pool = [], giftHref = '/collections/gif
                   </p>
                 </div>
                 <span
-                  className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-full border text-xs transition ${
+                  className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-full border-2 text-xs font-bold transition ${
                     active
-                      ? 'border-[#D4AF6A] bg-[#D4AF6A] text-[#12100E]'
-                      : 'border-[#D4AF6A]/45 text-transparent'
+                      ? 'border-[#E0BC80] bg-[#E0BC80] text-[#171310]'
+                      : isDark
+                        ? 'border-[#E0BC80]/60 text-transparent'
+                        : 'border-[#886126]/55 text-transparent'
                   }`}
                 >
                   ✓

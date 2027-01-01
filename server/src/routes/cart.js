@@ -7,6 +7,7 @@ import {
   getOrCreateCart,
   mergeCarts,
   priceCart,
+  updateItemQty,
 } from '../services/cartService.js';
 import { asyncHandler, AppError } from '../utils/asyncHandler.js';
 
@@ -35,19 +36,13 @@ router.post('/items', asyncHandler(async (req, res) => {
 
 router.patch('/items/:sku', asyncHandler(async (req, res) => {
   const cart = await getOrCreateCart(req);
-  const item = cart.items.find((i) => i.sku === req.params.sku);
-  if (!item) throw new AppError('Item not found', 404);
-  const qty = Number(req.body.qty);
-  if (qty <= 0) cart.items = cart.items.filter((i) => i.sku !== req.params.sku);
-  else item.qty = qty;
-  await cart.save();
+  await updateItemQty(cart, req.params.sku, req.body.qty);
   res.json(await priceCart(cart, req.user));
 }));
 
 router.delete('/items/:sku', asyncHandler(async (req, res) => {
   const cart = await getOrCreateCart(req);
-  cart.items = cart.items.filter((i) => i.sku !== req.params.sku);
-  await cart.save();
+  await updateItemQty(cart, req.params.sku, 0);
   res.json(await priceCart(cart, req.user));
 }));
 

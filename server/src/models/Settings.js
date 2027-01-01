@@ -11,6 +11,7 @@ const settingsSchema = new mongoose.Schema(
     shippingFlat: { type: Number, default: 99 },
     freeShippingThreshold: { type: Number, default: 999 },
     taxRate: { type: Number, default: 0.18 },
+    taxInclusive: { type: Boolean, default: true },
     codEnabled: { type: Boolean, default: true },
     codAdvance: { type: Number, default: 250 },
     sampleThreshold: { type: Number, default: 2000 },

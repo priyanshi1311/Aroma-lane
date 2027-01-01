@@ -20,6 +20,7 @@ import { registerUser } from '../services/authService.js';
 import { slugify } from '../utils/slugify.js';
 import { asyncHandler, AppError } from '../utils/asyncHandler.js';
 import { ROLES } from '../utils/permissions.js';
+import { cancelOrder } from '../services/orderService.js';
 
 const router = Router();
 router.use(requireAuth, requireStaff);
@@ -143,8 +144,18 @@ router.get('/orders', requirePermission('orders_read'), asyncHandler(async (req,
 }));
 
 router.patch('/orders/:id', requirePermission('orders'), asyncHandler(async (req, res) => {
-  const order = await Order.findById(req.params.id);
-  if (!order) throw new AppError('Not found', 404);
+  const existing = await Order.findById(req.params.id);
+  if (!existing) throw new AppError('Not found', 404);
+
+  if (req.body.status === 'cancelled' && existing.status !== 'cancelled') {
+    const cancelled = await cancelOrder(existing._id, {
+      note: req.body.note || 'Cancelled by admin',
+      adminId: req.user._id,
+    });
+    return res.json({ order: cancelled });
+  }
+
+  const order = existing;
   if (req.body.status) {
     order.status = req.body.status;
     order.timeline.push({ status: req.body.status, note: req.body.note || '', at: new Date() });
@@ -153,7 +164,7 @@ router.patch('/orders/:id', requirePermission('orders'), asyncHandler(async (req
   if (req.body.carrier !== undefined) order.carrier = req.body.carrier;
   if (req.body.notes !== undefined) order.notes = req.body.notes;
   if (req.body.refund) {
-    order.refund = { ...order.refund.toObject?.() || order.refund, ...req.body.refund };
+    order.refund = { ...(order.refund.toObject?.() || order.refund), ...req.body.refund };
   }
   await order.save();
   res.json({ order });

@@ -139,9 +139,9 @@ export default function HeroShowcaseMedia({
           />
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute inset-0 bg-gradient-to-br from-white/25 via-transparent to-black/65"
+            className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent"
           />
-          <span className="absolute bottom-2.5 left-3 right-3 flex items-center justify-between text-[10px] font-semibold uppercase tracking-[0.2em] text-[#F5EFE6] drop-shadow">
+          <span className="absolute bottom-2 left-2 right-2 flex items-center justify-between rounded-full border border-[#E0BC80]/45 bg-[#0E0C0A]/85 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.14em] text-[#FFF9F0] shadow-md backdrop-blur-sm">
             <span>Detail 3D</span>
             <span>↗</span>
           </span>

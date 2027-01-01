@@ -46,8 +46,8 @@ export default function ScrollScrubVideoBackdrop({ isDark = false }) {
       />
       {/* Balanced readability veil so text stays sharp while video remains clearly visible */}
       <div
-        className={`absolute inset-0 transition-colors duration-300 ${
-          isDark ? 'bg-[#0B0A09]/52' : 'bg-[#FAF6EF]/68'
+        className={`absolute inset-0 transition-colors duration-200 ${
+          isDark ? 'bg-[#0E0C0A]/58' : 'bg-[#FAF7F2]/72'
         }`}
       />
     </div>

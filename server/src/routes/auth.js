@@ -1,4 +1,5 @@
 import { Router } from 'express';
+import rateLimit from 'express-rate-limit';
 import { z } from 'zod';
 import { requireAuth } from '../middleware/auth.js';
 import { validate } from '../middleware/validate.js';
@@ -14,8 +15,17 @@ import { asyncHandler, AppError } from '../utils/asyncHandler.js';
 
 const router = Router();
 
+const authLimiter = rateLimit({
+  windowMs: 15 * 60 * 1000,
+  max: 30,
+  standardHeaders: true,
+  legacyHeaders: false,
+  message: { error: 'Too many authentication attempts, please try again later.' },
+});
+
 router.post(
   '/register',
+  authLimiter,
   validate(
     z.object({
       body: z.object({
@@ -34,6 +44,7 @@ router.post(
 
 router.post(
   '/login',
+  authLimiter,
   validate(
     z.object({
       body: z.object({
@@ -81,7 +92,13 @@ router.post('/addresses', requireAuth, asyncHandler(async (req, res) => {
 router.patch('/addresses/:id', requireAuth, asyncHandler(async (req, res) => {
   const addr = req.user.addresses.id(req.params.id);
   if (!addr) throw new AppError('Address not found', 404);
-  Object.assign(addr, req.body);
+  const allowed = ['label', 'name', 'phone', 'line1', 'line2', 'city', 'state', 'pincode', 'isDefault'];
+  for (const key of allowed) {
+    if (req.body[key] !== undefined) addr[key] = req.body[key];
+  }
+  if (addr.pincode && !/^\d{6}$/.test(String(addr.pincode))) {
+    throw new AppError('Valid 6-digit pincode required');
+  }
   if (req.body.isDefault) {
     req.user.addresses.forEach((x) => {
       if (x._id.toString() !== addr._id.toString()) x.isDefault = false;

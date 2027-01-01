@@ -28,6 +28,7 @@ export const env = {
   jwtRefreshExpires: process.env.JWT_REFRESH_EXPIRES || '14d',
   razorpayKeyId: process.env.RAZORPAY_KEY_ID || '',
   razorpayKeySecret: process.env.RAZORPAY_KEY_SECRET || '',
+  razorpayWebhookSecret: process.env.RAZORPAY_WEBHOOK_SECRET || '',
   seedAdminEmail: process.env.SEED_ADMIN_EMAIL || 'admin@aromalane.com',
   seedAdminPassword: process.env.SEED_ADMIN_PASSWORD || 'Admin@AromaLane1',
 };

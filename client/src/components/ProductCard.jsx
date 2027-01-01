@@ -68,10 +68,10 @@ export default function ProductCard({ product, dark: forceDark = false, compact 
 
   return (
     <article
-      className={`luxe-bevel group flex h-full flex-col overflow-hidden rounded-2xl border backdrop-blur-md transition-all duration-300 hover:-translate-y-1 ${
+      className={`luxe-bevel group flex h-full flex-col overflow-hidden rounded-2xl border transition-all duration-300 hover:-translate-y-1 ${
         dark
-          ? 'border-[#CDA86E]/25 bg-[#14110E]/74 text-[#F2EDE4] hover:border-[#CDA86E]/65 hover:bg-[#14110E]/86'
-          : 'border-[#9E7A48]/25 bg-white/84 text-[#181512] hover:border-[#9E7A48]/65 hover:bg-white/95'
+          ? 'border-[#E0BC80]/28 bg-[#1A1612] text-[#F5EFE6] hover:border-[#E0BC80]/70'
+          : 'border-[#886126]/22 bg-[#FFFFFF] text-[#211B16] hover:border-[#886126]/65'
       }`}
     >
       {/* Full-Bleed Portrait Image Showcase */}
@@ -105,8 +105,8 @@ export default function ProductCard({ product, dark: forceDark = false, compact 
           <div className="pointer-events-none absolute left-2.5 right-12 top-2.5 z-10 flex flex-wrap gap-1.5">
             {product.discountPercent > 0 && (
               <span
-                className={`rounded-full px-2.5 py-0.5 font-mono text-[10px] font-medium tracking-wide backdrop-blur-md ${
-                  dark ? 'bg-[#CDA86E] text-[#0B0A09]' : 'bg-[#9E7A48] text-[#FAF6EF]'
+                className={`rounded-full px-2.5 py-0.5 font-mono text-[11px] font-semibold tracking-wide shadow-sm ${
+                  dark ? 'bg-[#E0BC80] text-[#171310]' : 'bg-[#171310] text-[#FFF9F0]'
                 }`}
               >
                 −{product.discountPercent}%
@@ -155,11 +155,11 @@ export default function ProductCard({ product, dark: forceDark = false, compact 
       >
         <div className="space-y-1.5">
           {/* Family & Concentration / Rating */}
-          <div className="flex items-center justify-between gap-2 font-mono text-[10px] uppercase tracking-[0.14em]">
-            <span className={`truncate ${dark ? 'text-[#CDA86E]' : 'text-[#9E7A48]'}`}>
+          <div className="flex items-center justify-between gap-2 font-mono text-[11px] uppercase tracking-[0.12em]">
+            <span className={`truncate font-medium ${dark ? 'text-[#E0BC80]' : 'text-[#886126]'}`}>
               {product.scentFamily || product.brand?.name || 'Atelier'}
             </span>
-            <span className={`shrink-0 ${dark ? 'text-[#B8AFA2]' : 'text-[#5E554B]'}`}>
+            <span className={`shrink-0 ${dark ? 'text-[#BDB3A6]' : 'text-[#665D54]'}`}>
               {product.concentration || (product.ratingCount > 0 ? `★ ${Number(product.ratingAvg).toFixed(1)}` : 'Extrait')}
             </span>
           </div>
@@ -168,20 +168,20 @@ export default function ProductCard({ product, dark: forceDark = false, compact 
           <div className="flex items-baseline justify-between gap-2">
             <Link
               to={`/products/${product.slug}`}
-              className={`line-clamp-2 font-display font-normal leading-tight transition-colors ${
-                compact ? 'text-[15px] sm:text-lg' : 'text-lg sm:text-[24px]'
+              className={`line-clamp-2 font-display font-medium leading-tight transition-colors ${
+                compact ? 'text-[16px] sm:text-lg' : 'text-lg sm:text-[23px]'
               } ${
                 dark
-                  ? 'text-[#F2EDE4] hover:text-[#CDA86E]'
-                  : 'text-[#181512] hover:text-[#9E7A48]'
+                  ? 'text-[#FFF9F0] hover:text-[#E0BC80]'
+                  : 'text-[#171310] hover:text-[#886126]'
               }`}
             >
               {product.name}
             </Link>
             <span
-              className={`shrink-0 font-mono font-medium tabular-nums ${
+              className={`shrink-0 font-mono font-semibold tabular-nums ${
                 compact ? 'text-xs sm:text-sm' : 'text-sm'
-              } ${dark ? 'text-[#F2EDE4]' : 'text-[#181512]'}`}
+              } ${dark ? 'text-[#FFFFFF]' : 'text-[#171310]'}`}
             >
               {inr(product.fromPrice)}
             </span>
@@ -189,8 +189,8 @@ export default function ProductCard({ product, dark: forceDark = false, compact 
 
           {/* Notes Line */}
           <p
-            className={`truncate font-mono text-[10px] tracking-[0.05em] ${
-              dark ? 'text-[#CDA86E]/85' : 'text-[#9E7A48]/90'
+            className={`truncate font-mono text-[11px] tracking-[0.04em] ${
+              dark ? 'text-[#D6CEC3]' : 'text-[#514940]'
             }`}
           >
             {notesText}

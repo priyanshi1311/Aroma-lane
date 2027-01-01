@@ -6,14 +6,28 @@
    ═══════════════════════════════════════════════════════════════════════ */
 
 :root {
-  --color-primary: #191512;
+  /* Semantic Theme Tokens — Light Theme */
+  --text-heading: #171310;
+  --text-primary: #211b16;
+  --text-secondary: #514940;
+  --text-muted: #665d54;
+  --text-accent: #886126;
+  --text-price: #171310;
+  --surface-primary: #faf7f2;
+  --surface-secondary: #f2ebe0;
+  --surface-card: #ffffff;
+  --surface-overlay: rgba(250, 247, 242, 0.88);
+  --border-subtle: rgba(23, 19, 16, 0.14);
+
+  /* Legacy aliases */
+  --color-primary: #171310;
   --color-secondary: #241e19;
-  --color-background: #faf6ef;
-  --color-surface: #f2ebe0;
+  --color-background: var(--surface-primary);
+  --color-surface: var(--surface-secondary);
   --color-surface-alt: #e6dccb;
-  --color-text: #191512;
-  --color-muted: #6e6357;
-  --color-accent: #d4af6a;
+  --color-text: var(--text-primary);
+  --color-muted: var(--text-muted);
+  --color-accent: var(--text-accent);
   --color-danger: #8c4716;
   --color-border: #e4dacb;
   --color-border-dark: #342c24;
@@ -55,15 +69,26 @@
   body {
     margin: 0;
     font-family: var(--font-body);
-    color: var(--color-text);
-    background-color: #ffffff;
-    background-image:
-      linear-gradient(to right, rgba(10, 10, 10, 0.025) 1px, transparent 1px),
-      linear-gradient(to bottom, rgba(10, 10, 10, 0.025) 1px, transparent 1px);
-    background-size: 96px 96px;
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 1.6;
+    color: var(--text-primary);
+    background-color: var(--surface-primary);
     min-height: 100vh;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
+  }
+
+  @media (max-width: 640px) {
+    body {
+      font-size: 15px;
+      line-height: 1.55;
+    }
+  }
+
+  :where(a, button, input, select, textarea, [tabindex]):focus-visible {
+    outline: 2px solid var(--text-accent);
+    outline-offset: 2px;
   }
 
   h1,
@@ -133,10 +158,10 @@
 .eyebrow-label {
   display: inline-flex;
   align-items: center;
-  gap: 0.6rem;
-  font-size: 10px;
-  font-weight: 500;
-  letter-spacing: 0.3em;
+  gap: 0.55rem;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.18em;
   text-transform: uppercase;
 }
 
@@ -613,78 +638,114 @@ a:focus-visible {
    Clean Obsidian & Brushed Bronze palette matching luxury atelier design.
    ═══════════════════════════════════════════════════════════════════════ */
 html[data-theme="dark"] {
-  --color-background: #0b0a09;
-  --color-surface: #141210;
-  --color-surface-alt: #1a1714;
-  --color-text: #f2ede4;
-  --color-muted: #b8afa2;
-  --color-border: rgba(205, 168, 110, 0.22);
+  --text-heading: #fff9f0;
+  --text-primary: #f5efe6;
+  --text-secondary: #d6cec3;
+  --text-muted: #bdb3a6;
+  --text-accent: #e0bc80;
+  --text-price: #ffffff;
+  --surface-primary: #0e0c0a;
+  --surface-secondary: #161310;
+  --surface-card: #1a1612;
+  --surface-overlay: rgba(14, 12, 10, 0.86);
+  --border-subtle: rgba(224, 188, 128, 0.24);
+
+  --color-background: var(--surface-primary);
+  --color-surface: var(--surface-secondary);
+  --color-surface-alt: #1f1b17;
+  --color-text: var(--text-primary);
+  --color-muted: var(--text-muted);
+  --color-accent: var(--text-accent);
+  --color-border: var(--border-subtle);
   color-scheme: dark;
 }
 
 html[data-theme="dark"] body {
-  background-color: #0b0a09;
-  color: #f2ede4;
+  background-color: var(--surface-primary);
+  color: var(--text-primary);
   background-image: none;
 }
 
-html[data-theme="dark"] :where(div, section, article, aside, form, blockquote, a, button).bg-white,
+/* Solid / 98-100% opaque surfaces for cards, drawers, modals, checkout */
+html[data-theme="dark"] :where(div, section, article, aside, form, blockquote, a, button).bg-white {
+  background-color: var(--surface-card) !important;
+}
+
 html[data-theme="dark"] :where(div, section, article, aside, form, blockquote, a, button)[class*="bg-white/"] {
-  background-color: rgba(18, 15, 12, 0.72) !important;
+  background-color: rgba(26, 22, 18, 0.94) !important;
   backdrop-filter: blur(10px);
 }
 
+html[data-theme="dark"] header.bg-white,
+html[data-theme="dark"] header[class*="bg-white/"],
 html[data-theme="dark"] header .bg-white,
-html[data-theme="dark"] header [class*="bg-white/"],
-html[data-theme="dark"] .drawer-enter,
-html[data-theme="dark"] .drawer-enter-left,
-html[data-theme="dark"] .modal-enter {
-  background-color: rgba(14, 12, 10, 0.9) !important;
+html[data-theme="dark"] header [class*="bg-white/"] {
+  background-color: rgba(14, 12, 10, 0.96) !important;
+  color: var(--text-primary) !important;
   backdrop-filter: blur(14px);
 }
 
+html[data-theme="dark"] .drawer-enter,
+html[data-theme="dark"] .drawer-enter-left,
+html[data-theme="dark"] .modal-enter {
+  background-color: var(--surface-card) !important;
+}
+
 html[data-theme="dark"] :where(div, section, article, aside, form, blockquote, a).bg-\[\#f7f7f5\],
-html[data-theme="dark"] :where(div, section, article, aside, form, blockquote, a)[class*="bg-\[\#f7f7f5\]/"],
 html[data-theme="dark"] :where(div, section, article, aside, form, blockquote, a).bg-\[\#f4f4f2\],
 html[data-theme="dark"] :where(div, section, article, aside, form, blockquote, a).bg-\[\#fbfaf8\],
 html[data-theme="dark"] :where(div, section, article, aside, form, blockquote, a).bg-\[\#faf9f6\],
+html[data-theme="dark"] :where(div, section, article, aside, form, blockquote, a).bg-\[\#fafaf8\],
 html[data-theme="dark"] :where(div, section, article, aside, form, blockquote, a).bg-\[\#f7f5f0\],
-html[data-theme="dark"] :where(div, section, article, aside, form, blockquote, a).bg-\[\#F7F2EA\],
-html[data-theme="dark"] :where(div, section, article, aside, form, blockquote, a)[class*="bg-\[\#F7F2EA\]/"] {
-  background-color: rgba(14, 12, 10, 0.34) !important;
-  backdrop-filter: blur(4px);
+html[data-theme="dark"] :where(div, section, article, aside, form, blockquote, a).bg-\[\#F7F2EA\] {
+  background-color: var(--surface-secondary) !important;
 }
 
-html[data-theme="dark"] :where(h1, h2, h3, h4, p, span, a, label, div):not(button):not([class*="bg-[#D4AF6A]"]):not([class*="bg-[#CDA86E]"]).text-\[\#0a0a0a\],
-html[data-theme="dark"] :where(h1, h2, h3, h4, p, span, a, label, div):not(button):not([class*="bg-[#D4AF6A]"]):not([class*="bg-[#CDA86E]"]).text-\[\#111110\],
-html[data-theme="dark"] :where(h1, h2, h3, h4, p, span, a, label, div):not(button):not([class*="bg-[#D4AF6A]"]):not([class*="bg-[#CDA86E]"]).text-\[\#181512\],
-html[data-theme="dark"] :where(h1, h2, h3, h4, p, span, a, label, div):not(button):not([class*="bg-[#D4AF6A]"]):not([class*="bg-[#CDA86E]"]).text-\[\#191512\] {
-  color: #ffffff !important;
+html[data-theme="dark"] :where(div, section, article, aside, form, blockquote, a)[class*="bg-\[\#f7f7f5\]/"],
+html[data-theme="dark"] :where(div, section, article, aside, form, blockquote, a)[class*="bg-\[\#F7F2EA\]/"] {
+  background-color: rgba(14, 12, 10, 0.88) !important;
+  backdrop-filter: blur(8px);
+}
+
+html[data-theme="dark"] :where(h1, h2, h3, h4, p, span, strong, em, li, td, th, dt, dd, a, label, div, button):not([class*="bg-[#D4AF6A]"]):not([class*="bg-[#CDA86E]"]):not([class*="bg-[#E0BC80]"]):not([class*="bg-[#F2EDE4]"]).text-\[\#0a0a0a\],
+html[data-theme="dark"] :where(h1, h2, h3, h4, p, span, strong, em, li, td, th, dt, dd, a, label, div, button):not([class*="bg-[#D4AF6A]"]):not([class*="bg-[#CDA86E]"]):not([class*="bg-[#E0BC80]"]):not([class*="bg-[#F2EDE4]"]).text-\[\#111110\],
+html[data-theme="dark"] :where(h1, h2, h3, h4, p, span, strong, em, li, td, th, dt, dd, a, label, div, button):not([class*="bg-[#D4AF6A]"]):not([class*="bg-[#CDA86E]"]):not([class*="bg-[#E0BC80]"]):not([class*="bg-[#F2EDE4]"]).text-\[\#171310\],
+html[data-theme="dark"] :where(h1, h2, h3, h4, p, span, strong, em, li, td, th, dt, dd, a, label, div, button):not([class*="bg-[#D4AF6A]"]):not([class*="bg-[#CDA86E]"]):not([class*="bg-[#E0BC80]"]):not([class*="bg-[#F2EDE4]"]).text-\[\#181512\],
+html[data-theme="dark"] :where(h1, h2, h3, h4, p, span, strong, em, li, td, th, dt, dd, a, label, div, button):not([class*="bg-[#D4AF6A]"]):not([class*="bg-[#CDA86E]"]):not([class*="bg-[#E0BC80]"]):not([class*="bg-[#F2EDE4]"]).text-\[\#191512\],
+html[data-theme="dark"] :where(h1, h2, h3, h4, p, span, strong, em, li, td, th, dt, dd, a, label, div, button):not([class*="bg-[#D4AF6A]"]):not([class*="bg-[#CDA86E]"]):not([class*="bg-[#E0BC80]"]):not([class*="bg-[#F2EDE4]"]).text-\[\#211B16\] {
+  color: var(--text-heading) !important;
 }
 
 html[data-theme="dark"] .text-\[\#3a3a36\],
+html[data-theme="dark"] .text-\[\#3D3731\],
 html[data-theme="dark"] .text-\[\#4a4a46\],
 html[data-theme="dark"] .text-\[\#4b4b46\],
+html[data-theme="dark"] .text-\[\#514940\],
 html[data-theme="dark"] .text-\[\#555550\],
 html[data-theme="dark"] .text-\[\#5E554B\],
+html[data-theme="dark"] .text-\[\#665D54\],
 html[data-theme="dark"] .text-\[\#666661\],
 html[data-theme="dark"] .text-\[\#6e6357\],
 html[data-theme="dark"] .text-\[\#767670\],
 html[data-theme="dark"] .text-\[\#8f8f89\],
 html[data-theme="dark"] .text-\[\#B8AFA2\] {
-  color: #e6dfd3 !important;
+  color: var(--text-secondary) !important;
 }
 
+html[data-theme="dark"] .text-white\/45,
+html[data-theme="dark"] .text-white\/50,
+html[data-theme="dark"] .text-white\/55,
 html[data-theme="dark"] .text-white\/60,
 html[data-theme="dark"] .text-white\/65,
 html[data-theme="dark"] .text-white\/70,
 html[data-theme="dark"] .text-white\/75 {
-  color: rgba(255, 255, 255, 0.88) !important;
+  color: var(--text-secondary) !important;
 }
 
+html[data-theme="dark"] .text-\[\#886126\],
 html[data-theme="dark"] .text-\[\#8C4716\],
 html[data-theme="dark"] .text-\[\#9E7A48\] {
-  color: #e5c380 !important;
+  color: var(--text-accent) !important;
 }
 
 html[data-theme="dark"] .border-\[\#e3e3de\],
@@ -694,7 +755,7 @@ html[data-theme="dark"] .border-\[\#dcd8cf\],
 html[data-theme="dark"] .border-\[\#d6d6d0\],
 html[data-theme="dark"] .border-\[\#dcdcd6\],
 html[data-theme="dark"] .border-\[\#E4DACB\] {
-  border-color: rgba(212, 175, 106, 0.24) !important;
+  border-color: var(--border-subtle) !important;
 }
 
 html[data-theme="dark"] .border-\[\#0a0a0a\]\/12,
@@ -702,7 +763,7 @@ html[data-theme="dark"] .border-\[\#0a0a0a\]\/15,
 html[data-theme="dark"] .border-\[\#0a0a0a\]\/20,
 html[data-theme="dark"] .border-\[\#0a0a0a\]\/25,
 html[data-theme="dark"] .border-\[\#0a0a0a\]\/30 {
-  border-color: rgba(212, 175, 106, 0.26) !important;
+  border-color: rgba(224, 188, 128, 0.28) !important;
 }
 
 html[data-theme="dark"] header img[src="/logo.png"] {
@@ -712,9 +773,21 @@ html[data-theme="dark"] header img[src="/logo.png"] {
 html[data-theme="dark"] input,
 html[data-theme="dark"] select,
 html[data-theme="dark"] textarea {
-  background-color: #1b1714;
+  background-color: #1a1612;
   color: #f5efe6;
-  border-color: rgba(212, 175, 106, 0.28);
+  border-color: rgba(224, 188, 128, 0.3);
+}
+
+html[data-theme="dark"] input::placeholder,
+html[data-theme="dark"] textarea::placeholder {
+  color: #bdb3a6;
+  opacity: 0.9;
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: #665d54;
+  opacity: 0.85;
 }
 
 .luxe-bevel {

@@ -80,10 +80,10 @@ export default function HeroSlider({ slides = [], homeData = {} }) {
     <section
       aria-label="Featured collections"
       data-lux="hero"
-      className={`relative overflow-hidden border-b backdrop-blur-[1px] transition-colors duration-700 ${
+      className={`relative overflow-hidden border-b transition-colors duration-200 ${
         isDark
-          ? 'border-[#D4AF6A]/20 bg-[#0B0A09]/52 text-[#F2EDE4]'
-          : 'border-[#9E7A48]/20 bg-[#FAF6EF]/48 text-[#181512]'
+          ? 'border-[#E0BC80]/25 bg-[#0E0C0A]/45 text-[#FFF9F0]'
+          : 'border-[#886126]/20 bg-[#FAF7F2]/40 text-[#171310]'
       }`}
       onPointerDown={(e) => {
         dragStartX.current = e.clientX;
@@ -103,16 +103,25 @@ export default function HeroSlider({ slides = [], homeData = {} }) {
           isDark ? 'border-[#D4AF6A]' : 'border-[#8C4716]'
         }`}
       />
+      {/* Adaptive directional scrim behind hero text so copy stays crisp without graying out the photography */}
+      <div
+        aria-hidden="true"
+        className={`pointer-events-none absolute inset-0 ${
+          isDark
+            ? 'bg-gradient-to-r from-[#0E0C0A]/88 via-[#0E0C0A]/58 to-transparent'
+            : 'bg-gradient-to-r from-[#FAF7F2]/92 via-[#FAF7F2]/65 to-transparent'
+        }`}
+      />
       <div
         aria-hidden="true"
         className={`pointer-events-none hidden lg:block lg:absolute lg:inset-y-0 lg:left-1/2 lg:w-px ${
-          isDark ? 'bg-[#D4AF6A]/15' : 'bg-[#191512]/10'
+          isDark ? 'bg-[#E0BC80]/18' : 'bg-[#171310]/12'
         }`}
       />
 
       <div className="container-pad relative grid items-center gap-6 py-6 sm:gap-8 sm:py-8 lg:min-h-[calc(100svh-4.5rem)] lg:grid-cols-[1.1fr_0.9fr] lg:gap-12 lg:py-12">
         <div key={`copy-${safeActive}`} className="relative z-10 flex flex-col justify-center">
-          <p className={`eyebrow-label ${isDark ? 'text-[#D4AF6A]' : 'text-[#8C4716]'}`}>
+          <p className={`eyebrow-label ${isDark ? 'text-[#E0BC80]' : 'text-[#886126]'}`}>
             <span className="font-mono tracking-widest">
               {String(safeActive + 1).padStart(2, '0')} / {String(count).padStart(2, '0')}
             </span>
@@ -120,14 +129,14 @@ export default function HeroSlider({ slides = [], homeData = {} }) {
             <span>{current.eyebrow}</span>
           </p>
 
-          <h1 className="mt-3 font-display text-[2.1rem] font-normal leading-[1.02] tracking-[-0.01em] sm:mt-5 sm:text-5xl lg:text-[clamp(2.8rem,5.6vw,5.25rem)]">
+          <h1 className={`mt-3 font-display text-[2.1rem] font-normal leading-[1.02] tracking-[-0.01em] sm:mt-5 sm:text-5xl lg:text-[clamp(2.8rem,5.6vw,5.25rem)] ${isDark ? 'text-[#FFF9F0]' : 'text-[#171310]'}`}>
             {current.heading}
           </h1>
 
           {current.description && (
             <p
-              className={`mt-3 max-w-md text-xs leading-relaxed sm:mt-5 sm:text-sm md:text-[15px] ${
-                isDark ? 'text-[#F2EDE4]/80' : 'text-[#5E554B]'
+              className={`mt-3 max-w-md text-sm leading-relaxed sm:mt-5 sm:text-base ${
+                isDark ? 'text-[#D6CEC3]' : 'text-[#514940]'
               }`}
             >
               {current.description}
@@ -136,14 +145,14 @@ export default function HeroSlider({ slides = [], homeData = {} }) {
 
           <div className="mt-5 flex flex-wrap items-center gap-3 sm:mt-8 sm:gap-4">
             <Link to={current.href}>
-              <Button variant={isDark ? 'secondary' : 'primary'} className="px-8 py-3.5">
+              <Button variant={isDark ? 'secondary' : 'primary'} className="px-8 py-3.5 font-semibold">
                 {current.cta} →
               </Button>
             </Link>
             <Link
               to="/collections/decants-minis"
-              className={`ink-link text-[11px] font-medium uppercase tracking-[0.22em] ${
-                isDark ? 'text-white/75 hover:text-white' : 'text-[#0a0a0a]/75 hover:text-[#0a0a0a]'
+              className={`ink-link text-xs font-semibold uppercase tracking-[0.18em] ${
+                isDark ? 'text-[#F5EFE6] hover:text-[#E0BC80]' : 'text-[#211B16] hover:text-[#886126]'
               }`}
             >
               Try Decants
@@ -157,10 +166,10 @@ export default function HeroSlider({ slides = [], homeData = {} }) {
                   type="button"
                   onClick={prev}
                   aria-label="Previous slide"
-                  className={`flex h-10 w-10 items-center justify-center rounded-full border text-base transition-all duration-300 hover:scale-105 ${
+                  className={`flex h-10 w-10 items-center justify-center rounded-full border text-base transition-all duration-200 hover:scale-105 ${
                     isDark
-                      ? 'border-white/25 text-white hover:bg-white hover:text-[#0a0a0a]'
-                      : 'border-[#0a0a0a]/25 text-[#0a0a0a] hover:bg-[#0a0a0a] hover:text-white'
+                      ? 'border-[#F5EFE6]/45 bg-[#1A1612]/70 text-[#FFF9F0] hover:bg-[#E0BC80] hover:text-[#171310]'
+                      : 'border-[#171310]/40 bg-white/80 text-[#171310] hover:bg-[#171310] hover:text-[#FFF9F0]'
                   }`}
                 >
                   ←
@@ -169,10 +178,10 @@ export default function HeroSlider({ slides = [], homeData = {} }) {
                   type="button"
                   onClick={next}
                   aria-label="Next slide"
-                  className={`flex h-10 w-10 items-center justify-center rounded-full border text-base transition-all duration-300 hover:scale-105 ${
+                  className={`flex h-10 w-10 items-center justify-center rounded-full border text-base transition-all duration-200 hover:scale-105 ${
                     isDark
-                      ? 'border-white/25 text-white hover:bg-white hover:text-[#0a0a0a]'
-                      : 'border-[#0a0a0a]/25 text-[#0a0a0a] hover:bg-[#0a0a0a] hover:text-white'
+                      ? 'border-[#F5EFE6]/45 bg-[#1A1612]/70 text-[#FFF9F0] hover:bg-[#E0BC80] hover:text-[#171310]'
+                      : 'border-[#171310]/40 bg-white/80 text-[#171310] hover:bg-[#171310] hover:text-[#FFF9F0]'
                   }`}
                 >
                   →
@@ -186,15 +195,15 @@ export default function HeroSlider({ slides = [], homeData = {} }) {
                     type="button"
                     aria-label={`Go to slide ${idx + 1}`}
                     onClick={() => setActive(idx)}
-                    className={`relative h-[3px] flex-1 overflow-hidden rounded-full transition-opacity ${
-                      isDark ? 'bg-white/20' : 'bg-[#0a0a0a]/15'
+                    className={`relative h-1 flex-1 overflow-hidden rounded-full transition-colors ${
+                      isDark ? 'bg-[#F5EFE6]/35' : 'bg-[#171310]/28'
                     }`}
                   >
                     {idx === safeActive && (
                       <span
                         key={safeActive}
                         className={`slide-progress-bar block h-full w-full rounded-full ${
-                          isDark ? 'bg-[#D4AF6A]' : 'bg-[#191512]'
+                          isDark ? 'bg-[#E0BC80]' : 'bg-[#171310]'
                         }`}
                       />
                     )}
@@ -313,9 +322,9 @@ export default function HeroSlider({ slides = [], homeData = {} }) {
               {/* 3D glass bevel sheen */}
               <div
                 aria-hidden="true"
-                className="pointer-events-none absolute inset-0 bg-gradient-to-br from-white/25 via-transparent to-black/65"
+                className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent"
               />
-              <span className="absolute bottom-2.5 left-3 right-3 flex items-center justify-between text-[10px] font-semibold uppercase tracking-[0.2em] text-[#F5EFE6] drop-shadow">
+              <span className="absolute bottom-2 left-2 right-2 flex items-center justify-between rounded-full border border-[#E0BC80]/45 bg-[#0E0C0A]/85 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.14em] text-[#FFF9F0] shadow-md backdrop-blur-sm">
                 <span>Detail 3D</span>
                 <span>↗</span>
               </span>
