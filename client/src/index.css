@@ -716,9 +716,21 @@ html[data-theme="dark"] :where(h1, h2, h3, h4, p, span, strong, em, li, td, th, 
   color: var(--text-heading) !important;
 }
 
+html[data-theme="dark"] .btn-ink-dark {
+  color: var(--text-heading) !important;
+  border-color: rgba(224, 188, 128, 0.55) !important;
+}
+
+html[data-theme="dark"] .btn-ink-dark:hover:not(:disabled) {
+  color: #171310 !important;
+  border-color: #e0bc80 !important;
+  background-color: #e0bc80 !important;
+}
+
 html[data-theme="dark"] .text-\[\#3a3a36\],
 html[data-theme="dark"] .text-\[\#3D3731\],
 html[data-theme="dark"] .text-\[\#4a4a46\],
+html[data-theme="dark"] .text-\[\#4A423A\],
 html[data-theme="dark"] .text-\[\#4b4b46\],
 html[data-theme="dark"] .text-\[\#514940\],
 html[data-theme="dark"] .text-\[\#555550\],

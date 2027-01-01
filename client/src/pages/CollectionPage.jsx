@@ -445,14 +445,14 @@ export default function CollectionPage() {
                           key={b._id}
                           type="button"
                           onClick={() => setFilter('brand', active ? '' : b.slug)}
-                          className={`rounded-full border px-3.5 py-1.5 text-xs font-medium transition ${
+                          className={`cursor-pointer rounded-full border px-3.5 py-1.5 text-xs font-medium transition-all duration-200 hover:-translate-y-0.5 hover:shadow-sm ${
                             active
                               ? isLightHero
-                                ? 'border-[#0a0a0a] bg-[#0a0a0a] text-white'
-                                : 'border-[#CDA86E] bg-[#CDA86E] text-[#0B0A09]'
+                                ? 'border-[#171310] bg-[#171310] text-[#FFF9F0]'
+                                : 'border-[#E0BC80] bg-[#E0BC80] text-[#171310]'
                               : isLightHero
-                                ? 'border-[#e3dfd7] bg-[#faf9f6] text-[#444440] hover:border-[#0a0a0a] hover:text-[#0a0a0a]'
-                                : 'border-[#CDA86E]/25 bg-[#1E1A16] text-[#E6DFD3] hover:border-[#CDA86E] hover:text-white'
+                                ? 'border-[#dcd8cf] bg-[#faf9f6] text-[#211B16] hover:border-[#171310] hover:bg-[#171310] hover:text-[#FFF9F0]'
+                                : 'border-[#E0BC80]/30 bg-[#1E1A16] text-[#F5EFE6] hover:border-[#E0BC80] hover:bg-[#E0BC80] hover:text-[#171310]'
                           }`}
                         >
                           {b.name}
@@ -513,14 +513,14 @@ export default function CollectionPage() {
                           onClick={() =>
                             active ? setPriceRange('', '') : setPriceRange(preset.min, preset.max)
                           }
-                          className={`rounded-full border px-3 py-1.5 text-xs font-medium transition ${
+                          className={`cursor-pointer rounded-full border px-3 py-1.5 text-xs font-medium transition-all duration-200 hover:-translate-y-0.5 hover:shadow-sm ${
                             active
                               ? isLightHero
-                                ? 'border-[#0a0a0a] bg-[#0a0a0a] text-white'
-                                : 'border-[#CDA86E] bg-[#CDA86E] text-[#0B0A09]'
+                                ? 'border-[#171310] bg-[#171310] text-[#FFF9F0]'
+                                : 'border-[#E0BC80] bg-[#E0BC80] text-[#171310]'
                               : isLightHero
-                                ? 'border-[#e3dfd7] bg-[#faf9f6] text-[#444440] hover:border-[#0a0a0a] hover:text-[#0a0a0a]'
-                                : 'border-[#CDA86E]/25 bg-[#1E1A16] text-[#E6DFD3] hover:border-[#CDA86E] hover:text-white'
+                                ? 'border-[#dcd8cf] bg-[#faf9f6] text-[#211B16] hover:border-[#171310] hover:bg-[#171310] hover:text-[#FFF9F0]'
+                                : 'border-[#E0BC80]/30 bg-[#1E1A16] text-[#F5EFE6] hover:border-[#E0BC80] hover:bg-[#E0BC80] hover:text-[#171310]'
                           }`}
                         >
                           {preset.label}

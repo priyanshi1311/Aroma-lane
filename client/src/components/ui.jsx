@@ -1,4 +1,5 @@
 import { BrandDiamond } from './BrandMark';
+import { useTheme } from '../lib/theme';
 
 export function Button({
   children,
@@ -84,10 +85,11 @@ export function SectionHeading({
   subtitle,
   action,
   align = 'left',
-  theme = 'light',
+  theme,
   index,
 }) {
-  const isDark = theme === 'dark';
+  const { theme: activeTheme } = useTheme();
+  const isDark = (theme || activeTheme) === 'dark';
   return (
     <div
       className={`mb-8 flex flex-wrap gap-6 md:mb-12 ${
@@ -119,7 +121,7 @@ export function SectionHeading({
         {subtitle && (
           <p
             className={`mt-3.5 max-w-xl text-sm leading-relaxed md:text-[15px] ${
-              isDark ? 'text-[#E6DFD3]' : 'text-[#4A423A]'
+              isDark ? 'text-[#D6CEC3]' : 'text-[#514940]'
             } ${align === 'center' ? 'mx-auto' : ''}`}
           >
             {subtitle}

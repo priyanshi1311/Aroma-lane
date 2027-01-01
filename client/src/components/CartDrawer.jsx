@@ -6,8 +6,11 @@ import { inr } from '../lib/api';
 import { resolveProductImage } from '../lib/media';
 import { Button } from './ui';
 import { BrandDiamond } from './BrandMark';
+import { useTheme } from '../lib/theme';
 
 export default function CartDrawer() {
+  const { theme } = useTheme();
+  const isDark = theme === 'dark';
   const dispatch = useDispatch();
   const { cartOpen } = useSelector((s) => s.ui);
   const cart = useSelector((s) => s.cart);
@@ -133,10 +136,20 @@ export default function CartDrawer() {
           )}
         </div>
 
-        <div className="border-t border-[#e3e3de] bg-[#fafaf8] px-6 py-5">
+        <div
+          className={`border-t px-6 py-5 ${
+            isDark
+              ? 'border-[#E0BC80]/25 bg-[#161310] text-[#F5EFE6]'
+              : 'border-[#e3e3de] bg-[#fafaf8] text-[#171310]'
+          }`}
+        >
           <div className="mb-4 flex items-baseline justify-between">
-            <span className="text-[11px] uppercase tracking-[0.2em] text-[#666661]">Subtotal</span>
-            <span className="font-display text-2xl tabular-nums text-[#0a0a0a]">{inr(subtotal)}</span>
+            <span className={`text-[11px] uppercase tracking-[0.2em] ${isDark ? 'text-[#BDB3A6]' : 'text-[#665D54]'}`}>
+              Subtotal
+            </span>
+            <span className={`font-display text-2xl tabular-nums ${isDark ? 'text-[#FFFFFF]' : 'text-[#171310]'}`}>
+              {inr(subtotal)}
+            </span>
           </div>
           <div className="grid gap-2.5">
             <Link to="/checkout" onClick={() => dispatch(closeCart())}>

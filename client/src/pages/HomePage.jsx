@@ -350,7 +350,7 @@ export default function HomePage() {
         </section>
       )}
 
-      <section className="border-y border-[#e3e3de] bg-[#f7f7f5]/50 backdrop-blur-[2px]" data-lux="section">
+      <section className="border-y border-[#e3e3de] bg-[#f7f7f5]/80 backdrop-blur-sm" data-lux="section">
         <div className="container-pad grid items-center gap-8 py-14 md:grid-cols-2 md:gap-12 md:py-24">
           <div>
             <p className="eyebrow-label text-[#555550]">
